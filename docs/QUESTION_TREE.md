@@ -1,11 +1,11 @@
-# Blank-Canvas Question Tree — Autonomous Delivery Robot Capstone
+# Blank-Canvas Question Tree: Autonomous Delivery Robot Capstone
 
 > Start from **nothing** (blank canvas) and trace every question needed to understand, design, build, test, and defend this project.
 >
 > **Legend:**
-> - `[FIXED]` — Required by the capstone brief, physical laws, or lecture theory (must understand & obey).
-> - `[DECIDED]` — Already agreed in our design interview (can still be revised).
-> - `[OPEN]` — Still open for your team to decide before/during implementation.
+> - `[FIXED]`: Required by the capstone brief, physical laws, or lecture theory (must understand & obey).
+> - `[DECIDED]`: Already agreed in our design interview (can still be revised).
+> - `[OPEN]`: Still open for your team to decide before/during implementation.
 
 ```text
 What do we need to do to build an autonomous delivery robot simulation from scratch?
@@ -41,7 +41,7 @@ What do we need to do to build an autonomous delivery robot simulation from scra
 │   └── How do we prevent the robot from cheating?
 │       └── Strict separation between TrueWorld and Robot's own Belief/Map? ........ [FIXED: Robot never reads TrueWorld]
 │
-├── 2. THE ROBOT BODY & MOTION — R1 (What is the robot, and how does it move?)
+├── 2. THE ROBOT BODY & MOTION (R1) (What is the robot, and how does it move?)
 │   ├── What physical drive mechanism does the robot have?
 │   │   ├── Wheel configuration? ................................................... [FIXED: 2-wheel differential drive + caster]
 │   │   ├── Why can't the robot slide sideways? .................................... [FIXED: non-holonomic constraint, Lec 3–4]
@@ -64,7 +64,7 @@ What do we need to do to build an autonomous delivery robot simulation from scra
 │       ├── Formula from (v, ω) to (φ̇_L, φ̇_R)? ..................................... [FIXED: φ̇_R=(v+lω)/r, φ̇_L=(v-lω)/r]
 │       └── What if computed wheel speed exceeds motor limit φ̇_max? ................ [OPEN: proportional scale vs. hard clip]
 │
-├── 3. SENSORS & REALISTIC NOISE — R2 & R3 (How does the robot perceive itself & the world?)
+├── 3. SENSORS & REALISTIC NOISE (R2 & R3) (How does the robot perceive itself & the world?)
 │   ├── What two categories of sensors does the robot need? (Lec 2 Slide 15)
 │   │   ├── Proprioceptive (internal motion): Simulated Wheel Encoders ............. [FIXED: required by R2]
 │   │   └── Exteroceptive (external environment): 2D Multi-Ray Range Sensor ........ [FIXED: required by R3]
@@ -83,7 +83,7 @@ What do we need to do to build an autonomous delivery robot simulation from scra
 │       ├── How much Gaussian range noise σ_r (m) do we add to hits? ............... [DECIDED: Gaussian; exact σ_r OPEN, e.g. 0.03m]
 │       └── How do we distinguish "hit an obstacle" vs. "reached max range"? ....... [FIXED: return (distance, hit_bool)]
 │
-├── 4. POSE ESTIMATION / ODOMETRY — R2 (Where does the robot think it is?)
+├── 4. POSE ESTIMATION / ODOMETRY (R2) (Where does the robot think it is?)
 │   ├── How does the robot update its estimated pose (x̂, ŷ, θ̂)?
 │   │   └── Dead reckoning: feed noisy encoder speeds into Forward Kinematics ...... [FIXED: R2 + DRY reuse of FK]
 │   │
@@ -94,10 +94,10 @@ What do we need to do to build an autonomous delivery robot simulation from scra
 │   ├── Which pose does the robot use for mapping, planning, and control?
 │   │   └── Exclusively its estimated pose (est_pose) .............................. [FIXED: brief rule]
 │   │
-│   └── (Optional Stretch — Lec 7–8) Should we add landmark correction later?
+│   └── (Optional Stretch: Lec 7–8) Should we add landmark correction later?
 │       └── Only AFTER R1–R4 work completely (EKF vs. Particle Filter, toggleable) . [DECIDED: optional Phase 5 only]
 │
-├── 5. WORLD MODEL / OCCUPANCY GRID — R3 (What does the robot know about the world?)
+├── 5. WORLD MODEL / OCCUPANCY GRID (R3) (What does the robot know about the world?)
 │   ├── How is the robot's map represented?
 │   │   ├── 2D Occupancy Grid with 3 states: UNKNOWN, FREE, OCCUPIED ............... [FIXED: brief R3 + Lec 5 Slide 17]
 │   │   ├── Initial state at t = 0: known walls = OCCUPIED, rest = UNKNOWN ......... [FIXED: brief R3]
@@ -115,7 +115,7 @@ What do we need to do to build an autonomous delivery robot simulation from scra
 │       ├── Configuration Space (C-space) obstacle inflation (Lec 6 Slide 16) ...... [DECIDED: inflate by robot radius]
 │       └── How much safety margin beyond radius R (e.g. R + 0.05m)? ............... [OPEN: tune vs. doorway width!]
 │
-├── 6. PATH PLANNING & REPLANNING — R4 (How does the robot find a way to the goal?)
+├── 6. PATH PLANNING & REPLANNING (R4) (How does the robot find a way to the goal?)
 │   ├── What inputs does the planner read?
 │   │   └── ONLY Robot's C-space grid + est_cell + goal_cell ....................... [FIXED: never reads TrueWorld]
 │   │
@@ -137,7 +137,7 @@ What do we need to do to build an autonomous delivery robot simulation from scra
 │       ├── What if drift places est_cell inside an inflated C-space cell? ......... [OPEN: local escape/relax start cell]
 │       └── How do we detect Goal Reached (distance threshold around G)? ........... [OPEN: e.g., ‖est − G‖ < 0.25 m]
 │
-├── 7. MOTION CONTROL — R1 + R4 (How does the robot drive along the planned path?)
+├── 7. MOTION CONTROL (R1 + R4) (How does the robot drive along the planned path?)
 │   ├── How do discrete grid cells become a target point to steer toward?
 │   │   └── Convert cells to metre centers + pick lookahead waypoint L_d? .......... [OPEN: e.g., L_d = 0.40 m]
 │   │
