@@ -4,11 +4,11 @@
 
 ---
 
-## Part 1 — Simple Programming Guidelines
+## Part 1: Simple Programming Guidelines
 
 ### 1. Core Design Rules (OOP & DRY)
 - **One Responsibility per Class:** Each class owns one job (e.g., `DifferentialDriveModel` only does kinematics math; `PygameRenderer` only draws pixels; `WavefrontPlanner` only finds a grid path).
-- **DRY (Don't Repeat Yourself):** Write each robotics equation **once** and reuse it. Both `TrueWorld` and `EncoderOdometry` call the exact same `DifferentialDriveModel` — never copy-paste kinematics formulas into two files.
+- **DRY (Don't Repeat Yourself):** Write each robotics equation **once** and reuse it. Both `TrueWorld` and `EncoderOdometry` call the exact same `DifferentialDriveModel`; never copy-paste kinematics formulas into two files.
 - **Hard Information Barrier:** `RobotAgent` must **never** import or store a reference to `TrueWorld`. All data crossing between ground truth and robot belief passes through small immutable dataclasses (`WheelCmd`, `EncoderReading`, `ScanReading`).
 - **Program to Interfaces:** Planners share one abstract base class (`Planner.plan(mask, start, goal) -> list[Cell] | None`) so switching between Mode 1 (`WavefrontPlanner`) and Mode 2 (`AStarPlanner`) changes **zero** code in `RobotAgent`.
 
@@ -35,13 +35,13 @@
 
 ---
 
-## Part 2 — Simple 2-Person Git Branch Strategy
+## Part 2: Simple 2-Person Git Branch Strategy
 
 Visual diagram: **[05-git-branch-strategy.html](./diagrams/05-git-branch-strategy.html)**
 
 ### The Golden Rules (Keep It Dead Simple!)
 1. **`main` is always runnable.** Never push broken or half-finished code straight to `main`.
-2. **Short-lived feature branches only** (1 branch = 1 small task/phase, merged within 0.5–1 day — no giant 4-day branches that cause merge hell!).
+2. **Short-lived feature branches only** (1 branch = 1 small task/phase, merged within 0.5–1 day, avoiding giant 4-day branches that cause merge hell!).
 3. **Branch naming convention:**
    - Person A: `feat/a-<topic>` (e.g., `feat/a-true-world`, `feat/a-range-sensor`, `feat/a-occ-grid`)
    - Person B: `feat/b-<topic>` (e.g., `feat/b-kinematics`, `feat/b-odometry`, `feat/b-wavefront`)
@@ -82,7 +82,7 @@ git branch -d feat/b-kinematics
 
 ### Milestone Tags on `main`
 Tag key integration gates on `main` so you can always roll back to a working demo before trying risky upgrades:
-- `p0-contracts` — Shared `types.py`, `config.py`, and `uv` setup done
-- `v0.1-r1-r2` — Kinematics + TrueWorld + Noisy Odometry working
-- `v0.2-r3` — Range Sensor + Log-Odds Occupancy Grid + Split View working
-- `v1.0-demo` — Full R1–R4 autonomous delivery + live drag goal + failure seed ready for TA demo
+- `p0-contracts`: Shared `types.py`, `config.py`, and `uv` setup done
+- `v0.1-r1-r2`: Kinematics + TrueWorld + Noisy Odometry working
+- `v0.2-r3`: Range Sensor + Log-Odds Occupancy Grid + Split View working
+- `v1.0-demo`: Full R1–R4 autonomous delivery + live drag goal + failure seed ready for TA demo

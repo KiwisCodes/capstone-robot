@@ -141,21 +141,21 @@
         <rect x="668" y="262" width="16" height="14" rx="2" fill="#FAF8F4"/>
         <text x="676" y="272" fill="#545D82" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">1</text>
 
-        <!-- 6. WavefrontPlanner ───▷ Planner (Inheritance — ACCENT group #2, orthogonal elbow) -->
+        <!-- 6. WavefrontPlanner ───▷ Planner (Inheritance: ACCENT group #2, orthogonal elbow) -->
         <path d="M 556,412 V 376 Q 556,368 564,368 H 756 Q 764,368 764,360 V 324"
               fill="none" stroke="#C4254E" stroke-width="1.4" marker-end="url(#uml-inherit-accent)"/>
         <rect x="620" y="346" width="84" height="14" rx="2" fill="#FAF8F4"/>
         <text x="662" y="356" fill="#C4254E" font-size="8" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">MODE 1 (BFS)</text>
 
-        <!-- 7. AStarPlanner ───▷ Planner (Inheritance — ACCENT group #2, straight vertical x=824) -->
+        <!-- 7. AStarPlanner ───▷ Planner (Inheritance: ACCENT group #2, straight vertical x=824) -->
         <line x1="824" y1="412" x2="824" y2="324"
               stroke="#C4254E" stroke-width="1.4" marker-end="url(#uml-inherit-accent)"/>
         <rect x="832" y="362" width="80" height="14" rx="2" fill="#FAF8F4"/>
         <text x="872" y="372" fill="#C4254E" font-size="8" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">MODE 2 (A*)</text>
 
-        <!-- CLASS BOXES (7 total — heights follow content!) -->
+        <!-- CLASS BOXES (7 total: heights follow content!) -->
 
-        <!-- Class 1: TrueWorld (Person A) — 3 compartments, h=128 -->
+        <!-- Class 1: TrueWorld (Person A): 3 compartments, h=128 -->
         <rect x="40" y="32" width="240" height="128" rx="6" fill="#FAF8F4"/>
         <rect x="40" y="32" width="240" height="128" rx="6" fill="#FFFFFF" stroke="#1B1F3B" stroke-width="1.1"/>
         <text x="160" y="46" fill="#0A736E" font-size="7.5" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.12em">PERSON A</text>
@@ -168,7 +168,7 @@
         <text x="52" y="136" fill="#1B1F3B" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">+ step_robot(cmd, dt): Pose</text>
         <text x="52" y="150" fill="#1B1F3B" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">+ cast_rays(pose): ScanReading</text>
 
-        <!-- Class 2: SimulationEngine (Shared) — 3 compartments, h=120 -->
+        <!-- Class 2: SimulationEngine (Shared): 3 compartments, h=120 -->
         <rect x="364" y="32" width="240" height="120" rx="6" fill="#FAF8F4"/>
         <rect x="364" y="32" width="240" height="120" rx="6" fill="#FFFFFF" stroke="#1B1F3B" stroke-width="1.1"/>
         <text x="484" y="46" fill="#545D82" font-size="7.5" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.12em">SHARED</text>
@@ -180,7 +180,7 @@
         <text x="376" y="124" fill="#1B1F3B" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">+ tick(dt: float): SimState</text>
         <text x="376" y="138" fill="#1B1F3B" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">+ reset(seed: int): None</text>
 
-        <!-- Class 3: OccupancyGrid (Person A) — 3 compartments, h=124 -->
+        <!-- Class 3: OccupancyGrid (Person A): 3 compartments, h=124 -->
         <rect x="40" y="224" width="240" height="124" rx="6" fill="#FAF8F4"/>
         <rect x="40" y="224" width="240" height="124" rx="6" fill="#FFFFFF" stroke="#1B1F3B" stroke-width="1.1"/>
         <text x="160" y="238" fill="#0A736E" font-size="7.5" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.12em">PERSON A · R3</text>
@@ -192,7 +192,7 @@
         <text x="52" y="316" fill="#1B1F3B" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">+ update_scan(pose, scan)</text>
         <text x="52" y="330" fill="#1B1F3B" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">+ cspace_mask(r_m): ndarray</text>
 
-        <!-- Class 4: RobotAgent (Shared) — 3 compartments, h=140 -->
+        <!-- Class 4: RobotAgent (Shared): 3 compartments, h=140 -->
         <rect x="364" y="216" width="240" height="140" rx="6" fill="#FAF8F4"/>
         <rect x="364" y="216" width="240" height="140" rx="6" fill="#FFFFFF" stroke="#1B1F3B" stroke-width="1.2"/>
         <text x="484" y="230" fill="#545D82" font-size="7.5" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.12em">SHARED · NO WORLD REF</text>
@@ -206,7 +206,7 @@
         <text x="376" y="334" fill="#1B1F3B" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">+ update_belief(enc, scan, dt)</text>
         <text x="376" y="348" fill="#1B1F3B" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">+ act(): WheelCmd</text>
 
-        <!-- Class 5: Planner (Abstract — FOCAL ACCENT #1, 2 compartments only, h=80) -->
+        <!-- Class 5: Planner (Abstract: FOCAL ACCENT #1, 2 compartments only, h=80) -->
         <rect x="692" y="244" width="232" height="80" rx="6" fill="#FAF8F4"/>
         <rect x="692" y="244" width="232" height="80" rx="6" fill="rgba(196,37,78,0.08)" stroke="#C4254E" stroke-width="1.5"/>
         <text x="808" y="260" fill="#C4254E" font-size="8" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.10em">«abstract» · PERSON B</text>
@@ -214,7 +214,7 @@
         <line x1="692" y1="286" x2="924" y2="286" stroke="rgba(196,37,78,0.28)" stroke-width="1"/>
         <text x="704" y="308" fill="#1B1F3B" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">+ plan(mask, s, g): Path|None</text>
 
-        <!-- Class 6: WavefrontPlanner (Person B — 2 compartments, h=84) -->
+        <!-- Class 6: WavefrontPlanner (Person B: 2 compartments, h=84) -->
         <rect x="444" y="412" width="224" height="84" rx="6" fill="#FAF8F4"/>
         <rect x="444" y="412" width="224" height="84" rx="6" fill="#FFFFFF" stroke="#1B1F3B" stroke-width="1.1"/>
         <text x="556" y="426" fill="#545D82" font-size="7.5" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.12em">PERSON B · PRIMARY</text>
@@ -223,7 +223,7 @@
         <text x="456" y="468" fill="#1B1F3B" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">+ plan(mask, s, g): Path|None</text>
         <text x="456" y="484" fill="#475278" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">+ distance_field(): ndarray</text>
 
-        <!-- Class 7: AStarPlanner (Person B — 2 compartments, h=84) -->
+        <!-- Class 7: AStarPlanner (Person B: 2 compartments, h=84) -->
         <rect x="700" y="412" width="224" height="84" rx="6" fill="#FAF8F4"/>
         <rect x="700" y="412" width="224" height="84" rx="6" fill="#FFFFFF" stroke="#1B1F3B" stroke-width="1.1"/>
         <text x="812" y="426" fill="#545D82" font-size="7.5" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.12em">PERSON B · UPGRADE</text>

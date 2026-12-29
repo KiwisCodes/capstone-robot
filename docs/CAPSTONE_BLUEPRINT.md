@@ -1,4 +1,4 @@
-# Autonomous Delivery Robot Capstone — Master Engineering Blueprint
+# Autonomous Delivery Robot Capstone: Master Engineering Blueprint
 
 > **Course:** Collective Robotics / Autonomous Mobile Robots (VGU, Winter Semester 2026/27)  
 > **Lecturer:** Prof. Dr. Javad Ghofrani · **TA:** Tran Hai Duong  
@@ -31,7 +31,7 @@ We are building a **2D autonomous delivery robot simulation from scratch** in wh
 | **Array Math** | `numpy >= 2.0` | 2D occupancy grid array (`float32`), small vectors/matrices | Explicitly approved by brief (*"numpy is fine"*). Keeps log-odds grid & inflation clean while all robotics algorithms remain 100% manual. |
 | **Testing** | `pytest >= 8.0` | Automated unit tests for R1–R4 | Verifies kinematics, drift, Bresenham ray-tracing, log-odds updates, Wavefront & A\* without launching a window. |
 
-### Project Initialization (Day 1 — 5 Minutes)
+### Project Initialization (Day 1, 5 Minutes)
 ```bash
 uv init capstone-robot --python 3.12
 cd capstone-robot
@@ -45,10 +45,10 @@ uv add --dev pytest
 
 Open any of these self-contained HTML diagrams directly in a browser:
 
-1. **[01-tick-architecture.html](./diagrams/01-tick-architecture.html)** — *1-Tick Sense-Plan-Act Architecture & True World vs. Robot Belief Boundary* (use this to walk the TA through Demo step `b`).
-2. **[02-start-to-end-flowchart.html](./diagrams/02-start-to-end-flowchart.html)** — *Start-to-End Autonomous Delivery Flowchart* (complete runtime control flow from seed init through sensing, mapping, replanning, driving, and terminal outcomes).
-3. **[03-oop-class-contracts.html](./diagrams/03-oop-class-contracts.html)** — *OOP Class Contracts & 2-Person Ownership Map* (exact classes, ABCs, compositions, and structural information barrier).
-4. **[04-two-person-phase-swimlane.html](./diagrams/04-two-person-phase-swimlane.html)** — *2-Person Phase-by-Phase Roadmap & Cross-Review Swimlane* (Phases 0–4 parallel tracks, interface handoffs, and TA demo dry-run).
+1. **[01-tick-architecture.html](./diagrams/01-tick-architecture.html):** *1-Tick Sense-Plan-Act Architecture & True World vs. Robot Belief Boundary* (use this to walk the TA through Demo step `b`).
+2. **[02-start-to-end-flowchart.html](./diagrams/02-start-to-end-flowchart.html):** *Start-to-End Autonomous Delivery Flowchart* (complete runtime control flow from seed init through sensing, mapping, replanning, driving, and terminal outcomes).
+3. **[03-oop-class-contracts.html](./diagrams/03-oop-class-contracts.html):** *OOP Class Contracts & 2-Person Ownership Map* (exact classes, ABCs, compositions, and structural information barrier).
+4. **[04-two-person-phase-swimlane.html](./diagrams/04-two-person-phase-swimlane.html):** *2-Person Phase-by-Phase Roadmap & Cross-Review Swimlane* (Phases 0–4 parallel tracks, interface handoffs, and TA demo dry-run).
 
 ---
 
@@ -60,7 +60,7 @@ Open any of these self-contained HTML diagrams directly in a browser:
 | **Lec 2** (`VGU_CollRob2`) | **Probabilistic Belief** (Slide 11); **Proprioceptive** (wheel encoders, Slide 19) vs. **Exteroceptive active** (2D Lidar range rays, Slide 26); **Accuracy vs. Precision** (Slide 37); **Systematic Errors** (fixed offset/bias) vs. **Random Errors** (Gaussian $\mathcal{N}(0,\sigma^2)$, Slide 38); Failure conditions (Slide 43). | `EncoderSensor` (speed-scaled Gaussian + systematic wheel bias) & `RangeSensor` (multi-ray lidar + Gaussian range noise + max-range cutoff). |
 | **Lec 3** (`VGU_CollRob3`) | **Wheeled Locomotion**: Standard fixed wheel 2-DoF non-holonomic constraint (no sideways motion, Slide 21); Differential drive with two active wheels + passive caster for static stability (Slides 25–28). | `RobotConfig` (`wheel_radius r`, `half_axle l`, `body_radius R`, `max_wheel_speed`). |
 | **Lec 4** (`VGU_CollRob4`) | **Global Pose** $p = [x, y, \theta]^T$ and Rotation Matrix $R(\theta)$ (Slide 15); **Differential Drive Forward Kinematics** (Slides 17–21): $v = \frac{r}{2}(\dot{\varphi}_R + \dot{\varphi}_L)$, $\omega = \frac{r}{2l}(\dot{\varphi}_R - \dot{\varphi}_L)$, $\dot{x}=v\cos\theta$, $\dot{y}=v\sin\theta$, $\dot{\theta}=\omega$; **Inverse Kinematics**: $\dot{\varphi}_R = \frac{v + l\omega}{r}$, $\dot{\varphi}_L = \frac{v - l\omega}{r}$; ICR (Slide 20, 36); Non-holonomic sliding constraint (Slide 28, 41). | `DifferentialDriveModel` (`forward_step`, `inverse_kinematics`) used identically by both `TrueWorld` (physics) and `EncoderOdometry` (DRY!). |
-| **Lec 5** (`VGU_CollRob5`) | **Metric Maps — 2D Occupancy Grid** (Slide 17): $(r, w, h, o_x, o_y, OC)$ with $OC_{i,j} \in [0, 1]$; Discretisation trade-off (Lec 2 Slide 33); Global static walls vs. local dynamic obstacle updates (Slide 10); Uncertainty representation (Slide 9). | `OccupancyGrid` (log-odds matrix converted to $OC \in [0,1]$, thresholded to `UNKNOWN / FREE / OCCUPIED`, Bresenham ray-marking). |
+| **Lec 5** (`VGU_CollRob5`) | **Metric Maps: 2D Occupancy Grid** (Slide 17): $(r, w, h, o_x, o_y, OC)$ with $OC_{i,j} \in [0, 1]$; Discretisation trade-off (Lec 2 Slide 33); Global static walls vs. local dynamic obstacle updates (Slide 10); Uncertainty representation (Slide 9). | `OccupancyGrid` (log-odds matrix converted to $OC \in [0,1]$, thresholded to `UNKNOWN / FREE / OCCUPIED`, Bresenham ray-marking). |
 | **Lec 6** (`VGU_CollRob6`) | **Soundness & Completeness** (Slide 15); **Configuration Space (C-space)** obstacle enlargement by robot body radius (Slide 16); **Wavefront Algorithm** (BFS from goal to start, Slides 21–22); **A\* Search** $f(n)=g(n)+h(n)$ with admissible heuristic (Slide 20); Replanning & real-time latency separation (Slide 50). | `C-space inflation` inside `OccupancyGrid.planning_grid()`, `WavefrontPlanner` (Mode 1), `AStarPlanner` (Mode 2), `WaypointController` + replan trigger. |
 | **Lec 7–8** *(Optional Phase 5)* | **Recursive Bayes Filter** (Prediction + Measurement update); **EKF** (Lec 7 Slides 36–37) or **Monte Carlo / Particle Filter** (Lec 8 Slides 20–30) with known wall landmarks. | Optional `LandmarkLocalizer` ABC plugged into `RobotAgent` ONLY after R1–R4 pass all tests. |
 
@@ -68,35 +68,35 @@ Open any of these self-contained HTML diagrams directly in a browser:
 
 ## 5. Clean OOP & DRY Package Architecture
 
-Every single formula exists in **one** place (DRY). For example, `DifferentialDriveModel.integrate_pose(pose, wl, wr, dt)` is called by **both** `TrueWorld` (with true wheel speeds) and `EncoderOdometry` (with noisy encoder speeds) — zero duplicated kinematics math!
+Every single formula exists in **one** place (DRY). For example, `DifferentialDriveModel.integrate_pose(pose, wl, wr, dt)` is called by **both** `TrueWorld` (with true wheel speeds) and `EncoderOdometry` (with noisy encoder speeds), with zero duplicated kinematics math!
 
 ```text
 capstone-robot/
 ├── pyproject.toml                  # uv project (pygame-ce, numpy, pytest)
 ├── main.py                         # Thin entry point: wires Config → Engine → PygameRenderer
 ├── src/
-│   ├── core/                       # SHARED CONTRACTS (Day 1 — both teammates co-author)
+│   ├── core/                       # SHARED CONTRACTS (Day 1: both teammates co-author)
 │   │   ├── types.py                # Frozen dataclasses: Pose, WheelCmd, EncoderReading, ScanReading, Cell
 │   │   └── config.py               # SimConfig, RobotConfig, NoiseConfig, GridConfig (all SI units)
-│   ├── world/                      # PERSON A — Ground Truth & Exteroceptive Sensing
+│   ├── world/                      # PERSON A: Ground Truth & Exteroceptive Sensing
 │   │   ├── true_world.py           # Building walls, seeded random obstacles, collision check, physics step
 │   │   └── range_sensor.py         # Multi-ray analytic/DDA ray-casting against TrueWorld + Gaussian noise
-│   ├── perception/                 # PERSON A — World Model (R3)
+│   ├── perception/                 # PERSON A: World Model (R3)
 │   │   └── occupancy_grid.py       # Log-odds OC matrix, 3-state thresholds, Bresenham update, C-space inflation
-│   ├── motion/                     # PERSON B — Kinematics & Odometry (R1 + R2)
+│   ├── motion/                     # PERSON B: Kinematics & Odometry (R1 + R2)
 │   │   ├── kinematics.py           # DifferentialDriveModel (FK + IK + speed clamping + angle wrapping)
 │   │   ├── encoder_sensor.py       # Noisy wheel encoder simulator (Gaussian + systematic bias)
 │   │   └── odometry.py             # EncoderOdometry dead-reckoning estimator (R2)
-│   ├── planning/                   # PERSON B — Planners & Control (R4 + R1)
+│   ├── planning/                   # PERSON B: Planners & Control (R4 + R1)
 │   │   ├── base.py                 # Planner ABC: plan(grid, start_cell, goal_cell) -> list[Cell] | None
 │   │   ├── wavefront.py            # Mode 1 (Primary): Wavefront / BFS planner (Lec 6 Slides 21–22)
 │   │   ├── astar.py                # Mode 2 (Upgrade): 8-connected A* planner (Lec 6 Slide 20)
 │   │   └── controller.py           # Lookahead (v, ω) waypoint follower + replan trigger → IK wheel cmds
-│   ├── agent/                      # SHARED INTEGRATION — Strict Belief Boundary
+│   ├── agent/                      # SHARED INTEGRATION: Strict Belief Boundary
 │   │   └── robot_agent.py          # Holds ONLY Odometry + OccupancyGrid + Planner + Controller (NO TrueWorld!)
-│   ├── engine/                     # SHARED INTEGRATION — 1-Tick Sense-Plan-Act Loop
+│   ├── engine/                     # SHARED INTEGRATION: 1-Tick Sense-Plan-Act Loop
 │   │   └── simulation.py           # Owns TrueWorld + RobotAgent; runs tick(dt), tracks state & stats
-│   └── ui/                         # PERSON A — Visualization Only (pixels live ONLY here!)
+│   └── ui/                         # PERSON A: Visualization Only (pixels live ONLY here!)
 │       └── renderer.py             # Split-view (True World | Robot Map), poses, rays, path, HUD, seed, toggles
 └── tests/                          # CROSS-OWNED UNIT TESTS (each person helps test the other's modules!)
     ├── test_kinematics.py          # Equal/opposite/single wheel tests, FK↔IK round-trip
@@ -107,7 +107,7 @@ capstone-robot/
 
 ### How OOP Enforces the Capstone Information Barrier
 - `TrueWorld` knows **all walls, hidden obstacles, and `true_pose`**.
-- `RobotAgent.__init__` accepts **only** `(start_pose, goal_pos, known_walls_grid, kinematics, planner, controller)` — it literally has **no pointer** to `TrueWorld`.
+- `RobotAgent.__init__` accepts **only** `(start_pose, goal_pos, known_walls_grid, kinematics, planner, controller)`; it literally has **no pointer** to `TrueWorld`.
 - On every tick `dt`, `SimulationEngine.tick(dt)` executes the exact 4-step Sense–Update–Plan–Act contract:
   1. **Sense:** `enc = encoder_sensor.measure(last_cmd)` and `scan = range_sensor.scan(true_world, true_pose)`.
   2. **Estimate & Map:** `robot_agent.update_belief(enc, scan, dt)` updates `est_pose` (via `EncoderOdometry`) and marks rays on `OccupancyGrid` **anchored at `est_pose`** (NOT `true_pose`!).
@@ -122,11 +122,11 @@ capstone-robot/
 
 ---
 
-### Phase 0 — Shared Contracts, Coordinate Conventions & Environment (Day 1 Morning · Both)
+### Phase 0: Shared Contracts, Coordinate Conventions & Environment (Day 1 Morning · Both)
 
 #### Slide-to-Project Questions to Answer First
 1. **(Lec 4 Slide 15 & Brief Rule 3) What is our global coordinate frame and unit convention?**
-   - **Answer:** Right-handed 2D metric frame in **metres (`m`)**, **seconds (`s`)**, and **radians (`rad`)**. Origin $(0, 0)$ is the bottom-left (or top-left — pick **one** consistently! **Recommendation:** origin $(0,0)$ at top-left of building with $+x$ right, $+y$ down so it maps cleanly to row/col indices `col = floor(x / res)`, `row = floor(y / res)` and Pygame Y-down; or standard math Y-up and flip Y only in `renderer.py` — **we recommend standard math Y-up `(x right, y up, θ CCW from +x)`** so $\dot{x} = v\cos\theta$, $\dot{y} = v\sin\theta$, and $\omega > 0$ = counter-clockwise left turn match every slide in Lecture 4!).
+   - **Answer:** Right-handed 2D metric frame in **metres (`m`)**, **seconds (`s`)**, and **radians (`rad`)**. Origin $(0, 0)$ is the bottom-left (or top-left; pick **one** consistently! **Recommendation:** origin $(0,0)$ at top-left of building with $+x$ right, $+y$ down so it maps cleanly to row/col indices `col = floor(x / res)`, `row = floor(y / res)` and Pygame Y-down; or standard math Y-up and flip Y only in `renderer.py`; **we recommend standard math Y-up `(x right, y up, θ CCW from +x)`** so $\dot{x} = v\cos\theta$, $\dot{y} = v\sin\theta$, and $\omega > 0$ = counter-clockwise left turn match every slide in Lecture 4!).
 2. **(Lec 4 Slides 17, 21, 22) Is $l$ the half-wheelbase or full wheelbase?**
    - **Answer:** Careful! Lecture 4 Slide 17 & Slide 21 define $l$ as the **half-distance** from robot center to each wheel (so full axle width $L = 2l$ and $\omega = \frac{r(\dot{\varphi}_R - \dot{\varphi}_L)}{2l}$), whereas Slide 22 casually calls $l$ "wheelbase". In code we name the attribute **`half_axle_length: float`** (e.g., `0.15 m`, full track width `0.30 m`) and **`wheel_radius: float = 0.05 m`** so there is **zero ambiguity** on the whiteboard or in code.
 3. **(Brief Rule 2) What exact immutable data structures cross the `TrueWorld ↔ RobotAgent` boundary?**
@@ -144,7 +144,7 @@ capstone-robot/
 
 ---
 
-### Phase 1 — Differential Drive Kinematics (R1) & True World Physics (Day 1 Afternoon – Day 2 · Parallel)
+### Phase 1: Differential Drive Kinematics (R1) & True World Physics (Day 1 Afternoon – Day 2 · Parallel)
 
 #### Slide-to-Project Questions to Answer Before Coding
 1. **(Lec 4 Slides 18–21 & Demo Q1) Write the exact Forward Kinematics equations. What happens when $\dot{\varphi}_L = \dot{\varphi}_R$, when $\dot{\varphi}_L = -\dot{\varphi}_R$, and when one wheel is 0?**
@@ -159,11 +159,11 @@ capstone-robot/
      $$\dot{\varphi}_R = \frac{v + l\omega}{r}, \qquad \dot{\varphi}_L = \frac{v - l\omega}{r}$$
      *Saturation detail:* If $\max(|\dot{\varphi}_L|, |\dot{\varphi}_R|) > \dot{\varphi}_{\max}$, scale **both** wheel speeds proportionally by $\frac{\dot{\varphi}_{\max}}{\max(|\dot{\varphi}_L|, |\dot{\varphi}_R|)}$ so the curvature $\omega/v$ (turn radius) is preserved instead of distorting the turn!
 3. **(Lec 4 Slide 21) Euler vs. Midpoint (RK2) integration for pose update over `dt`?**
-   - **Answer:** Using midpoint heading $\theta_{\text{mid}} = \theta + \frac{1}{2}\omega\,\Delta t$ gives $x' = x + v\cos(\theta_{\text{mid}})\,\Delta t$, $y' = y + v\sin(\theta_{\text{mid}})\,\Delta t$, $\theta' = \text{wrap}(\theta + \omega\,\Delta t)$ — just 1 extra line over Euler, matches exact arc integration closely for small $\Delta t = 0.05\text{ s}$ (`20 Hz` physics).
+   - **Answer:** Using midpoint heading $\theta_{\text{mid}} = \theta + \frac{1}{2}\omega\,\Delta t$ gives $x' = x + v\cos(\theta_{\text{mid}})\,\Delta t$, $y' = y + v\sin(\theta_{\text{mid}})\,\Delta t$, $\theta' = \text{wrap}(\theta + \omega\,\Delta t)$, which is just 1 extra line over Euler, matches exact arc integration closely for small $\Delta t = 0.05\text{ s}$ (`20 Hz` physics).
 4. **(Lec 3 Slide 21 & Lec 4 Slide 41) Why can't our robot slide sideways to dodge an obstacle?**
    - **Answer:** Standard fixed wheels impose a **non-holonomic sliding constraint** ($v_{\text{lateral}} = 0$ in the robot's local frame, Lec 4 Slide 28). So our controller must turn (`ω`) before or while driving forward (`v`).
 5. **(Brief: Known Walls + Seeded Obstacles) How should `TrueWorld` guarantee a fair, reproducible seeded map?**
-   - **Answer:** Use an isolated `np.random.Generator(np.random.PCG64(seed))` (never global `random` state!). Building walls are fixed geometric rectangles/segments (known to both `TrueWorld` and initial `OccupancyGrid`). Random obstacles (boxes/pillars of varying sizes, e.g. `0.4–1.0 m`) are placed strictly with clear keep-out zones around Start $S$ and Goal $G$. Note: Some seeds *may* legitimately seal off all paths to $G$ — and that's actually GREAT for testing Demo Q4 (*"What does your planner do when no path exists?"*).
+   - **Answer:** Use an isolated `np.random.Generator(np.random.PCG64(seed))` (never global `random` state!). Building walls are fixed geometric rectangles/segments (known to both `TrueWorld` and initial `OccupancyGrid`). Random obstacles (boxes/pillars of varying sizes, e.g. `0.4–1.0 m`) are placed strictly with clear keep-out zones around Start $S$ and Goal $G$. Note: Some seeds *may* legitimately seal off all paths to $G$, and that's actually GREAT for testing Demo Q4 (*"What does your planner do when no path exists?"*).
 
 #### Step-by-Step Tasks (Phase 1)
 - **Person B (`src/motion/kinematics.py`):**
@@ -176,7 +176,7 @@ capstone-robot/
 
 ---
 
-### Phase 2 — Noisy Wheel Encoders & Pose Estimation / Odometry (R2) (Day 2 Evening – Day 3)
+### Phase 2: Noisy Wheel Encoders & Pose Estimation / Odometry (R2) (Day 2 Evening – Day 3)
 
 #### Slide-to-Project Questions to Answer Before Coding
 1. **(Lec 2 Slides 19, 37–38) How do we model both Systematic and Random errors in simulated wheel encoders?**
@@ -185,7 +185,7 @@ capstone-robot/
      $$\tilde{\dot{\varphi}}_R = (1 + b_R)\,\dot{\varphi}_R + \varepsilon_R, \qquad \varepsilon_R \sim \mathcal{N}\!\left(0,\; (\sigma_{\text{rel}}|\dot{\varphi}_R| + \sigma_0)^2\right)$$
      - $b_L, b_R$ (e.g., $+0.015$, $-0.010$): **systematic error** (slightly mismatched tire radius / wheel slip bias, Lec 2 Slide 38).
      - $\varepsilon_L, \varepsilon_R$: **random Gaussian error** scaled by wheel speed (faster motion = more slip/variance, Lec 8 velocity noise principle) + small baseline floor $\sigma_0$ (only when moving, so a stationary robot doesn't jitter).
-     - **Important:** When the robot physically hits an obstacle in `TrueWorld` (slipping/blocked wheels), `true_pose` stops moving, while wheels may still report motion (or report slip) — creating a super realistic belief-vs-reality divergence!
+     - **Important:** When the robot physically hits an obstacle in `TrueWorld` (slipping/blocked wheels), `true_pose` stops moving, while wheels may still report motion (or report slip), creating a super realistic belief-vs-reality divergence!
 2. **(Demo Q2) Why does the estimated pose drift away from the true pose, and what makes it drift faster?**
    - **Answer:** Odometry is **open-loop dead reckoning** (integrating noisy wheel increments over time without any external reference). Every tick's error adds to the previous estimate (random walk variance grows linearly with distance/time, $\propto t$). Specifically, **heading error $\Delta\theta$ is the worst culprit**: a small $5^\circ$ heading error causes lateral position error to grow *linearly with every metre driven forward* ($\Delta y \approx d \sin\Delta\theta$). What makes it drift **faster**?
      - Higher encoder variance $\sigma_{\text{rel}}$ or larger systematic wheel bias $b_L \neq b_R$ (causes constant curve bias!).
@@ -206,11 +206,11 @@ capstone-robot/
 
 ---
 
-### Phase 3 — Range Sensor & Probabilistic Occupancy Grid Mapping (R3) (Day 3 – Day 4)
+### Phase 3: Range Sensor & Probabilistic Occupancy Grid Mapping (R3) (Day 3 – Day 4)
 
 #### Slide-to-Project Questions to Answer Before Coding
 1. **(Lec 2 Slide 26 & Brief R3) How many rays, field of view, and max range should our 2D range sensor have?**
-   - **Answer:** e.g., **15–21 rays** across a **180° front arc** (or **24 rays across 360°** — **Recommendation: 15–19 rays across 180°–240° front-facing arc, max range `3.5 m`**). Why? Front-facing fan looks unmistakably like a real mobile robot sensor, leaves areas behind the robot visibly `UNKNOWN` (great for Demo Q3!), and 15–19 rays are fast, readable on screen, and still catch narrow obstacles.
+   - **Answer:** e.g., **15–21 rays** across a **180° front arc** (or **24 rays across 360°**; **Recommendation: 15–19 rays across 180°–240° front-facing arc, max range `3.5 m`**). Why? Front-facing fan looks unmistakably like a real mobile robot sensor, leaves areas behind the robot visibly `UNKNOWN` (great for Demo Q3!), and 15–19 rays are fast, readable on screen, and still catch narrow obstacles.
 2. **(Lec 2 Slide 38) How do we cast rays against `TrueWorld` and add range noise?**
    - **Answer:** Analytic ray-vs-segment / ray-vs-AABB intersection (exact continuous distance $d_{\text{true}} \in [0, R_{\max}]$) against all true walls and hidden obstacles. If a ray hits at $d_{\text{true}} < R_{\max}$, return $\tilde{d} = \text{clip}(d_{\text{true}} + \mathcal{N}(0, \sigma_r^2),\; 0.05,\; R_{\max})$ with `hit = True`; otherwise return `R_max` with `hit = False`.
 3. **(Lec 5 Slide 17 & Demo Q3) How does log-odds occupancy grid updating work, and which cells become Free, Occupied, or stay Unknown?**
@@ -228,7 +228,7 @@ capstone-robot/
 4. **(Lec 6 Slide 16) How do we build the C-space inflated planning grid without corrupting the visual occupancy grid?**
    - **Answer:** Keep the raw `OccupancyGrid` (log-odds / 3-state) untouched for display and updates. Expose a derived `get_planning_mask(robot_radius_m)` method that marks a cell blocked if it is `OCCUPIED` OR within Euclidean distance $\le R_{\text{inflate}}$ (`robot_radius + safety_margin`, e.g., `1–2` cells) of any `OCCUPIED` cell. Never mutate the raw belief grid!
 5. **(Crucial subtlety!) What happens to the occupancy map when odometry drifts?**
-   - **Answer:** Because the robot places ray endpoints relative to its **estimated pose** $\hat{p}$, pose drift causes obstacles to be painted slightly shifted (or "double-walled") on the robot's map! This is **not a bug** — it is a classic real-world robotics phenomenon directly illustrating why R2 drift matters and gives you an extraordinary explanation for the TA demo!
+   - **Answer:** Because the robot places ray endpoints relative to its **estimated pose** $\hat{p}$, pose drift causes obstacles to be painted slightly shifted (or "double-walled") on the robot's map! This is **not a bug**: it is a classic real-world robotics phenomenon directly illustrating why R2 drift matters and gives you an extraordinary explanation for the TA demo!
 
 #### Step-by-Step Tasks (Phase 3)
 - **Person A (`src/world/range_sensor.py`, `src/perception/occupancy_grid.py`):**
@@ -241,19 +241,19 @@ capstone-robot/
 
 ---
 
-### Phase 4 — Path Planning (Wavefront + A\*), Replanning & Autonomous Control (R4 + R1) (Day 4 – Day 6)
+### Phase 4: Path Planning (Wavefront + A\*), Replanning & Autonomous Control (R4 + R1) (Day 4 – Day 6)
 
 #### Slide-to-Project Questions to Answer Before Coding
-1. **(Lec 6 Slides 21–22) How does Wavefront (Mode 1 — Primary) work on our occupancy grid?**
+1. **(Lec 6 Slides 21–22) How does Wavefront (Mode 1: Primary) work on our occupancy grid?**
    - **Answer:** BFS expanding **backward from the Goal cell $G$**:
      1. Mark all C-space-blocked (`OCCUPIED` + inflated) cells as `-1` (impassable). Treat **`UNKNOWN` and `FREE` as traversable** (optimistic planning: the robot assumes unexplored rooms might be open until its sensor proves otherwise!).
      2. Initialize `dist[goal] = 0`, push `goal` into a `collections.deque` FIFO queue.
      3. Pop cell `c`; for each valid 4-neighbor (or 8-neighbor) `n` that is traversable and unlabeled, set `dist[n] = dist[c] + 1` and push `n`. Stop early when `start` is reached (or continue slightly for full heatmap visualization!).
      4. **Path Extraction:** Start at `start` cell; repeatedly step to the neighbor with strictly smallest `dist` until reaching `goal` (`dist == 0`).
    - **Why Wavefront first?** ~35 lines of pure Python (`deque`), provably **sound and complete** (Lec 6 Slide 15), guaranteed shortest path in grid hops, zero heuristic bugs, and we can optionally visualize the wavefront distance gradient on the map!
-2. **(Lec 6 Slide 20) How does 8-connected A\* (Mode 2 — Toggleable Upgrade) improve on Wavefront?**
+2. **(Lec 6 Slide 20) How does 8-connected A\* (Mode 2: Toggleable Upgrade) improve on Wavefront?**
    - **Answer:** Uses `heapq` priority queue ordered by $f(n) = g(n) + h(n)$:
-     - **8-connected moves:** orthogonal cost $1.0$, diagonal cost $\sqrt{2}$ — with **no corner cutting** (a diagonal move `(dx, dy)` is allowed ONLY if both adjacent cardinal cells `(x+dx, y)` and `(x, y+dy)` are also free!).
+     - **8-connected moves:** orthogonal cost $1.0$, diagonal cost $\sqrt{2}$, with **no corner cutting** (a diagonal move `(dx, dy)` is allowed ONLY if both adjacent cardinal cells `(x+dx, y)` and `(x, y+dy)` are also free!).
      - **Admissible & consistent heuristic:** Octile distance $h(n) = \max(|\Delta x|, |\Delta y|) + (\sqrt{2}-1)\min(|\Delta x|, |\Delta y|)$ (or Euclidean distance).
      - **Why smoother?** Produces diagonal straight segments instead of stair-stepping, expands far fewer nodes than BFS/Wavefront, and stays 100% optimal.
 3. **(Demo Q4) What happens when NO path exists (blocked corridor, or robot starts inside inflated margin)?**
@@ -271,7 +271,7 @@ capstone-robot/
      2. Pick the first waypoint along the remaining path at distance $\ge L_{\text{lookahead}}$ (e.g., `0.40 m`) from `est_pose` (or the final goal if closer).
      3. Compute desired heading $\theta_{\text{des}} = \text{atan2}(y_w - \hat{y}, x_w - \hat{x})$ and wrapped heading error $e_\theta = \text{wrap}(\theta_{\text{des}} - \hat{\theta}) \in [-\pi, \pi]$.
      4. **Turn-then-drive / smooth proportional law:**
-        - If $|e_\theta| > 45^\circ$: rotate in place ($v = 0$, $\omega = \text{clip}(k_\omega e_\theta, -\omega_{\max}, \omega_{\max})$) — prevents wide arcs that clip doorways!
+        - If $|e_\theta| > 45^\circ$: rotate in place ($v = 0$, $\omega = \text{clip}(k_\omega e_\theta, -\omega_{\max}, \omega_{\max})$), which prevents wide arcs that clip doorways!
         - Else: $v = v_{\max} \cdot \cos(e_\theta) \cdot \min(1, \frac{d_{\text{goal}}}{0.5})$ and $\omega = \text{clip}(k_\omega e_\theta, -\omega_{\max}, \omega_{\max})$.
      5. Pass $(v, \omega)$ into `DifferentialDriveModel.inverse_kinematics(v, ω)` → `WheelCmd(wl, wr)`.
      6. Goal reached when $\|\mathbf{p}_{\text{est}} - \mathbf{p}_{\text{goal}}\| < 0.25\text{ m}$ → command `WheelCmd(0, 0)`, status = `GOAL_REACHED`!
@@ -279,8 +279,8 @@ capstone-robot/
 #### Step-by-Step Tasks (Phase 4)
 - **Person B (`src/planning/base.py`, `wavefront.py`, `astar.py`, `controller.py`):**
   - [ ] Define `Planner` ABC (`plan(blocked_mask, start_cell, goal_cell) -> list[Cell] | None`).
-  - [ ] Implement `WavefrontPlanner` (Mode 1 — Primary) first; test end-to-end immediately!
-  - [ ] Implement `AStarPlanner` (Mode 2 — Upgrade, 8-connected with no-corner-cutting + octile heuristic).
+  - [ ] Implement `WavefrontPlanner` (Mode 1: Primary) first; test end-to-end immediately!
+  - [ ] Implement `AStarPlanner` (Mode 2: Upgrade, 8-connected with no-corner-cutting + octile heuristic).
   - [ ] Implement `WaypointController` (lookahead selection + turn-in-place / proportional `(v, ω)` + IK call + replan trigger).
 - **Both (`src/agent/robot_agent.py`, `src/engine/simulation.py`, `main.py`):**
   - [ ] Wire `RobotAgent` and `SimulationEngine.tick(dt)` strictly honoring the 4-stage Sense → Estimate/Map → Plan → Act tick.
@@ -297,11 +297,11 @@ capstone-robot/
 
 ---
 
-### Phase 5 — Demo Polish, Failure Analysis & Optional Stretch (Day 6 Evening – Day 7)
+### Phase 5: Demo Polish, Failure Analysis & Optional Stretch (Day 6 Evening – Day 7)
 
 1. **Mandatory Demo Polish (Priority 1):**
    - Run 20 seeds (`seed=1..20`) and log success rate, replan counts, and drift metrics.
-   - Select **1 reproducible Failure Seed + Noise Preset** (e.g., high systematic wheel bias causes the estimated pose to drift sideways by `0.5 m`; the robot believes it is centered in a doorway, drives forward, physically bumps the true doorframe, and paints a shifted ghost wall on its belief map — then explain every line of why its action followed logically from its belief!).
+   - Select **1 reproducible Failure Seed + Noise Preset** (e.g., high systematic wheel bias causes the estimated pose to drift sideways by `0.5 m`; the robot believes it is centered in a doorway, drives forward, physically bumps the true doorframe, and paints a shifted ghost wall on its belief map; then explain every line of why its action followed logically from its belief!).
    - Do a timed **10-minute TA Demo Dry-Run** where Person A explains Person B's kinematics/planner on a whiteboard and Person B explains Person A's sensor/occupancy grid on a whiteboard.
 2. **Optional "Above and Beyond" (ONLY if Phases 0–4 are 100% done early):**
    - Add `src/localization/particle_filter.py` (Monte Carlo Localization from Lecture 8) using 4–6 known wall beacons, behind a toggleable `L` key (`MCL: OFF / ON`), so you can show the TA the exact same failure seed failing with odometry alone (`OFF`) and succeeding with particle-filter correction (`ON`).
@@ -337,6 +337,6 @@ capstone-robot/
 | **1. Walk through one tick (`Sense → Map → Plan → Act`)** | Pause (`Space`), hit `S` (1-tick step), and point directly to `SimulationEngine.tick(dt)` + Diagram 1: `RangeSensor`/`EncoderSensor` → `RobotAgent.update_belief()` → `Planner.plan()` (on trigger) → `WaypointController` → `IK` → `TrueWorld.step_robot()`. |
 | **2. Write FK on the board. Equal vs. opposite wheel speeds?** | $v = \frac{r}{2}(\dot{\varphi}_R+\dot{\varphi}_L)$, $\omega = \frac{r}{2l}(\dot{\varphi}_R-\dot{\varphi}_L)$, $\dot{x}=v\cos\theta$, $\dot{y}=v\sin\theta$, $\dot{\theta}=\omega$. Equal $\Rightarrow \omega=0$ straight line (ICR at $\infty$). Opposite $\Rightarrow v=0$ spin in place (ICR at center). |
 | **3. Why does estimated pose drift, and what makes it drift faster?** | Open-loop integration accumulates every tick's random Gaussian + systematic encoder error; small heading errors rotate all subsequent forward travel. Faster drift from: higher $\sigma_{\text{rel}}$, stronger bias $b_L \neq b_R$, frequent turns, collision wheel slip, or narrower axle $2l$. |
-| **4. Point to a FREE cell & UNKNOWN cells — why?** | FREE: sensor rays passed through that cell without hitting, lowering log-odds below `0.35`. UNKNOWN: cells behind obstacles (occluded), beyond max range `3.5 m`, or outside the sensor's FOV — never intersected by a ray (`OC ≈ 0.50`). |
+| **4. Point to a FREE cell & UNKNOWN cells: why?** | FREE: sensor rays passed through that cell without hitting, lowering log-odds below `0.35`. UNKNOWN: cells behind obstacles (occluded), beyond max range `3.5 m`, or outside the sensor's FOV, so never intersected by a ray (`OC ≈ 0.50`). |
 | **5. Why does your planner find this path? What if no path exists?** | Wavefront (BFS from $G$) guarantees minimum grid steps on the C-space inflated belief grid (treating Unknown optimistically as traversable). A\* (`P` toggle) finds minimum Euclidean/octile path with 8-connected no-corner-cutting moves. If no path exists, planner returns `None` → robot commands `(0, 0)` and enters `NO_PATH_FOUND`. |
 | **6. Show one failure: belief vs. reality!** | Hit `F` (curated failure seed + `HIGH` bias): estimated pose drifts laterally; the robot *believes* it is aligned with the doorway and commands straight wheel speeds `(φ̇_L = φ̇_R)`, colliding with the real doorframe and painting a shifted obstacle on its map. Every action was optimal *for its mistaken belief*. |
