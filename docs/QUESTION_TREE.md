@@ -43,7 +43,8 @@ What do we need to do to build an autonomous delivery robot simulation from scra
 │
 ├── 2. THE ROBOT BODY & MOTION (R1) (What is the robot, and how does it move?)
 │   ├── What physical drive mechanism does the robot have?
-│   │   ├── Wheel configuration? ................................................... [FIXED: 2-wheel differential drive + caster]
+│   │   ├── Wheel configuration? ................................................... [DECIDED: 2-wheel differential drive only (no caster)]
+│   │   ├── Why is no caster modeled in 2D simulation? ............................. [FIXED: adds no kinematic constraint, Lec 4 Slide 33; tipping not modeled]
 │   │   ├── Why can't the robot slide sideways? .................................... [FIXED: non-holonomic constraint, Lec 3–4]
 │   │   └── What are the robot's physical dimensions?
 │   │       ├── Robot body radius R (m)? ........................................... [OPEN: e.g., 0.20 m]
