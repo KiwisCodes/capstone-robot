@@ -1,0 +1,2362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Capstone UI Prototype | Autonomous Delivery Robot</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600;700&family=Geist:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  :root {
+    color-scheme: light;
+    /* Porcelain Atelier - Bright & Calm Edition */
+    --bg-canvas: #FAF8F4;
+    --bg-surface: #FFFFFF;
+    --bg-subtle: #F3F1EC;
+    --border-soft: #E0E3EC;
+    --border-strong: #C4C9D8;
+
+    --ink-primary: #1B1F3B;
+    --ink-secondary: #4A5268;
+    --ink-muted: #646D85;
+
+    --indigo-robot: #2B59C3;
+    --indigo-tint: #EAF0FF;
+    --coral-ghost: #E03E65;
+    --coral-text: #B81D46;
+    --coral-tint: #FDECEF;
+
+    --tangerine-fill: #F28C4B;
+    --tangerine-stroke: #C45A1C;
+    --tangerine-inner: #FBD0AD;
+    --tangerine-text: #9E400C;
+
+    --plum-obs: #6D42B5;
+    --plum-text: #562E9B;
+
+    --unknown-cell: #E2E6F0;
+    --cspace-cell: #F5DCE4;
+
+    --emerald-lidar: #0E9384;
+    --emerald-text: #086963;
+    --emerald-tint: #E6F7F4;
+
+    --mint-start: #12A17E;
+    --amber-goal: #F0A500;
+    --amber-text: #8A5400;
+    --amber-tint: #FFF5DA;
+
+    --cobalt-path: #2563EB;
+    --cobalt-text: #1D4ED8;
+    --cobalt-tint: #EFF6FF;
+
+    --font-serif: 'Instrument Serif', Georgia, serif;
+    --font-sans: 'Geist', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    --font-mono: 'Geist Mono', ui-monospace, SFMono-Regular, monospace;
+
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 16px;
+    --shadow-card: 0 1px 4px rgba(27, 31, 59, 0.045);
+    --shadow-window: 0 16px 38px rgba(27, 31, 59, 0.10), 0 2px 6px rgba(27, 31, 59, 0.05);
+  }
+
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    background: var(--bg-canvas);
+    color: var(--ink-primary);
+    font-family: var(--font-sans);
+    line-height: 1.5;
+    scrollbar-gutter: stable;
+  }
+
+  body {
+    margin: 0;
+    padding-block: 36px 64px;
+    padding-inline: clamp(16px, 3vw, 40px);
+    background: var(--bg-canvas);
+  }
+
+  svg {
+    display: block;
+    max-inline-size: 100%;
+    block-size: auto;
+  }
+
+  .page {
+    inline-size: 100%;
+    max-inline-size: 1320px;
+    margin-inline: auto;
+    display: grid;
+    gap: 36px;
+  }
+
+  /* Header */
+  .hero {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 18px;
+    padding-block-end: 22px;
+    border-block-end: 1px solid var(--border-soft);
+  }
+
+  .eyebrow {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--indigo-robot);
+    margin: 0 0 6px;
+  }
+
+  h1 {
+    font-family: var(--font-serif);
+    font-weight: 400;
+    font-size: clamp(32px, 4vw, 46px);
+    line-height: 1.06;
+    letter-spacing: -0.01em;
+    margin: 0 0 8px;
+    color: var(--ink-primary);
+  }
+
+  .subtitle {
+    margin: 0;
+    max-inline-size: 68ch;
+    font-size: 15px;
+    color: var(--ink-secondary);
+  }
+
+  .hero-pills {
+    display: flex;
+    flex-wrap: wrap;
+    flex-wrap: balance;
+    gap: 8px;
+  }
+
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding-block: 5px;
+    padding-inline: 11px;
+    border-radius: 999px;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-soft);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--ink-secondary);
+  }
+
+  .pill-dot {
+    inline-size: 7px;
+    block-size: 7px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  /* Section Headings */
+  .section-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    margin-block-end: 16px;
+  }
+
+  .section-title {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+  }
+
+  .section-num {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--ink-secondary);
+    background: var(--bg-surface);
+    border: 1px solid var(--border-soft);
+    padding-block: 3px;
+    padding-inline: 8px;
+    border-radius: 6px;
+  }
+
+  h2 {
+    font-family: var(--font-serif);
+    font-weight: 400;
+    font-size: 28px;
+    line-height: 1.15;
+    margin: 0;
+    color: var(--ink-primary);
+  }
+
+  .section-note {
+    margin: 0;
+    font-size: 13.5px;
+    color: var(--ink-secondary);
+  }
+
+  /* Section 1: Libraries & Palette */
+  .spec-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.35fr);
+    gap: 18px;
+  }
+
+  @media (max-width: 960px) {
+    .spec-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .panel {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-soft);
+    border-radius: var(--radius-lg);
+    padding: 20px;
+    box-shadow: var(--shadow-card);
+  }
+
+  .panel-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--ink-primary);
+    margin: 0 0 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .tag-ok {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--ink-secondary);
+    background: var(--bg-subtle);
+    border: 1px solid var(--border-soft);
+    padding: 2px 8px;
+    border-radius: 999px;
+  }
+
+  .lib-list {
+    display: grid;
+    gap: 10px;
+  }
+
+  .lib-row {
+    display: grid;
+    grid-template-columns: 152px minmax(0, 1fr);
+    gap: 12px;
+    align-items: start;
+    padding: 10px 12px;
+    border-radius: var(--radius-sm);
+    background: var(--bg-canvas);
+    border: 1px solid #EAE8E1;
+  }
+
+  .lib-name {
+    font-family: var(--font-mono);
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--ink-primary);
+  }
+
+  .lib-badge {
+    display: inline-block;
+    margin-block-start: 4px;
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    font-weight: 600;
+    color: var(--indigo-robot);
+    background: var(--indigo-tint);
+    padding: 1px 6px;
+    border-radius: 4px;
+  }
+
+  .lib-badge.none {
+    color: var(--coral-text);
+    background: var(--coral-tint);
+  }
+
+  .lib-desc {
+    font-size: 12.5px;
+    color: var(--ink-secondary);
+    line-height: 1.45;
+  }
+
+  .lib-desc code {
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    background: #FFFFFF;
+    border: 1px solid var(--border-soft);
+    padding: 0 4px;
+    border-radius: 4px;
+    color: var(--ink-primary);
+  }
+
+  .swatch-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(156px, 1fr));
+    gap: 9px;
+  }
+
+  .swatch {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 10px;
+    border-radius: var(--radius-sm);
+    background: var(--bg-canvas);
+    border: 1px solid #EAE8E1;
+    min-inline-size: 0;
+  }
+
+  .swatch-chip {
+    inline-size: 24px;
+    block-size: 24px;
+    border-radius: 6px;
+    flex-shrink: 0;
+    border: 1px solid rgba(27, 31, 59, 0.16);
+  }
+
+  .swatch-meta {
+    min-inline-size: 0;
+  }
+
+  .swatch-label {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--ink-primary);
+    line-height: 1.2;
+  }
+
+  .swatch-hex {
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    color: var(--ink-muted);
+    line-height: 1.3;
+  }
+
+  /* Section 2: 12 Atomic Asset Cards using CSS Subgrid */
+  .asset-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  @media (max-width: 1080px) {
+    .asset-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 680px) {
+    .asset-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .asset-card {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-soft);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-card);
+    overflow: clip;
+    display: grid;
+    grid-row: span 3;
+    grid-template-rows: auto 1fr auto;
+    grid-template-rows: subgrid;
+    row-gap: 0;
+  }
+
+  .asset-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 12px 14px 10px;
+    border-block-end: 1px solid #F0F1F6;
+  }
+
+  .asset-title-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-inline-size: 0;
+  }
+
+  .asset-num {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--ink-muted);
+    background: var(--bg-subtle);
+    padding: 2px 6px;
+    border-radius: 5px;
+  }
+
+  .asset-name {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--ink-primary);
+    margin: 0;
+  }
+
+  .req-badge {
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    font-weight: 600;
+    padding: 2px 7px;
+    border-radius: 999px;
+    flex-shrink: 0;
+    background: var(--bg-subtle);
+    color: var(--ink-secondary);
+    border: 1px solid var(--border-soft);
+  }
+
+  .asset-stage {
+    padding: 10px 14px;
+    background: var(--bg-canvas);
+    display: grid;
+    place-items: center;
+  }
+
+  .asset-foot {
+    padding: 10px 14px 12px;
+    background: var(--bg-surface);
+    border-block-start: 1px solid #F0F1F6;
+    display: grid;
+    gap: 4px;
+  }
+
+  .recipe-label {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--ink-muted);
+  }
+
+  .recipe-text {
+    font-size: 12.2px;
+    color: var(--ink-secondary);
+    line-height: 1.4;
+    margin: 0;
+  }
+
+  .recipe-text code {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--ink-primary);
+  }
+
+  /* Section 3: Interactive Combined Split-View Prototype */
+  .sim-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 14px;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-soft);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-card);
+    margin-block-end: 14px;
+  }
+
+  .toolbar-group {
+    display: flex;
+    flex-wrap: wrap;
+    flex-wrap: balance;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .toolbar-label {
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    color: var(--ink-muted);
+    margin-inline-end: 4px;
+  }
+
+  .ctrl-btn {
+    appearance: none;
+    border: 1px solid var(--border-soft);
+    background: var(--bg-canvas);
+    color: var(--ink-primary);
+    font-family: var(--font-sans);
+    font-size: 12px;
+    font-weight: 600;
+    padding: 5px 10px;
+    border-radius: 7px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+  }
+
+  .ctrl-btn:hover {
+    background: #EEF1F7;
+    border-color: var(--border-strong);
+  }
+
+  .ctrl-btn:focus-visible {
+    outline: 2px solid var(--indigo-robot);
+    outline-offset: 2px;
+  }
+
+  .ctrl-btn[aria-pressed="true"] {
+    background: var(--ink-primary);
+    border-color: var(--ink-primary);
+    color: #FFFFFF;
+  }
+
+  .ctrl-btn.toggle-btn[aria-pressed="true"] {
+    background: var(--indigo-tint);
+    border-color: var(--indigo-robot);
+    color: var(--indigo-robot);
+  }
+
+  .window-frame {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-strong);
+    border-radius: 14px;
+    box-shadow: var(--shadow-window);
+    overflow: clip;
+  }
+
+  .window-chrome {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 14px;
+    background: #F4F5F8;
+    border-block-end: 1px solid var(--border-soft);
+  }
+
+  .traffic-lights {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+
+  .tl {
+    inline-size: 11px;
+    block-size: 11px;
+    border-radius: 50%;
+    border: 1px solid rgba(27, 31, 59, 0.12);
+  }
+
+  .window-title {
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--ink-secondary);
+  }
+
+  .window-res {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--ink-muted);
+    background: var(--bg-surface);
+    border: 1px solid var(--border-soft);
+    padding: 2px 8px;
+    border-radius: 6px;
+  }
+
+  .sim-canvas-wrap {
+    inline-size: 100%;
+    aspect-ratio: 1280 / 720;
+    background: var(--bg-canvas);
+  }
+
+  .sim-canvas-wrap svg {
+    inline-size: 100%;
+    block-size: 100%;
+  }
+
+  .svg-btn {
+    cursor: pointer;
+  }
+
+  /* Demo Checklist Footer */
+  .checklist-bar {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 12px;
+  }
+
+  .check-card {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-soft);
+    border-radius: var(--radius-md);
+    padding: 13px 15px;
+    box-shadow: var(--shadow-card);
+  }
+
+  .check-kicker {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--ink-primary);
+    margin: 0 0 4px;
+  }
+
+  .check-body {
+    font-size: 12.5px;
+    color: var(--ink-secondary);
+    margin: 0;
+    line-height: 1.45;
+  }
+
+  /* Screenshot capture helper modes via body classes */
+  body.capture-spec .section-assets,
+  body.capture-spec .section-combined,
+  body.capture-spec .section-demo {
+    display: none;
+  }
+
+  body.capture-spec {
+    padding: 24px 28px;
+  }
+
+  body.capture-cards .section-spec,
+  body.capture-cards .section-combined,
+  body.capture-cards .section-demo,
+  body.capture-cards .hero {
+    display: none;
+  }
+
+  body.capture-cards {
+    padding: 20px;
+  }
+
+  body.capture-app .section-spec,
+  body.capture-app .section-assets,
+  body.capture-app .section-demo,
+  body.capture-app .hero,
+  body.capture-app .sim-toolbar,
+  body.capture-app .section-combined .section-head {
+    display: none;
+  }
+
+  body.capture-app {
+    padding: 16px;
+  }
+
+  @media (forced-colors: active) {
+    .panel, .asset-card, .window-frame, .ctrl-btn, .pill {
+      border: 1px solid CanvasText;
+    }
+    .ctrl-btn[aria-pressed="true"] {
+      outline: 2px solid Highlight;
+    }
+  }
+</style>
+</head>
+<body>
+<main class="page">
+
+  <!-- HERO -->
+  <header class="hero">
+    <div>
+      <p class="eyebrow">VGU Collective Robotics Capstone · Visual UI Specification</p>
+      <h1>Autonomous Delivery Robot UI Prototype</h1>
+      <p class="subtitle">
+        Calm, bright, and single-focus by default: only the <strong>True World</strong> is shown on launch, while the <strong>Robot Belief Map</strong> (<code>[B]</code>), <strong>SI Telemetry</strong> (<code>[T]</code>), and <strong>Keys &amp; Legend</strong> (<code>[?]</code>) expand on demand. Built 100% from simple <strong>pygame-ce</strong> primitives.
+      </p>
+    </div>
+    <div class="hero-pills" aria-label="Prototype summary">
+      <span class="pill"><span class="pill-dot" style="background:#2B59C3"></span>True World Default</span>
+      <span class="pill"><span class="pill-dot" style="background:#E03E65"></span>Toggleable Belief [B]</span>
+      <span class="pill"><span class="pill-dot" style="background:#0E9384"></span>Collapsible Drawers</span>
+      <span class="pill"><span class="pill-dot" style="background:#F0A500"></span>Zero Extra UI Libs</span>
+    </div>
+  </header>
+
+  <!-- SECTION 1: LIBRARIES & PALETTE -->
+  <section class="section-spec" aria-labelledby="sec-1-title">
+    <div class="section-head">
+      <div class="section-title">
+        <span class="section-num">01</span>
+        <h2 id="sec-1-title">Minimal Libraries &amp; Bright Porcelain Palette</h2>
+      </div>
+      <p class="section-note">Quiet neutral chrome keeps bright accents reserved strictly for the robot, obstacles, rays, and planned path</p>
+    </div>
+
+    <div class="spec-grid">
+      <div class="panel">
+        <h3 class="panel-title">
+          <span>Libraries Needed for Manual UI Coding</span>
+          <span class="tag-ok">2 Packages Total</span>
+        </h3>
+        <div class="lib-list">
+          <div class="lib-row">
+            <div>
+              <div class="lib-name">pygame-ce &gt;= 2.5</div>
+              <span class="lib-badge">REQUIRED (UI ONLY)</span>
+            </div>
+            <div class="lib-desc">
+              Handles window, 60 FPS loop, mouse/keyboard events, and 100% of graphics via
+              <code>draw.circle</code>, <code>draw.rect</code>, <code>draw.line</code>, <code>draw.lines</code>,
+              <code>draw.polygon</code>, <code>SRCALPHA</code> translucent layers, and <code>font.SysFont</code>.
+            </div>
+          </div>
+          <div class="lib-row">
+            <div>
+              <div class="lib-name">numpy &gt;= 2.0</div>
+              <span class="lib-badge">ALREADY IN STACK</span>
+            </div>
+            <div class="lib-desc">
+              Reads <code>grid_3state</code> and <code>cspace_mask</code> 2D arrays from <code>SimSnapshot (C5)</code>
+              so the Belief Map renders cleanly at <code>60 x 40</code> cells (<code>10 px</code> per <code>0.20 m</code> cell).
+            </div>
+          </div>
+          <div class="lib-row">
+            <div>
+              <div class="lib-name">Extra UI / Sprites</div>
+              <span class="lib-badge none">NONE NEEDED</span>
+            </div>
+            <div class="lib-desc">
+              No <code>pygame_gui</code>, no <code>tkinter</code>, no Pillow, and no PNG sprite files.
+              Pure vector shapes stay sharp at any scale and take minutes to hand-code.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3 class="panel-title">
+          <span>Bright Porcelain Atelier Color Tokens (RGB Ready)</span>
+          <span class="tag-ok">Projector Safe</span>
+        </h3>
+        <div class="swatch-grid">
+          <div class="swatch">
+            <span class="swatch-chip" style="background:#FAF8F4"></span>
+            <div class="swatch-meta"><div class="swatch-label">Floor / Free Cell</div><div class="swatch-hex">#FAF8F4 · (250,248,244)</div></div>
+          </div>
+          <div class="swatch">
+            <span class="swatch-chip" style="background:#1B1F3B"></span>
+            <div class="swatch-meta"><div class="swatch-label">Known Walls</div><div class="swatch-hex">#1B1F3B · (27,31,59)</div></div>
+          </div>
+          <div class="swatch">
+            <span class="swatch-chip" style="background:#2B59C3"></span>
+            <div class="swatch-meta"><div class="swatch-label">True Robot (R1)</div><div class="swatch-hex">#2B59C3 · (43,89,195)</div></div>
+          </div>
+          <div class="swatch">
+            <span class="swatch-chip" style="background:#E03E65"></span>
+            <div class="swatch-meta"><div class="swatch-label">Belief Ghost (R2)</div><div class="swatch-hex">#E03E65 · (224,62,101)</div></div>
+          </div>
+          <div class="swatch">
+            <span class="swatch-chip" style="background:#F28C4B; border-color:#C45A1C"></span>
+            <div class="swatch-meta"><div class="swatch-label">Seeded Crates</div><div class="swatch-hex">#F28C4B · (242,140,75)</div></div>
+          </div>
+          <div class="swatch">
+            <span class="swatch-chip" style="background:#6D42B5"></span>
+            <div class="swatch-meta"><div class="swatch-label">Mapped Obstacles</div><div class="swatch-hex">#6D42B5 · (109,66,181)</div></div>
+          </div>
+          <div class="swatch">
+            <span class="swatch-chip" style="background:#E2E6F0"></span>
+            <div class="swatch-meta"><div class="swatch-label">Unknown Cell</div><div class="swatch-hex">#E2E6F0 · (226,230,240)</div></div>
+          </div>
+          <div class="swatch">
+            <span class="swatch-chip" style="background:#F5DCE4"></span>
+            <div class="swatch-meta"><div class="swatch-label">C-Space Halo</div><div class="swatch-hex">#F5DCE4 · (245,220,228)</div></div>
+          </div>
+          <div class="swatch">
+            <span class="swatch-chip" style="background:#DC2626"></span>
+            <div class="swatch-meta"><div class="swatch-label">Lidar Hit Ray (R3)</div><div class="swatch-hex">#DC2626 · (220,38,38)</div></div>
+          </div>
+          <div class="swatch">
+            <span class="swatch-chip" style="background:#0E9384"></span>
+            <div class="swatch-meta"><div class="swatch-label">Lidar Miss Ray (R3)</div><div class="swatch-hex">#0E9384 · (14,147,132)</div></div>
+          </div>
+          <div class="swatch">
+            <span class="swatch-chip" style="background:#12A17E"></span>
+            <div class="swatch-meta"><div class="swatch-label">Start Pin (S)</div><div class="swatch-hex">#12A17E · (18,161,126)</div></div>
+          </div>
+          <div class="swatch">
+            <span class="swatch-chip" style="background:#F0A500"></span>
+            <div class="swatch-meta"><div class="swatch-label">Draggable Goal (G)</div><div class="swatch-hex">#F0A500 · (240,165,0)</div></div>
+          </div>
+          <div class="swatch">
+            <span class="swatch-chip" style="background:#2563EB"></span>
+            <div class="swatch-meta"><div class="swatch-label">Planned Path (R4)</div><div class="swatch-hex">#2563EB · (37,99,235)</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 2: 12 ATOMIC UI ASSETS -->
+  <section class="section-assets" aria-labelledby="sec-2-title">
+    <div class="section-head">
+      <div class="section-title">
+        <span class="section-num">02</span>
+        <h2 id="sec-2-title">Atomic UI Component Sheet (All 12 Assets)</h2>
+      </div>
+      <p class="section-note">Each component is isolated with its simplest manual Pygame drawing recipe and restrained neutral chrome</p>
+    </div>
+
+    <div class="asset-grid">
+
+      <!-- ASSET 01: TRUE ROBOT -->
+      <article class="asset-card">
+        <div class="asset-head">
+          <div class="asset-title-group">
+            <span class="asset-num">01</span>
+            <h3 class="asset-name">True Robot &amp; Trail</h3>
+          </div>
+          <span class="req-badge">R1 · TRUE</span>
+        </div>
+        <div class="asset-stage">
+          <svg viewBox="0 0 360 148" width="360" height="148" role="img" aria-label="True differential drive robot with two drive wheels, rear passive caster, nose arrow, and solid trajectory trail">
+            <rect width="360" height="148" rx="10" fill="#FAF8F4"/>
+            <g stroke="#ECEAE2" stroke-width="1">
+              <line x1="60" y1="0" x2="60" y2="148"/><line x1="120" y1="0" x2="120" y2="148"/>
+              <line x1="180" y1="0" x2="180" y2="148"/><line x1="240" y1="0" x2="240" y2="148"/>
+              <line x1="300" y1="0" x2="300" y2="148"/>
+              <line x1="0" y1="49" x2="360" y2="49"/><line x1="0" y1="99" x2="360" y2="99"/>
+            </g>
+            <path d="M 38 106 Q 112 104 156 80 T 222 72" fill="none" stroke="#2B59C3" stroke-width="3.5" stroke-linecap="round" opacity="0.55"/>
+            <text x="40" y="126" font-family="Geist Mono, monospace" font-size="10.5" font-weight="600" fill="#2B59C3">solid true trail</text>
+            <g transform="translate(222, 72) rotate(-12)">
+              <circle cx="0" cy="4" r="28" fill="#1B1F3B" opacity="0.08"/>
+              <rect x="-11" y="-33" width="22" height="8" rx="3" fill="#1B1F3B"/>
+              <rect x="-11" y="25" width="22" height="8" rx="3" fill="#1B1F3B"/>
+              <circle cx="0" cy="0" r="27" fill="#EAF0FF" stroke="#2B59C3" stroke-width="3.2"/>
+              <circle cx="-16" cy="0" r="4.2" fill="#64748B" stroke="#FFFFFF" stroke-width="1.2"/>
+              <polygon points="20,0 4,-9 8,0 4,9" fill="#2B59C3"/>
+              <circle cx="0" cy="0" r="3" fill="#1B1F3B"/>
+            </g>
+            <g font-family="Geist Mono, monospace" font-size="10" font-weight="600" fill="#4A5268">
+              <text x="262" y="34">2 drive wheels</text>
+              <line x1="258" y1="31" x2="233" y2="39" stroke="#94A3B8" stroke-width="1"/>
+              <text x="266" y="75">nose (+x_R)</text>
+              <text x="122" y="34">rear caster</text>
+              <line x1="186" y1="31" x2="205" y2="68" stroke="#94A3B8" stroke-width="1"/>
+            </g>
+          </svg>
+        </div>
+        <div class="asset-foot">
+          <span class="recipe-label">Manual Pygame Recipe</span>
+          <p class="recipe-text">2 <code>draw.circle</code> (chassis fill + ring) + 2 wheel <code>draw.polygon</code> + 1 caster dot + 1 nose triangle + <code>draw.lines</code> trail.</p>
+        </div>
+      </article>
+
+      <!-- ASSET 02: ESTIMATED BELIEF GHOST & DRIFT -->
+      <article class="asset-card">
+        <div class="asset-head">
+          <div class="asset-title-group">
+            <span class="asset-num">02</span>
+            <h3 class="asset-name">Belief Ghost &amp; Drift</h3>
+          </div>
+          <span class="req-badge">R2 · ODOM</span>
+        </div>
+        <div class="asset-stage">
+          <svg viewBox="0 0 360 148" width="360" height="148" role="img" aria-label="Estimated belief robot ghost in coral-rose with dotted trail and drift error tether to true pose">
+            <rect width="360" height="148" rx="10" fill="#FAF8F4"/>
+            <g fill="#E03E65" opacity="0.72">
+              <circle cx="42" cy="108" r="2.6"/><circle cx="62" cy="104" r="2.6"/><circle cx="82" cy="99" r="2.6"/>
+              <circle cx="102" cy="91" r="2.6"/><circle cx="122" cy="82" r="2.6"/><circle cx="142" cy="72" r="2.6"/>
+              <circle cx="162" cy="64" r="2.6"/><circle cx="182" cy="58" r="2.6"/>
+            </g>
+            <g transform="translate(264, 92) rotate(-8)" opacity="0.42">
+              <circle cx="0" cy="0" r="21" fill="#EAF0FF" stroke="#2B59C3" stroke-width="2.4"/>
+              <polygon points="15,0 3,-7 6,0 3,7" fill="#2B59C3"/>
+            </g>
+            <line x1="196" y1="54" x2="264" y2="92" stroke="#E03E65" stroke-width="2" stroke-dasharray="4 4"/>
+            <rect x="242" y="24" width="88" height="20" rx="6" fill="#FFFFFF" stroke="#E0E3EC" stroke-width="1"/>
+            <text x="286" y="37" text-anchor="middle" font-family="Geist Mono, monospace" font-size="10.5" font-weight="700" fill="#B81D46">drift 0.21m</text>
+            <g transform="translate(196, 54) rotate(-22)">
+              <circle cx="0" cy="0" r="24" fill="#E03E65" fill-opacity="0.14" stroke="#E03E65" stroke-width="2.6"/>
+              <line x1="0" y1="0" x2="21" y2="0" stroke="#E03E65" stroke-width="2.6" stroke-linecap="round"/>
+              <polygon points="22,0 13,-5 13,5" fill="#E03E65"/>
+              <circle cx="0" cy="0" r="4" fill="#FAF8F4" stroke="#E03E65" stroke-width="2"/>
+            </g>
+            <text x="28" y="130" font-family="Geist Mono, monospace" font-size="10.5" font-weight="600" fill="#B81D46">dotted est trail</text>
+            <text x="264" y="130" text-anchor="middle" font-family="Geist Mono, monospace" font-size="10.5" font-weight="600" fill="#2B59C3">true ref</text>
+          </svg>
+        </div>
+        <div class="asset-foot">
+          <span class="recipe-label">Manual Pygame Recipe</span>
+          <p class="recipe-text">1 translucent <code>SRCALPHA</code> circle + 1 hollow ring (<code>width=3</code>) + 1 heading line + tiny circle dots for trail (no dash math).</p>
+        </div>
+      </article>
+
+      <!-- ASSET 03: START S & DRAGGABLE GOAL G -->
+      <article class="asset-card">
+        <div class="asset-head">
+          <div class="asset-title-group">
+            <span class="asset-num">03</span>
+            <h3 class="asset-name">Start (S) &amp; Draggable Goal (G)</h3>
+          </div>
+          <span class="req-badge">INTERACT</span>
+        </div>
+        <div class="asset-stage">
+          <svg viewBox="0 0 360 148" width="360" height="148" role="img" aria-label="Start marker S and draggable Goal marker G in idle, dragging, and invalid drop states">
+            <rect width="360" height="148" rx="10" fill="#FAF8F4"/>
+            <g transform="translate(52, 68)">
+              <circle cx="0" cy="0" r="21" fill="#12A17E" fill-opacity="0.16"/>
+              <circle cx="0" cy="0" r="15" fill="#12A17E" stroke="#FFFFFF" stroke-width="2"/>
+              <text x="0" y="5" text-anchor="middle" font-family="Geist, sans-serif" font-size="14" font-weight="700" fill="#FFFFFF">S</text>
+              <text x="0" y="42" text-anchor="middle" font-family="Geist Mono, monospace" font-size="10.5" font-weight="600" fill="#4A5268">Start</text>
+            </g>
+            <g transform="translate(136, 68)">
+              <circle cx="0" cy="0" r="23" fill="#F0A500" fill-opacity="0.22"/>
+              <circle cx="0" cy="0" r="15" fill="#F0A500" stroke="#FFFFFF" stroke-width="2"/>
+              <text x="0" y="5" text-anchor="middle" font-family="Geist, sans-serif" font-size="14" font-weight="800" fill="#1B1F3B">G</text>
+              <text x="0" y="42" text-anchor="middle" font-family="Geist Mono, monospace" font-size="10.5" font-weight="600" fill="#4A5268">G Idle</text>
+            </g>
+            <g transform="translate(226, 68)">
+              <circle cx="0" cy="0" r="27" fill="#F0A500" fill-opacity="0.16" stroke="#D99000" stroke-width="2" stroke-dasharray="5 4"/>
+              <circle cx="0" cy="0" r="15" fill="#F0A500" stroke="#1B1F3B" stroke-width="2"/>
+              <text x="0" y="5" text-anchor="middle" font-family="Geist, sans-serif" font-size="14" font-weight="800" fill="#1B1F3B">G</text>
+              <rect x="-36" y="-49" width="72" height="19" rx="5" fill="#1B1F3B"/>
+              <text x="0" y="-36" text-anchor="middle" font-family="Geist Mono, monospace" font-size="10" font-weight="600" fill="#FFFFFF">(9.2, 5.4)m</text>
+              <text x="0" y="42" text-anchor="middle" font-family="Geist Mono, monospace" font-size="10.5" font-weight="600" fill="#4A5268">Dragging</text>
+            </g>
+            <g transform="translate(310, 68)">
+              <rect x="-20" y="-20" width="40" height="40" rx="4" fill="#1B1F3B" opacity="0.22"/>
+              <circle cx="0" cy="0" r="21" fill="#E03E65" fill-opacity="0.20" stroke="#E03E65" stroke-width="2.4"/>
+              <circle cx="0" cy="0" r="14" fill="#E03E65"/>
+              <text x="0" y="5" text-anchor="middle" font-family="Geist, sans-serif" font-size="14" font-weight="800" fill="#FFFFFF">X</text>
+              <text x="0" y="42" text-anchor="middle" font-family="Geist Mono, monospace" font-size="10.5" font-weight="600" fill="#B81D46">On Wall</text>
+            </g>
+          </svg>
+        </div>
+        <div class="asset-foot">
+          <span class="recipe-label">Manual Pygame Recipe</span>
+          <p class="recipe-text">2 concentric <code>draw.circle</code> + centered letter. Mouse down near <code>G</code> drags live; drop on known wall flashes red &amp; reverts.</p>
+        </div>
+      </article>
+
+      <!-- ASSET 04: KNOWN WALLS & SEEDED CRATES -->
+      <article class="asset-card">
+        <div class="asset-head">
+          <div class="asset-title-group">
+            <span class="asset-num">04</span>
+            <h3 class="asset-name">Known Walls &amp; Seeded Crates</h3>
+          </div>
+          <span class="req-badge">WORLD</span>
+        </div>
+        <div class="asset-stage">
+          <svg viewBox="0 0 360 148" width="360" height="148" role="img" aria-label="Known midnight sapphire walls and seeded tangerine warehouse crates">
+            <rect width="360" height="148" rx="10" fill="#FAF8F4"/>
+            <g>
+              <rect x="28" y="24" width="132" height="16" rx="3" fill="#1B1F3B"/>
+              <rect x="28" y="24" width="16" height="84" rx="3" fill="#1B1F3B"/>
+              <line x1="160" y1="32" x2="210" y2="32" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="4 3"/>
+              <text x="185" y="22" text-anchor="middle" font-family="Geist Mono, monospace" font-size="9.5" font-weight="600" fill="#646D85">1.4m door</text>
+              <rect x="210" y="24" width="122" height="16" rx="3" fill="#1B1F3B"/>
+              <text x="96" y="128" text-anchor="middle" font-family="Geist Mono, monospace" font-size="10.5" font-weight="600" fill="#1B1F3B">Known Wall (both panes)</text>
+            </g>
+            <g transform="translate(206, 58)">
+              <rect x="0" y="0" width="52" height="44" rx="6" fill="#F28C4B" stroke="#C45A1C" stroke-width="2.4"/>
+              <rect x="9" y="9" width="34" height="26" rx="3" fill="#FBD0AD" stroke="#C45A1C" stroke-width="1.2"/>
+              <line x1="9" y1="22" x2="43" y2="22" stroke="#C45A1C" stroke-width="1.2" opacity="0.65"/>
+            </g>
+            <g transform="translate(274, 66)">
+              <rect x="0" y="0" width="38" height="36" rx="5" fill="#F28C4B" stroke="#C45A1C" stroke-width="2.2"/>
+              <rect x="7" y="7" width="24" height="22" rx="2.5" fill="#FBD0AD" stroke="#C45A1C" stroke-width="1.1"/>
+            </g>
+            <text x="262" y="128" text-anchor="middle" font-family="Geist Mono, monospace" font-size="10.5" font-weight="600" fill="#9E400C">Seeded Crate (True only)</text>
+          </svg>
+        </div>
+        <div class="asset-foot">
+          <span class="recipe-label">Manual Pygame Recipe</span>
+          <p class="recipe-text">Walls: 1 <code>draw.rect(border_radius=3)</code>. Crates: 2 nested <code>draw.rect</code> + 1 border (clean warehouse feel, zero sprites).</p>
+        </div>
+      </article>
+
+      <!-- ASSET 05: 2D RANGE SENSOR RAYS -->
+      <article class="asset-card">
+        <div class="asset-head">
+          <div class="asset-title-group">
+            <span class="asset-num">05</span>
+            <h3 class="asset-name">2D Range Sensor Rays</h3>
+          </div>
+          <span class="req-badge">R3 · LIDAR</span>
+        </div>
+        <div class="asset-stage">
+          <svg viewBox="0 0 360 148" width="360" height="148" role="img" aria-label="2D range sensor showing obstacle-hitting rays with solid red dots and max-range miss rays in faint teal with no dot">
+            <rect width="360" height="148" rx="10" fill="#FAF8F4"/>
+            <rect x="218" y="20" width="46" height="40" rx="5" fill="#F28C4B" stroke="#C45A1C" stroke-width="2"/>
+            <rect x="226" y="28" width="30" height="24" rx="2.5" fill="#FBD0AD"/>
+            <rect x="120" y="14" width="212" height="10" rx="2" fill="#1B1F3B"/>
+            <path d="M 278 46 A 210 210 0 0 1 280 128" fill="none" stroke="#0E9384" stroke-width="1" stroke-dasharray="3 4" opacity="0.4"/>
+            <g stroke="#DC2626" stroke-width="1.9" opacity="0.82">
+              <line x1="74" y1="88" x2="188" y2="24"/>
+              <line x1="74" y1="88" x2="218" y2="38"/>
+              <line x1="74" y1="88" x2="218" y2="54"/>
+            </g>
+            <g fill="#DC2626" stroke="#FFFFFF" stroke-width="1.3">
+              <circle cx="188" cy="24" r="4.2"/>
+              <circle cx="218" cy="38" r="4.2"/>
+              <circle cx="218" cy="54" r="4.2"/>
+            </g>
+            <g stroke="#0E9384" stroke-width="1.4" opacity="0.34">
+              <line x1="74" y1="88" x2="282" y2="80"/>
+              <line x1="74" y1="88" x2="282" y2="104"/>
+              <line x1="74" y1="88" x2="268" y2="128"/>
+            </g>
+            <circle cx="74" cy="88" r="15" fill="#EAF0FF" stroke="#2B59C3" stroke-width="2.6"/>
+            <polygon points="84,88 73,82 75,88 73,94" fill="#2B59C3"/>
+            <rect x="268" y="28" width="84" height="20" rx="5" fill="#FFFFFF" stroke="#FECACA"/>
+            <text x="310" y="41" text-anchor="middle" font-family="Geist Mono, monospace" font-size="9.5" font-weight="700" fill="#B91C1C">Hit = red dot</text>
+            <rect x="192" y="114" width="152" height="20" rx="5" fill="#FFFFFF" stroke="#E0E3EC"/>
+            <text x="268" y="127" text-anchor="middle" font-family="Geist Mono, monospace" font-size="10" font-weight="600" fill="#4A5268">Max-range 3.5m = no dot</text>
+          </svg>
+        </div>
+        <div class="asset-foot">
+          <span class="recipe-label">Manual Pygame Recipe</span>
+          <p class="recipe-text">1 <code>draw.line</code> per ray on <code>SRCALPHA</code> layer; draw <code>circle(r=3)</code> ONLY when <code>ray.hit == True</code> (makes Demo Q3 obvious).</p>
+        </div>
+      </article>
+
+      <!-- ASSET 06: OCCUPANCY GRID & C-SPACE -->
+      <article class="asset-card">
+        <div class="asset-head">
+          <div class="asset-title-group">
+            <span class="asset-num">06</span>
+            <h3 class="asset-name">Occupancy Grid &amp; C-Space</h3>
+          </div>
+          <span class="req-badge">R3 · MAP</span>
+        </div>
+        <div class="asset-stage">
+          <svg viewBox="0 0 360 148" width="360" height="148" role="img" aria-label="Five occupancy grid states: Unknown, Free, Known Wall, Discovered Obstacle, and C-Space safety halo">
+            <rect width="360" height="148" rx="10" fill="#FAF8F4"/>
+            <g transform="translate(18, 18)">
+              <rect x="0" y="0" width="120" height="100" fill="#E2E6F0" stroke="#C9D0E2" stroke-width="1"/>
+              <rect x="20" y="20" width="80" height="60" fill="#FAF8F4"/>
+              <rect x="20" y="20" width="80" height="20" fill="#F5DCE4"/>
+              <rect x="20" y="40" width="20" height="40" fill="#F5DCE4"/>
+              <rect x="60" y="40" width="40" height="40" fill="#F5DCE4"/>
+              <rect x="0" y="0" width="120" height="20" fill="#1B1F3B"/>
+              <rect x="80" y="60" width="20" height="20" fill="#6D42B5"/>
+              <g stroke="#CBD2E1" stroke-width="0.7" opacity="0.65">
+                <line x1="20" y1="0" x2="20" y2="100"/><line x1="40" y1="0" x2="40" y2="100"/>
+                <line x1="60" y1="0" x2="60" y2="100"/><line x1="80" y1="0" x2="80" y2="100"/>
+                <line x1="100" y1="0" x2="100" y2="100"/>
+                <line x1="0" y1="20" x2="120" y2="20"/><line x1="0" y1="40" x2="120" y2="40"/>
+                <line x1="0" y1="60" x2="120" y2="60"/><line x1="0" y1="80" x2="120" y2="80"/>
+              </g>
+              <text x="60" y="116" text-anchor="middle" font-family="Geist Mono, monospace" font-size="9.5" font-weight="600" fill="#646D85">0.20m cells (10px)</text>
+            </g>
+            <g transform="translate(154, 18)" font-family="Geist Mono, monospace" font-size="10.5" font-weight="600">
+              <rect x="0" y="0" width="16" height="16" rx="3" fill="#E2E6F0" stroke="#B8C0D6"/><text x="24" y="12" fill="#4A5268">UNKNOWN (0.35..0.65)</text>
+              <rect x="0" y="24" width="16" height="16" rx="3" fill="#FAF8F4" stroke="#B8C0D6"/><text x="24" y="36" fill="#4A5268">FREE (&lt; 0.35)</text>
+              <rect x="0" y="48" width="16" height="16" rx="3" fill="#1B1F3B"/><text x="24" y="60" fill="#1B1F3B">KNOWN WALL</text>
+              <rect x="0" y="72" width="16" height="16" rx="3" fill="#6D42B5"/><text x="24" y="84" fill="#562E9B">DISCOVERED (&gt; 0.65)</text>
+              <rect x="0" y="96" width="16" height="16" rx="3" fill="#F5DCE4" stroke="#E03E65" stroke-dasharray="2 2"/><text x="24" y="108" fill="#B81D46">C-SPACE HALO ([I])</text>
+            </g>
+          </svg>
+        </div>
+        <div class="asset-foot">
+          <span class="recipe-label">Manual Pygame Recipe</span>
+          <p class="recipe-text">1 flat <code>draw.rect</code> per cell using a 5-color dict lookup. Flat rose tint for C-space avoids alpha overhead.</p>
+        </div>
+      </article>
+
+      <!-- ASSET 07: PLANNED PATH & LOOKAHEAD -->
+      <article class="asset-card">
+        <div class="asset-head">
+          <div class="asset-title-group">
+            <span class="asset-num">07</span>
+            <h3 class="asset-name">Planned Paths &amp; Lookahead</h3>
+          </div>
+          <span class="req-badge">R4 · PLAN</span>
+        </div>
+        <div class="asset-stage">
+          <svg viewBox="0 0 360 148" width="360" height="148" role="img" aria-label="Comparison of Wavefront 4-connected stepped path versus A-star 8-connected diagonal path with lookahead target ring">
+            <rect width="360" height="148" rx="10" fill="#FAF8F4"/>
+            <g transform="translate(14, 14)">
+              <rect width="158" height="120" rx="8" fill="#FFFFFF" stroke="#E0E3EC"/>
+              <rect x="108" y="24" width="36" height="36" rx="4" fill="#DBEAFE" opacity="0.75"/>
+              <rect x="72" y="24" width="36" height="54" rx="4" fill="#EFF6FF" opacity="0.85"/>
+              <rect x="52" y="54" width="28" height="28" rx="4" fill="#6D42B5"/>
+              <polyline points="24,94 24,38 126,38" fill="none" stroke="#2563EB" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/>
+              <circle cx="52" cy="38" r="6" fill="#FFFFFF" stroke="#2563EB" stroke-width="2.4"/>
+              <circle cx="126" cy="38" r="8" fill="#F0A500"/>
+              <text x="126" y="41.5" text-anchor="middle" font-family="Geist, sans-serif" font-size="9.5" font-weight="800" fill="#1B1F3B">G</text>
+              <text x="79" y="110" text-anchor="middle" font-family="Geist Mono, monospace" font-size="10" font-weight="600" fill="#4A5268">Mode 1: Wavefront</text>
+            </g>
+            <g transform="translate(188, 14)">
+              <rect width="158" height="120" rx="8" fill="#FFFFFF" stroke="#E0E3EC"/>
+              <rect x="52" y="54" width="28" height="28" rx="4" fill="#6D42B5"/>
+              <polyline points="24,94 42,46 60,36 126,38" fill="none" stroke="#2563EB" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/>
+              <line x1="24" y1="94" x2="48" y2="42" stroke="#E03E65" stroke-width="1.3" stroke-dasharray="3 3"/>
+              <circle cx="48" cy="42" r="6" fill="#FFFFFF" stroke="#2563EB" stroke-width="2.4"/>
+              <text x="74" y="28" font-family="Geist Mono, monospace" font-size="9.5" font-weight="700" fill="#1D4ED8">lookahead L_d</text>
+              <circle cx="126" cy="38" r="8" fill="#F0A500"/>
+              <text x="126" y="41.5" text-anchor="middle" font-family="Geist, sans-serif" font-size="9.5" font-weight="800" fill="#1B1F3B">G</text>
+              <text x="79" y="110" text-anchor="middle" font-family="Geist Mono, monospace" font-size="10" font-weight="600" fill="#4A5268">Mode 2: 8-conn A*</text>
+            </g>
+          </svg>
+        </div>
+        <div class="asset-foot">
+          <span class="recipe-label">Manual Pygame Recipe</span>
+          <p class="recipe-text">1 <code>draw.lines(width=3)</code> for path + 1 small <code>draw.circle</code> for lookahead target <code>L_d</code>. Press <code>P</code> to swap planners live.</p>
+        </div>
+      </article>
+
+      <!-- ASSET 08: QUIET TOP BAR -->
+      <article class="asset-card">
+        <div class="asset-head">
+          <div class="asset-title-group">
+            <span class="asset-num">08</span>
+            <h3 class="asset-name">Quiet Top Control Bar</h3>
+          </div>
+          <span class="req-badge">DEMO a</span>
+        </div>
+        <div class="asset-stage">
+          <svg viewBox="0 0 360 148" width="360" height="148" role="img" aria-label="Minimal neutral top toolbar with seed label, map selector, planner toggle, noise toggle, and play or step controls">
+            <rect width="360" height="148" rx="10" fill="#FAF8F4"/>
+            <!-- Calm single-tone toolbar row 1 -->
+            <rect x="14" y="24" width="332" height="40" rx="8" fill="#FFFFFF" stroke="#E0E3EC"/>
+            <text x="26" y="48" font-family="Geist Mono, monospace" font-size="11" font-weight="700" fill="#1B1F3B">SEED #42</text>
+            <line x1="94" y1="34" x2="94" y2="54" stroke="#E0E3EC"/>
+            <text x="106" y="48" font-family="Geist, sans-serif" font-size="11.5" font-weight="600" fill="#4A5268">Office Rooms ▾</text>
+            <line x1="204" y1="34" x2="204" y2="54" stroke="#E0E3EC"/>
+            <text x="216" y="48" font-family="Geist Mono, monospace" font-size="11" font-weight="600" fill="#1B1F3B">Wavefront</text>
+            <line x1="288" y1="34" x2="288" y2="54" stroke="#E0E3EC"/>
+            <text x="300" y="48" font-family="Geist Mono, monospace" font-size="11" font-weight="600" fill="#4A5268">Med</text>
+
+            <!-- Compact playback, Belief toggle & status strip -->
+            <rect x="14" y="76" width="332" height="38" rx="8" fill="#FFFFFF" stroke="#E0E3EC"/>
+            <rect x="22" y="83" width="56" height="24" rx="5" fill="#F3F1EC" stroke="#D8DCE8"/>
+            <text x="50" y="99" text-anchor="middle" font-family="Geist, sans-serif" font-size="10.5" font-weight="600" fill="#1B1F3B">❚❚ Pause</text>
+            <rect x="84" y="83" width="44" height="24" rx="5" fill="#FFFFFF" stroke="#E0E3EC"/>
+            <text x="106" y="99" text-anchor="middle" font-family="Geist Mono, monospace" font-size="10" font-weight="600" fill="#4A5268">+1</text>
+            <rect x="134" y="83" width="102" height="24" rx="5" fill="#1B1F3B"/>
+            <text x="185" y="99" text-anchor="middle" font-family="Geist Mono, monospace" font-size="10" font-weight="600" fill="#FFFFFF">[B] Belief Map</text>
+            <circle cx="256" cy="95" r="4.5" fill="#0E9384"/>
+            <text x="267" y="99" font-family="Geist Mono, monospace" font-size="10.5" font-weight="700" fill="#1B1F3B">Running</text>
+
+            <text x="180" y="134" text-anchor="middle" font-family="Geist Mono, monospace" font-size="10" font-weight="500" fill="#646D85">Press [B] anytime to show/hide Belief Map</text>
+          </svg>
+        </div>
+        <div class="asset-foot">
+          <span class="recipe-label">Manual Pygame Recipe</span>
+          <p class="recipe-text">1 white top strip + hairline dividers + clickable <code>pygame.Rect</code> hitboxes. Zero heavy colored pills.</p>
+        </div>
+      </article>
+
+      <!-- ASSET 09: 4 STATUS INDICATORS -->
+      <article class="asset-card">
+        <div class="asset-head">
+          <div class="asset-title-group">
+            <span class="asset-num">09</span>
+            <h3 class="asset-name">4 Calm Status Indicators</h3>
+          </div>
+          <span class="req-badge">DEMO d-e</span>
+        </div>
+        <div class="asset-stage">
+          <svg viewBox="0 0 360 148" width="360" height="148" role="img" aria-label="Four calm accessible status indicators: Running, Paused, Goal Reached, and No Path Found">
+            <rect width="360" height="148" rx="10" fill="#FAF8F4"/>
+            <g transform="translate(20, 22)">
+              <rect width="152" height="42" rx="8" fill="#FFFFFF" stroke="#E0E3EC"/>
+              <circle cx="22" cy="21" r="5" fill="#0E9384"/>
+              <text x="36" y="25" font-family="Geist Mono, monospace" font-size="11.5" font-weight="700" fill="#1B1F3B">Running</text>
+            </g>
+            <g transform="translate(188, 22)">
+              <rect width="152" height="42" rx="8" fill="#FFFFFF" stroke="#E0E3EC"/>
+              <rect x="17" y="15" width="3.5" height="12" rx="1" fill="#D99000"/>
+              <rect x="23" y="15" width="3.5" height="12" rx="1" fill="#D99000"/>
+              <text x="36" y="25" font-family="Geist Mono, monospace" font-size="11.5" font-weight="700" fill="#1B1F3B">Paused</text>
+            </g>
+            <g transform="translate(20, 82)">
+              <rect width="152" height="42" rx="8" fill="#FFFFFF" stroke="#C7D7FE"/>
+              <polyline points="15,21 20,26 28,16" fill="none" stroke="#2B59C3" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+              <text x="36" y="25" font-family="Geist Mono, monospace" font-size="11.5" font-weight="700" fill="#2B59C3">Goal Reached</text>
+            </g>
+            <g transform="translate(188, 82)">
+              <rect width="152" height="42" rx="8" fill="#FFFFFF" stroke="#F4B6C6"/>
+              <line x1="16" y1="16" x2="26" y2="26" stroke="#B81D46" stroke-width="2.4" stroke-linecap="round"/>
+              <line x1="26" y1="16" x2="16" y2="26" stroke="#B81D46" stroke-width="2.4" stroke-linecap="round"/>
+              <text x="36" y="25" font-family="Geist Mono, monospace" font-size="11.5" font-weight="700" fill="#B81D46">No Path Found</text>
+            </g>
+          </svg>
+        </div>
+        <div class="asset-foot">
+          <span class="recipe-label">Manual Pygame Recipe</span>
+          <p class="recipe-text">Clean white badge + distinct geometric icon (dot / bars / check / X) + text. Subtle, accessible, never loud.</p>
+        </div>
+      </article>
+
+      <!-- ASSET 10: RESTYLED QUIET TELEMETRY BAR & EXPANDABLE DRAWER -->
+      <article class="asset-card">
+        <div class="asset-head">
+          <div class="asset-title-group">
+            <span class="asset-num">10</span>
+            <h3 class="asset-name">Quiet Telemetry &amp; Drawer</h3>
+          </div>
+          <span class="req-badge">COLLAPSIBLE</span>
+        </div>
+        <div class="asset-stage">
+          <svg viewBox="0 0 360 148" width="360" height="148" role="img" aria-label="Redesigned minimal telemetry: collapsed single-line footer bar and clean expandable hairline sheet without colored left bars">
+            <rect width="360" height="148" rx="10" fill="#FAF8F4"/>
+            <!-- Default Collapsed Footer Strip -->
+            <text x="16" y="20" font-family="Geist Mono, monospace" font-size="9.5" font-weight="700" fill="#646D85">DEFAULT (COLLAPSED · 1 LINE)</text>
+            <rect x="14" y="26" width="332" height="28" rx="6" fill="#FFFFFF" stroke="#E0E3EC"/>
+            <text x="24" y="44" font-family="Geist Mono, monospace" font-size="10" font-weight="600" fill="#4A5268">Drift <tspan fill="#1B1F3B" font-weight="700">0.23m</tspan>  |  t <tspan fill="#1B1F3B" font-weight="700">12.4s</tspan>  |  Replans <tspan fill="#1B1F3B" font-weight="700">3</tspan></text>
+            <text x="336" y="44" text-anchor="end" font-family="Geist Mono, monospace" font-size="10" font-weight="700" fill="#2B59C3">[T] Details ▴</text>
+
+            <!-- Expanded Clean Tabular Sheet -->
+            <text x="16" y="72" font-family="Geist Mono, monospace" font-size="9.5" font-weight="700" fill="#646D85">EXPANDED ON CLICK / [T] KEY</text>
+            <rect x="14" y="78" width="332" height="60" rx="8" fill="#FFFFFF" stroke="#C4C9D8"/>
+            <line x1="180" y1="86" x2="180" y2="130" stroke="#EEF0F5"/>
+            <line x1="24" y1="108" x2="336" y2="108" stroke="#EEF0F5"/>
+            <!-- Row 1 -->
+            <circle cx="28" cy="94" r="3" fill="#2B59C3"/>
+            <text x="37" y="97.5" font-family="Geist Mono, monospace" font-size="10" fill="#646D85">True <tspan fill="#1B1F3B" font-weight="700">6.20, 4.40 · -52°</tspan></text>
+            <circle cx="192" cy="94" r="3" fill="#E03E65"/>
+            <text x="201" y="97.5" font-family="Geist Mono, monospace" font-size="10" fill="#646D85">Est <tspan fill="#1B1F3B" font-weight="700">6.02, 4.54 · -48°</tspan></text>
+            <!-- Row 2 -->
+            <text x="26" y="125" font-family="Geist Mono, monospace" font-size="10" fill="#646D85">Wheels <tspan fill="#1B1F3B" font-weight="700">L 4.1 / R 5.2</tspan></text>
+            <text x="190" y="125" font-family="Geist Mono, monospace" font-size="10" fill="#646D85">Map <tspan fill="#1B1F3B" font-weight="700">54% free · #248</tspan></text>
+          </svg>
+        </div>
+        <div class="asset-foot">
+          <span class="recipe-label">Manual Pygame Recipe</span>
+          <p class="recipe-text">1 flat footer text line by default. Press <code>T</code> to pop up a single white table rect with hairline dividers (no cards!).</p>
+        </div>
+      </article>
+
+      <!-- ASSET 11: SMALL REMINDER POPOVER & 1m SCALE -->
+      <article class="asset-card">
+        <div class="asset-head">
+          <div class="asset-title-group">
+            <span class="asset-num">11</span>
+            <h3 class="asset-name">Small Keys Popover &amp; 1 m Scale</h3>
+          </div>
+          <span class="req-badge">POPOVER</span>
+        </div>
+        <div class="asset-stage">
+          <svg viewBox="0 0 360 148" width="360" height="148" role="img" aria-label="Physical 1.0 metre map scale bar and small corner reminder popover for shortcuts and symbol legend">
+            <rect width="360" height="148" rx="10" fill="#FAF8F4"/>
+            <!-- 1.0 m scale bar (left) -->
+            <g transform="translate(16, 22)">
+              <rect width="128" height="44" rx="7" fill="#FFFFFF" stroke="#E0E3EC"/>
+              <line x1="16" y1="28" x2="66" y2="28" stroke="#1B1F3B" stroke-width="2.4"/>
+              <line x1="16" y1="22" x2="16" y2="33" stroke="#1B1F3B" stroke-width="2"/>
+              <line x1="66" y1="22" x2="66" y2="33" stroke="#1B1F3B" stroke-width="2"/>
+              <text x="41" y="18" text-anchor="middle" font-family="Geist Mono, monospace" font-size="10" font-weight="700" fill="#1B1F3B">1.0 m</text>
+              <text x="98" y="27" text-anchor="middle" font-family="Geist Mono, monospace" font-size="9.5" fill="#646D85">SI scale</text>
+            </g>
+            <!-- Small trigger note below scale -->
+            <g transform="translate(16, 78)">
+              <rect width="128" height="46" rx="7" fill="#FFFFFF" stroke="#E0E3EC"/>
+              <text x="64" y="20" text-anchor="middle" font-family="Geist Mono, monospace" font-size="9.5" font-weight="700" fill="#1B1F3B">[?] Keys ▴</text>
+              <text x="64" y="35" text-anchor="middle" font-family="Geist, sans-serif" font-size="9.5" fill="#646D85">Small corner popover</text>
+            </g>
+            <!-- Compact small reminder card on right -->
+            <g transform="translate(158, 16)">
+              <rect width="186" height="114" rx="8" fill="#FFFFFF" stroke="#C4C9D8"/>
+              <text x="12" y="19" font-family="Geist Mono, monospace" font-size="8.5" font-weight="700" fill="#646D85">QUICK REMINDER</text>
+              <line x1="12" y1="25" x2="174" y2="25" stroke="#EEF0F5"/>
+              <g font-family="Geist Mono, monospace" font-size="8.8" fill="#4A5268">
+                <text x="12" y="40"><tspan fill="#1B1F3B" font-weight="700">B</tspan> Belief</text>
+                <text x="96" y="40"><tspan fill="#1B1F3B" font-weight="700">Space</tspan> Pause</text>
+                <text x="12" y="54"><tspan fill="#1B1F3B" font-weight="700">P</tspan> WF/A*</text>
+                <text x="96" y="54"><tspan fill="#1B1F3B" font-weight="700">1-3</tspan> Noise</text>
+                <text x="12" y="68"><tspan fill="#1B1F3B" font-weight="700">I/G</tspan> Layers</text>
+                <text x="96" y="68"><tspan fill="#B81D46" font-weight="700">F</tspan> Fail</text>
+              </g>
+              <line x1="12" y1="78" x2="174" y2="78" stroke="#EEF0F5"/>
+              <g transform="translate(12, 95)" font-family="Geist Mono, monospace" font-size="8.3" fill="#4A5268">
+                <circle cx="4" cy="-3" r="3.2" fill="#EAF0FF" stroke="#2B59C3" stroke-width="1.4"/><text x="11" y="0">True</text>
+                <circle cx="48" cy="-3" r="3.2" fill="#FDECEF" stroke="#E03E65" stroke-width="1.4"/><text x="55" y="0">Est</text>
+                <rect x="86" y="-6.5" width="7" height="7" rx="1.5" fill="#F28C4B"/><text x="97" y="0">Crate</text>
+                <rect x="134" y="-6.5" width="7" height="7" rx="1.5" fill="#6D42B5"/><text x="145" y="0">Map</text>
+              </g>
+            </g>
+          </svg>
+        </div>
+        <div class="asset-foot">
+          <span class="recipe-label">Manual Pygame Recipe</span>
+          <p class="recipe-text">Scale bar: 3 lines (<code>px_per_m</code>). Small corner popover card (<code>290x185</code>) drawn only when <code>show_help</code> is toggled.</p>
+        </div>
+      </article>
+
+      <!-- ASSET 12: DEMO SPECIAL STATES (FAILURE & NO PATH) -->
+      <article class="asset-card">
+        <div class="asset-head">
+          <div class="asset-title-group">
+            <span class="asset-num">12</span>
+            <h3 class="asset-name">Failure &amp; No-Path Overlays</h3>
+          </div>
+          <span class="req-badge">DEMO e</span>
+        </div>
+        <div class="asset-stage">
+          <svg viewBox="0 0 360 148" width="360" height="148" role="img" aria-label="Special demo states showing high-noise odometry drift failure on left and blocked No Path Found stop on right">
+            <rect width="360" height="148" rx="10" fill="#FAF8F4"/>
+            <g transform="translate(14, 14)">
+              <rect width="158" height="120" rx="8" fill="#FFFFFF" stroke="#E0E3EC"/>
+              <rect x="86" y="14" width="12" height="54" rx="2" fill="#1B1F3B"/>
+              <rect x="64" y="64" width="34" height="26" rx="4" fill="#F28C4B" stroke="#C45A1C" stroke-width="1.6"/>
+              <circle cx="52" cy="76" r="11" fill="#EAF0FF" stroke="#2B59C3" stroke-width="2.2"/>
+              <line x1="52" y1="76" x2="118" y2="56" stroke="#E03E65" stroke-width="1.8" stroke-dasharray="3 3"/>
+              <circle cx="118" cy="56" r="11" fill="#E03E65" fill-opacity="0.18" stroke="#E03E65" stroke-width="2.2"/>
+              <circle cx="62" cy="76" r="5" fill="none" stroke="#E03E65" stroke-width="2"/>
+              <text x="79" y="110" text-anchor="middle" font-family="Geist Mono, monospace" font-size="9.5" font-weight="700" fill="#B81D46">[F] High-Noise Drift</text>
+            </g>
+            <g transform="translate(188, 14)">
+              <rect width="158" height="120" rx="8" fill="#FFFFFF" stroke="#E0E3EC"/>
+              <rect x="74" y="14" width="12" height="22" fill="#1B1F3B"/>
+              <rect x="72" y="36" width="16" height="32" rx="2" fill="#6D42B5"/>
+              <rect x="74" y="68" width="12" height="24" fill="#1B1F3B"/>
+              <circle cx="42" cy="52" r="11" fill="#E03E65" fill-opacity="0.15" stroke="#E03E65" stroke-width="2"/>
+              <text x="42" y="78" text-anchor="middle" font-family="Geist Mono, monospace" font-size="9" font-weight="700" fill="#B81D46">v=0</text>
+              <circle cx="122" cy="52" r="10" fill="#F0A500" opacity="0.55"/>
+              <text x="122" y="55.5" text-anchor="middle" font-family="Geist, sans-serif" font-size="10" font-weight="800" fill="#1B1F3B">G</text>
+              <rect x="20" y="94" width="118" height="19" rx="5" fill="#FDECEF" stroke="#E03E65"/>
+              <text x="79" y="107" text-anchor="middle" font-family="Geist Mono, monospace" font-size="9.5" font-weight="700" fill="#B81D46">✕ NO PATH · STOP</text>
+            </g>
+          </svg>
+        </div>
+        <div class="asset-foot">
+          <span class="recipe-label">Manual Pygame Recipe</span>
+          <p class="recipe-text">Reuses existing shapes + 1 subtle banner on the Belief Map. Keeps failure honesty clear without extra clutter.</p>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- SECTION 3: COMBINED APPLICATION PROTOTYPE -->
+  <section class="section-combined" aria-labelledby="sec-3-title">
+    <div class="section-head">
+      <div class="section-title">
+        <span class="section-num">03</span>
+        <h2 id="sec-3-title">Interactive Application Prototype (Full-Stage True World · 1280 x 720)</h2>
+      </div>
+      <p class="section-note">Zero wasted gaps: <strong>True World</strong> fills the full stage by default; <strong>[T] Telemetry</strong> docks cleanly centered underneath; <strong>[?] Keys &amp; Legend</strong> opens as a small corner reminder popover</p>
+    </div>
+
+    <!-- Interactive Preview Switcher -->
+    <div class="sim-toolbar" role="toolbar" aria-label="Simulation prototype preview controls">
+      <div class="toolbar-group">
+        <span class="toolbar-label">Scenario</span>
+        <button type="button" class="ctrl-btn scenario-btn" data-scenario="running" aria-pressed="true">Mid-Run</button>
+        <button type="button" class="ctrl-btn scenario-btn" data-scenario="dragging" aria-pressed="false">Dragging Goal G</button>
+        <button type="button" class="ctrl-btn scenario-btn" data-scenario="reached" aria-pressed="false">Goal Reached</button>
+        <button type="button" class="ctrl-btn scenario-btn" data-scenario="nopath" aria-pressed="false">No Path</button>
+        <button type="button" class="ctrl-btn scenario-btn" data-scenario="failure" aria-pressed="false">Failure [F]</button>
+      </div>
+      <div class="toolbar-group">
+        <span class="toolbar-label">Expand / Layers</span>
+        <button type="button" class="ctrl-btn toggle-btn" id="btn-belief" aria-pressed="false">[B] Belief Map</button>
+        <button type="button" class="ctrl-btn toggle-btn" id="btn-drawer-tel" aria-pressed="false">[T] Telemetry</button>
+        <button type="button" class="ctrl-btn toggle-btn" id="btn-drawer-help" aria-pressed="false">[?] Keys</button>
+        <button type="button" class="ctrl-btn toggle-btn" id="btn-planner" aria-pressed="false">Planner: Wavefront</button>
+        <button type="button" class="ctrl-btn toggle-btn" id="btn-cspace" aria-pressed="true">[I] C-Space</button>
+        <button type="button" class="ctrl-btn toggle-btn" id="btn-ghost" aria-pressed="true">[G] Ghost</button>
+        <button type="button" class="ctrl-btn toggle-btn" id="btn-field" aria-pressed="false">[W] Field</button>
+      </div>
+    </div>
+
+    <!-- Simulated Pygame Window (1280x720: Tight Zero-Gap Layout) -->
+    <div class="window-frame">
+      <div class="window-chrome">
+        <div class="traffic-lights" aria-hidden="true">
+          <span class="tl" style="background:#FF5F57"></span>
+          <span class="tl" style="background:#FEBC2E"></span>
+          <span class="tl" style="background:#28C840"></span>
+        </div>
+        <div class="window-title">Autonomous Delivery Robot Simulator · pygame-ce</div>
+        <div class="window-res">1280 x 720 · 60 FPS</div>
+      </div>
+
+      <div class="sim-canvas-wrap">
+        <svg id="sim-svg" viewBox="0 0 1280 720" width="1280" height="720" role="img" aria-label="Clean 1280 by 720 simulation prototype with full-stage True World default, centered Telemetry drawer, small corner Keys reminder popover, and on-demand Belief Map">
+          <defs>
+            <filter id="popover-shadow" x="-10%" y="-10%" width="120%" height="125%">
+              <feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#1B1F3B" flood-opacity="0.12"/>
+            </filter>
+          </defs>
+
+          <!-- Window Canvas Background -->
+          <rect width="1280" height="720" fill="#FAF8F4"/>
+
+          <!-- ================= QUIET TOP CONTROL BAR (y=10..50) ================= -->
+          <g id="hud-bar">
+            <rect x="16" y="10" width="1248" height="40" rx="9" fill="#FFFFFF" stroke="#E0E3EC" stroke-width="1"/>
+            <circle cx="36" cy="30" r="5" fill="#2B59C3"/>
+            <text x="49" y="34" font-family="Geist, sans-serif" font-size="13" font-weight="700" fill="#1B1F3B">DeliveryBot</text>
+            <line x1="138" y1="20" x2="138" y2="40" stroke="#E6E8F0"/>
+
+            <rect x="148" y="18" width="82" height="24" rx="6" fill="#F3F1EC" stroke="#E0E3EC"/>
+            <text id="hud-seed" x="189" y="34" text-anchor="middle" font-family="Geist Mono, monospace" font-size="11" font-weight="700" fill="#1B1F3B">SEED #42</text>
+
+            <rect x="238" y="18" width="136" height="24" rx="6" fill="#FFFFFF" stroke="#E0E3EC"/>
+            <text x="306" y="34" text-anchor="middle" font-family="Geist, sans-serif" font-size="11.5" font-weight="600" fill="#4A5268">Office Rooms ▾</text>
+
+            <rect x="382" y="18" width="128" height="24" rx="6" fill="#FFFFFF" stroke="#E0E3EC"/>
+            <text id="hud-planner" x="446" y="34" text-anchor="middle" font-family="Geist Mono, monospace" font-size="11" font-weight="600" fill="#1B1F3B">Wavefront</text>
+
+            <rect id="hud-noise-bg" x="518" y="18" width="114" height="24" rx="6" fill="#FFFFFF" stroke="#E0E3EC"/>
+            <text id="hud-noise" x="575" y="34" text-anchor="middle" font-family="Geist Mono, monospace" font-size="11" font-weight="600" fill="#4A5268">Noise: Med</text>
+
+            <line x1="644" y1="20" x2="644" y2="40" stroke="#E6E8F0"/>
+
+            <rect x="656" y="18" width="74" height="24" rx="6" fill="#F3F1EC" stroke="#D8DCE8"/>
+            <text id="hud-play" x="693" y="34" text-anchor="middle" font-family="Geist, sans-serif" font-size="11.5" font-weight="600" fill="#1B1F3B">❚❚ Pause</text>
+            <rect x="738" y="18" width="62" height="24" rx="6" fill="#FFFFFF" stroke="#E0E3EC"/>
+            <text x="769" y="34" text-anchor="middle" font-family="Geist Mono, monospace" font-size="10.5" font-weight="600" fill="#4A5268">Step +1</text>
+
+            <line x1="812" y1="20" x2="812" y2="40" stroke="#E6E8F0"/>
+
+            <g id="svg-toggle-belief" class="svg-btn" transform="translate(824, 18)">
+              <rect id="svg-toggle-belief-bg" width="134" height="24" rx="6" fill="#FAF8F4" stroke="#E0E3EC"/>
+              <text id="svg-toggle-belief-txt" x="67" y="16" text-anchor="middle" font-family="Geist Mono, monospace" font-size="10.5" font-weight="600" fill="#4A5268">[B] Belief Map</text>
+            </g>
+
+            <g id="hud-status-group" transform="translate(1110, 17)">
+              <rect id="hud-status-bg" width="142" height="26" rx="6" fill="#FFFFFF" stroke="#E0E3EC" stroke-width="1.2"/>
+              <g id="hud-status-icon">
+                <circle cx="15" cy="13" r="4.2" fill="#0E9384"/>
+              </g>
+              <text id="hud-status-text" x="27" y="17" font-family="Geist Mono, monospace" font-size="11" font-weight="700" fill="#1B1F3B">Running</text>
+            </g>
+          </g>
+
+          <!-- ================= TRUE WORLD PANE ================= -->
+          <g id="pane-true">
+            <rect id="true-pane-bg" x="16" y="72" width="616" height="460" rx="12" fill="#FFFFFF" stroke="#E0E3EC" stroke-width="1" style="display:none"/>
+            <text id="true-pane-title" x="30" y="96" font-family="Geist Mono, monospace" font-size="11.5" font-weight="700" letter-spacing="0.05em" fill="#1B1F3B" style="display:none">TRUE WORLD</text>
+            <text id="true-pane-sub" x="618" y="96" text-anchor="end" font-family="Geist Mono, monospace" font-size="10.5" font-weight="500" fill="#646D85" style="display:none">12.0 m x 8.0 m · Ground Truth</text>
+
+            <!-- True World Map Viewport (900x600 full-stage OR 744x496 w/ Telemetry OR 600x400 split) -->
+            <g id="true-map-layer" transform="translate(190, 60)">
+              <rect id="true-map-rect" width="900" height="600" fill="#FAF8F4" stroke="#D2D7E4" stroke-width="1.2"/>
+              <g id="true-grid-ticks"></g>
+              <g id="true-walls"></g>
+              <g id="true-crates"></g>
+              <g id="true-path"></g>
+              <g id="true-rays"></g>
+              <g id="true-trails"></g>
+              <g id="true-markers"></g>
+              <g id="true-robots"></g>
+              <g id="true-overlays"></g>
+              <g id="true-alert"></g>
+              <!-- Clean 1.0 m scale bar -->
+              <g id="true-scale-bar" transform="translate(22, 554)">
+                <rect id="scale-bg" x="-7" y="-14" width="91" height="28" rx="5" fill="#FFFFFF" fill-opacity="0.93" stroke="#E0E3EC"/>
+                <line id="scale-line" x1="3" y1="6.5" x2="78" y2="6.5" stroke="#1B1F3B" stroke-width="2.2"/>
+                <line x1="3" y1="1.5" x2="3" y2="10.5" stroke="#1B1F3B" stroke-width="1.8"/>
+                <line id="scale-end" x1="78" y1="1.5" x2="78" y2="10.5" stroke="#1B1F3B" stroke-width="1.8"/>
+                <text id="scale-lbl" x="40.5" y="-2" text-anchor="middle" font-family="Geist Mono, monospace" font-size="10" font-weight="700" fill="#1B1F3B">1.0 m</text>
+              </g>
+            </g>
+            <text id="true-pane-hint" x="30" y="521" font-family="Geist, sans-serif" font-size="11" fill="#646D85" style="display:none">Drag <tspan fill="#8A5400" font-weight="700">G</tspan> anywhere on free floor to replan live</text>
+          </g>
+
+          <!-- ================= RIGHT PANE: ROBOT BELIEF MAP (ON DEMAND VIA [B]) ================= -->
+          <g id="pane-belief" style="display:none">
+            <rect id="belief-pane-bg" x="648" y="72" width="616" height="460" rx="12" fill="#FFFFFF" stroke="#E0E3EC" stroke-width="1"/>
+            <text id="belief-pane-title" x="662" y="96" font-family="Geist Mono, monospace" font-size="11.5" font-weight="700" letter-spacing="0.05em" fill="#1B1F3B">ROBOT BELIEF MAP</text>
+            <text id="belief-pane-sub" x="1250" y="96" text-anchor="end" font-family="Geist Mono, monospace" font-size="10.5" font-weight="500" fill="#646D85">60 x 40 Grid (0.20 m) · Agent View</text>
+
+            <g id="belief-map-layer" transform="translate(656, 106)">
+              <rect width="600" height="400" fill="#E2E6F0" stroke="#D2D7E4" stroke-width="1"/>
+              <g id="belief-cells"></g>
+              <g id="belief-grid-lines"></g>
+              <g id="belief-walls"></g>
+              <g id="belief-path"></g>
+              <g id="belief-trails"></g>
+              <g id="belief-markers"></g>
+              <g id="belief-robot"></g>
+              <g id="belief-alert"></g>
+            </g>
+            <text id="belief-sub" x="662" y="521" font-family="Geist, sans-serif" font-size="11" fill="#646D85">Active layers: C-Space [I] · Ghost [G]</text>
+          </g>
+
+          <!-- ================= 1. CENTERED SI TELEMETRY PANEL ([T], TIGHT 14px BELOW MAPS) ================= -->
+          <g id="drawer-telemetry" transform="translate(332, 566)" style="display:none">
+            <rect x="0" y="0" width="616" height="90" rx="10" fill="#FFFFFF" stroke="#C4C9D8" stroke-width="1.2"/>
+            <text x="16" y="21" font-family="Geist Mono, monospace" font-size="10" font-weight="700" letter-spacing="0.06em" fill="#646D85">SI TELEMETRY (PRESS T TO HIDE)</text>
+            <line x1="16" y1="29" x2="600" y2="29" stroke="#EEF0F5"/>
+            <line x1="220" y1="36" x2="220" y2="80" stroke="#EEF0F5"/>
+            <line x1="428" y1="36" x2="428" y2="80" stroke="#EEF0F5"/>
+
+            <circle cx="22" cy="49" r="3.2" fill="#2B59C3"/>
+            <text x="31" y="53" font-family="Geist Mono, monospace" font-size="10.5" fill="#646D85">True <tspan id="tel-true" fill="#1B1F3B" font-weight="700">(6.20, 4.40) · -52°</tspan></text>
+            <circle cx="22" cy="72" r="3.2" fill="#E03E65"/>
+            <text x="31" y="76" font-family="Geist Mono, monospace" font-size="10.5" fill="#646D85">Est  <tspan id="tel-est" fill="#1B1F3B" font-weight="700">(6.02, 4.54) · -48°</tspan></text>
+
+            <text x="232" y="53" font-family="Geist Mono, monospace" font-size="10.5" fill="#646D85">Drift <tspan id="tel-drift" fill="#1B1F3B" font-weight="700">0.23 m · 4.0°</tspan></text>
+            <text x="232" y="76" font-family="Geist Mono, monospace" font-size="10.5" fill="#646D85">Whl   <tspan id="tel-wheels" fill="#1B1F3B" font-weight="700">L 4.10 · R 5.20 rad/s</tspan></text>
+
+            <text x="440" y="53" font-family="Geist Mono, monospace" font-size="10.5" fill="#646D85">Time <tspan id="tel-clock" fill="#1B1F3B" font-weight="700">12.4 s (#248)</tspan></text>
+            <text x="440" y="76" font-family="Geist Mono, monospace" font-size="10.5" fill="#646D85">Plan <tspan id="tel-replans" fill="#1B1F3B" font-weight="700">3 · 54% free</tspan></text>
+          </g>
+
+          <!-- ================= 2. SMALL FLOATING REMINDER POPOVER ([?], CORNER CARD ONLY!) ================= -->
+          <g id="drawer-help" transform="translate(970, 474)" filter="url(#popover-shadow)" style="display:none">
+            <rect x="0" y="0" width="294" height="186" rx="10" fill="#FFFFFF" stroke="#C4C9D8" stroke-width="1.2"/>
+            <text x="14" y="21" font-family="Geist Mono, monospace" font-size="9.5" font-weight="700" letter-spacing="0.06em" fill="#646D85">QUICK REMINDER (H / ?)</text>
+            <line x1="14" y1="29" x2="280" y2="29" stroke="#EEF0F5"/>
+
+            <!-- Compact 2-column key reminder -->
+            <g font-family="Geist Mono, monospace" font-size="10" fill="#4A5268">
+              <text x="14" y="46"><tspan fill="#1B1F3B" font-weight="700">B</tspan>     Belief Map</text>
+              <text x="156" y="46"><tspan fill="#1B1F3B" font-weight="700">Space</tspan> Pause</text>
+
+              <text x="14" y="63"><tspan fill="#1B1F3B" font-weight="700">S</tspan>     Step +1</text>
+              <text x="156" y="63"><tspan fill="#1B1F3B" font-weight="700">P</tspan>     WF / A*</text>
+
+              <text x="14" y="80"><tspan fill="#1B1F3B" font-weight="700">1/2/3</tspan> Noise</text>
+              <text x="156" y="80"><tspan fill="#1B1F3B" font-weight="700">I / G</tspan> C-Spc / Ghost</text>
+
+              <text x="14" y="97"><tspan fill="#1B1F3B" font-weight="700">W / M</tspan> Field / Map</text>
+              <text x="156" y="97"><tspan fill="#1B1F3B" font-weight="700">R / N</tspan> Seed</text>
+
+              <text x="14" y="114"><tspan fill="#8A5400" font-weight="700">Drag G</tspan> Move Goal</text>
+              <text x="156" y="114"><tspan fill="#B81D46" font-weight="700">F</tspan>     Fail Demo</text>
+            </g>
+
+            <line x1="14" y1="126" x2="280" y2="126" stroke="#EEF0F5"/>
+
+            <!-- Compact 2-row symbol legend -->
+            <g transform="translate(14, 145)" font-family="Geist Mono, monospace" font-size="9.5" fill="#4A5268">
+              <circle cx="4.5" cy="-3" r="4" fill="#EAF0FF" stroke="#2B59C3" stroke-width="1.6"/><text x="13" y="0.5">True</text>
+              <circle cx="64.5" cy="-3" r="4" fill="#FDECEF" stroke="#E03E65" stroke-width="1.6"/><text x="73" y="0.5">Est</text>
+              <rect x="114" y="-7.5" width="9" height="9" rx="2" fill="#F28C4B" stroke="#C45A1C" stroke-width="1.1"/><text x="128" y="0.5">Crate</text>
+              <rect x="186" y="-7.5" width="9" height="9" rx="2" fill="#6D42B5"/><text x="200" y="0.5">Mapped</text>
+            </g>
+            <g transform="translate(14, 168)" font-family="Geist Mono, monospace" font-size="9.5" fill="#4A5268">
+              <rect x="0" y="-7.5" width="9" height="9" rx="2" fill="#E2E6F0" stroke="#B8C0D6"/><text x="13" y="0.5">Unkn</text>
+              <rect x="60" y="-7.5" width="9" height="9" rx="2" fill="#F5DCE4" stroke="#E03E65"/><text x="73" y="0.5">C-Spc</text>
+              <circle cx="118.5" cy="-3" r="3.4" fill="#DC2626"/><text x="128" y="0.5">Hit</text>
+              <line x1="186" y1="-3" x2="200" y2="-3" stroke="#2563EB" stroke-width="2.4"/><text x="205" y="0.5">Path</text>
+            </g>
+          </g>
+
+          <!-- ================= QUIET SINGLE-LINE FOOTER (y=670..710) ================= -->
+          <g id="footer-bar">
+            <rect x="16" y="670" width="1248" height="40" rx="9" fill="#FFFFFF" stroke="#E0E3EC" stroke-width="1"/>
+            <text x="32" y="694" font-family="Geist Mono, monospace" font-size="11.5" fill="#646D85">
+              Drift <tspan id="foot-drift" fill="#1B1F3B" font-weight="700">0.23 m · 4.0°</tspan>
+              <tspan fill="#D0D4E0">   |   </tspan>
+              Time <tspan id="foot-time" fill="#1B1F3B" font-weight="700">12.4 s</tspan>
+              <tspan fill="#D0D4E0">   |   </tspan>
+              Replans <tspan id="foot-replans" fill="#1B1F3B" font-weight="700">3</tspan>
+              <tspan fill="#D0D4E0">   |   </tspan>
+              <tspan id="foot-note" fill="#646D85">54% mapped</tspan>
+            </text>
+
+            <g id="svg-toggle-tel" class="svg-btn" transform="translate(1014, 677)">
+              <rect id="svg-toggle-tel-bg" width="126" height="26" rx="6" fill="#FAF8F4" stroke="#E0E3EC"/>
+              <text id="svg-toggle-tel-txt" x="63" y="17" text-anchor="middle" font-family="Geist Mono, monospace" font-size="11" font-weight="600" fill="#4A5268">[T] Telemetry ▴</text>
+            </g>
+            <g id="svg-toggle-help" class="svg-btn" transform="translate(1148, 677)">
+              <rect id="svg-toggle-help-bg" width="102" height="26" rx="6" fill="#FAF8F4" stroke="#E0E3EC"/>
+              <text id="svg-toggle-help-txt" x="51" y="17" text-anchor="middle" font-family="Geist Mono, monospace" font-size="11" font-weight="600" fill="#4A5268">[?] Keys ▴</text>
+            </g>
+          </g>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 4: LIVE DEMO COVERAGE -->
+  <section class="section-demo" aria-labelledby="sec-4-title">
+    <div class="section-head">
+      <div class="section-title">
+        <span class="section-num">04</span>
+        <h2 id="sec-4-title">Live Demo Readiness Check (Requirements a to e)</h2>
+      </div>
+      <p class="section-note">Clean default canvas for smooth demos; expand full SI telemetry or legend anytime with one keypress</p>
+    </div>
+    <div class="checklist-bar">
+      <div class="check-card">
+        <p class="check-kicker">DEMO a · SEED &amp; FRESH RUN</p>
+        <p class="check-body"><code>SEED #42</code> is always visible in the quiet top bar. Press <code>N</code> for a new obstacle seed or <code>R</code> to replay identically.</p>
+      </div>
+      <div class="check-card">
+        <p class="check-kicker">DEMO b-c · TRUE vs. BELIEF</p>
+        <p class="check-body">Starts uncluttered on <strong>True World</strong> (with live ghost drift); press <code>B</code> to open the Belief Map side-by-side and <code>T</code> for full SI numbers.</p>
+      </div>
+      <div class="check-card">
+        <p class="check-kicker">DEMO d · REPLAN &amp; DRAG G</p>
+        <p class="check-body">Plum mapped crates vs. sapphire walls prove online sensing; drag <code>G</code> or press <code>P</code> (Wavefront / A*) mid-run.</p>
+      </div>
+      <div class="check-card">
+        <p class="check-kicker">DEMO e · HONEST FAILURE</p>
+        <p class="check-body">Press <code>F</code> for high-noise drift failure or seal a doorway to show a clean <code>No Path Found</code> safe stop (<code>v=0</code>).</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<script>
+(function () {
+  const SVG_NS = 'http://www.w3.org/2000/svg';
+  const CELL_M = 0.2;
+  const COLS = 60;
+  const ROWS = 40;
+
+  function wx(x, ppm) { return x * ppm; }
+  function wy(y, ppm) { return (8 - y) * ppm; }
+
+  function el(tag, attrs, parent) {
+    const node = document.createElementNS(SVG_NS, tag);
+    for (const [k, v] of Object.entries(attrs || {})) {
+      node.setAttribute(k, String(v));
+    }
+    if (parent) parent.appendChild(node);
+    return node;
+  }
+
+  const KNOWN_WALLS = [
+    { x: 0.0, y: 7.8, w: 12.0, h: 0.2 },
+    { x: 0.0, y: 0.0, w: 12.0, h: 0.2 },
+    { x: 0.0, y: 0.0, w: 0.2, h: 8.0 },
+    { x: 11.8, y: 0.0, w: 0.2, h: 8.0 },
+    { x: 3.8, y: 5.6, w: 0.2, h: 2.2 },
+    { x: 3.8, y: 0.2, w: 0.2, h: 3.8 },
+    { x: 4.0, y: 3.8, w: 1.6, h: 0.2 },
+    { x: 7.0, y: 3.8, w: 1.0, h: 0.2 },
+    { x: 8.0, y: 3.6, w: 0.2, h: 4.2 },
+    { x: 8.0, y: 0.2, w: 0.2, h: 1.8 }
+  ];
+
+  const BASE_CRATES = [
+    { x: 5.0, y: 5.0, w: 0.8, h: 0.8, discovered: true },
+    { x: 4.4, y: 1.6, w: 0.8, h: 0.8, discovered: true },
+    { x: 9.4, y: 5.6, w: 0.8, h: 0.8, discovered: false },
+    { x: 9.8, y: 0.8, w: 0.8, h: 0.6, discovered: false }
+  ];
+
+  const EXTRA_BLOCK_CRATE = { x: 5.6, y: 3.4, w: 1.4, h: 0.8, discovered: true };
+  const START = { x: 1.4, y: 5.4 };
+
+  const state = {
+    scenario: 'running',
+    planner: 'wavefront',
+    showBelief: false,       // Default: True World ONLY! Expand Belief Map via [B]
+    showCSpace: true,
+    showGhostOnTrue: true,
+    showWavefrontField: false,
+    showTelemetry: false,
+    showHelp: false
+  };
+
+  const SCENARIOS = {
+    running: {
+      goal: { x: 10.2, y: 2.6 },
+      truePose: { x: 6.20, y: 4.40, thDeg: -52 },
+      estPose:  { x: 6.02, y: 4.54, thDeg: -48 },
+      driftText: '0.23 m · 4.0°',
+      wheels: 'L 4.10 · R 5.20 rad/s',
+      clock: '12.4 s (#248)',
+      footTime: '12.4 s',
+      footReplans: '3',
+      footNote: '54% mapped',
+      replans: '3 · 54% free',
+      noise: 'Noise: Med',
+      noiseTone: 'normal',
+      status: 'Running', statusType: 'running',
+      playLabel: '❚❚ Pause',
+      trueTrail: [[1.4,5.4],[2.2,5.3],[3.1,5.1],[3.9,4.9],[4.6,4.8],[5.2,4.5],[5.8,4.6],[6.2,4.4]],
+      estTrail:  [[1.4,5.4],[2.18,5.32],[3.06,5.14],[3.84,4.96],[4.52,4.88],[5.10,4.60],[5.68,4.72],[6.02,4.54]],
+      wfPath: [[6.0,4.5],[6.3,4.5],[6.3,2.9],[9.1,2.9],[9.1,2.6],[10.2,2.6]],
+      asPath: [[6.02,4.54],[6.35,3.70],[6.95,2.95],[8.35,2.80],[10.2,2.6]],
+      lookahead: { wf: [6.30, 3.60], as: [6.35, 3.70] },
+      exploredBoxes: [
+        { x: 0.2, y: 3.4, w: 3.6, h: 4.4 },
+        { x: 3.8, y: 4.0, w: 4.2, h: 3.8 },
+        { x: 4.0, y: 1.4, w: 4.0, h: 2.6 }
+      ]
+    },
+    dragging: {
+      goal: { x: 10.6, y: 6.8 },
+      oldGoal: { x: 10.2, y: 2.6 },
+      truePose: { x: 6.20, y: 4.40, thDeg: 18 },
+      estPose:  { x: 6.02, y: 4.54, thDeg: 22 },
+      driftText: '0.23 m · 4.0°',
+      wheels: 'L 3.20 · R 4.80 rad/s',
+      clock: '12.6 s (#252)',
+      footTime: '12.6 s',
+      footReplans: '4',
+      footNote: 'Goal moved live',
+      replans: '4 · Drag G!',
+      noise: 'Noise: Med',
+      noiseTone: 'normal',
+      status: 'Running', statusType: 'running',
+      playLabel: '❚❚ Pause',
+      trueTrail: [[1.4,5.4],[2.2,5.3],[3.1,5.1],[3.9,4.9],[4.6,4.8],[5.2,4.5],[5.8,4.6],[6.2,4.4]],
+      estTrail:  [[1.4,5.4],[2.18,5.32],[3.06,5.14],[3.84,4.96],[4.52,4.88],[5.10,4.60],[5.68,4.72],[6.02,4.54]],
+      wfPath: [[6.0,4.5],[6.3,4.5],[6.3,2.9],[8.8,2.9],[8.8,6.8],[10.6,6.8]],
+      asPath: [[6.02,4.54],[6.45,3.55],[7.35,2.90],[8.75,3.15],[8.95,5.80],[10.6,6.8]],
+      lookahead: { wf: [6.30, 3.60], as: [6.45, 3.55] },
+      exploredBoxes: [
+        { x: 0.2, y: 3.4, w: 3.6, h: 4.4 },
+        { x: 3.8, y: 4.0, w: 4.2, h: 3.8 },
+        { x: 4.0, y: 1.4, w: 4.0, h: 2.6 }
+      ]
+    },
+    reached: {
+      goal: { x: 10.2, y: 2.6 },
+      truePose: { x: 10.05, y: 2.68, thDeg: -4 },
+      estPose:  { x: 10.18, y: 2.60, thDeg: 1 },
+      driftText: '0.15 m · 5.0°',
+      wheels: 'L 0.00 · R 0.00 rad/s',
+      clock: '21.8 s (#436)',
+      footTime: '21.8 s',
+      footReplans: '5',
+      footNote: '76% mapped',
+      replans: '5 · 76% free',
+      noise: 'Noise: Low',
+      noiseTone: 'normal',
+      status: 'Goal Reached', statusType: 'reached',
+      playLabel: '▶ Replay',
+      trueTrail: [[1.4,5.4],[2.4,5.2],[3.9,4.9],[5.0,4.5],[6.2,4.4],[6.4,3.1],[7.6,2.8],[8.8,2.8],[10.05,2.68]],
+      estTrail:  [[1.4,5.4],[2.4,5.22],[3.88,4.94],[4.98,4.54],[6.14,4.46],[6.36,3.14],[7.56,2.84],[8.82,2.78],[10.18,2.60]],
+      wfPath: [],
+      asPath: [],
+      lookahead: null,
+      exploredBoxes: [
+        { x: 0.2, y: 3.4, w: 3.6, h: 4.4 },
+        { x: 3.8, y: 4.0, w: 4.2, h: 3.8 },
+        { x: 4.0, y: 0.8, w: 4.0, h: 3.2 },
+        { x: 8.0, y: 0.2, w: 3.8, h: 4.6 }
+      ]
+    },
+    nopath: {
+      goal: { x: 10.2, y: 2.6 },
+      truePose: { x: 6.20, y: 4.85, thDeg: -86 },
+      estPose:  { x: 6.08, y: 4.94, thDeg: -83 },
+      driftText: '0.15 m · 3.0°',
+      wheels: 'L 0.00 · R 0.00 rad/s',
+      clock: '14.1 s (#282)',
+      footTime: '14.1 s',
+      footReplans: '6',
+      footNote: 'Corridor sealed · safe stop',
+      replans: '6 · Sealed',
+      noise: 'Noise: Med',
+      noiseTone: 'normal',
+      status: 'No Path', statusType: 'nopath',
+      playLabel: '▶ Resume',
+      trueTrail: [[1.4,5.4],[2.4,5.2],[3.9,4.9],[4.7,4.7],[5.8,4.7],[6.2,4.85]],
+      estTrail:  [[1.4,5.4],[2.38,5.22],[3.84,4.94],[4.62,4.76],[5.70,4.78],[6.08,4.94]],
+      wfPath: [],
+      asPath: [],
+      lookahead: null,
+      exploredBoxes: [
+        { x: 0.2, y: 3.4, w: 3.6, h: 4.4 },
+        { x: 3.8, y: 4.0, w: 4.2, h: 3.8 }
+      ]
+    },
+    failure: {
+      goal: { x: 10.2, y: 2.6 },
+      truePose: { x: 5.50, y: 4.80, thDeg: -22 },
+      estPose:  { x: 6.55, y: 5.42, thDeg: -4 },
+      driftText: '1.22 m · 18.0°',
+      wheels: 'L 5.50 · R 5.50 rad/s',
+      clock: '15.8 s (#316)',
+      footTime: '15.8 s',
+      footReplans: '9',
+      footNote: 'Wheel slip active [F]',
+      replans: '9 · Slip!',
+      noise: 'Noise: High [F]',
+      noiseTone: 'alert',
+      status: 'Running', statusType: 'running',
+      playLabel: '❚❚ Pause',
+      trueTrail: [[1.4,5.4],[2.4,5.2],[3.9,4.9],[4.6,4.9],[5.2,4.85],[5.50,4.80]],
+      estTrail:  [[1.4,5.4],[2.5,5.3],[4.1,5.15],[5.0,5.28],[5.8,5.38],[6.55,5.42]],
+      wfPath: [[6.55,5.42],[6.55,2.9],[9.1,2.9],[9.1,2.6],[10.2,2.6]],
+      asPath: [[6.55,5.42],[6.45,3.50],[7.20,2.85],[10.2,2.6]],
+      lookahead: { wf: [6.55, 4.40], as: [6.48, 4.45] },
+      exploredBoxes: [
+        { x: 0.2, y: 3.4, w: 3.6, h: 4.4 },
+        { x: 3.8, y: 4.0, w: 4.2, h: 3.8 }
+      ]
+    }
+  };
+
+  function rayHitBox(ox, oy, dx, dy, box) {
+    const invX = dx !== 0 ? 1 / dx : 1e9;
+    const invY = dy !== 0 ? 1 / dy : 1e9;
+    let t1 = (box.x - ox) * invX;
+    let t2 = (box.x + box.w - ox) * invX;
+    let tmin = Math.min(t1, t2);
+    let tmax = Math.max(t1, t2);
+    let ty1 = (box.y - oy) * invY;
+    let ty2 = (box.y + box.h - oy) * invY;
+    tmin = Math.max(tmin, Math.min(ty1, ty2));
+    tmax = Math.min(tmax, Math.max(ty1, ty2));
+    if (tmax >= Math.max(0, tmin) && tmin > 0.01) return tmin;
+    return Infinity;
+  }
+
+  function pointInRect(px, py, r) {
+    return px >= r.x && px <= r.x + r.w && py >= r.y && py <= r.y + r.h;
+  }
+
+  function drawRobot(parent, pose, isGhost, ppm) {
+    const s = ppm / 50;
+    const g = el('g', {
+      transform: `translate(${wx(pose.x, ppm).toFixed(1)}, ${wy(pose.y, ppm).toFixed(1)}) rotate(${(-pose.thDeg).toFixed(1)}) scale(${s.toFixed(3)})`
+    }, parent);
+
+    if (!isGhost) {
+      el('circle', { cx: 0, cy: 2, r: 12.5, fill: '#1B1F3B', opacity: 0.10 }, g);
+      el('rect', { x: -5.5, y: -14.5, width: 11, height: 4, rx: 1.5, fill: '#1B1F3B' }, g);
+      el('rect', { x: -5.5, y: 10.5, width: 11, height: 4, rx: 1.5, fill: '#1B1F3B' }, g);
+      el('circle', { cx: 0, cy: 0, r: 12, fill: '#EAF0FF', stroke: '#2B59C3', 'stroke-width': 2.4 }, g);
+      el('circle', { cx: -7, cy: 0, r: 2.1, fill: '#64748B' }, g);
+      el('polygon', { points: '9,0 1,-4.5 3,0 1,4.5', fill: '#2B59C3' }, g);
+    } else {
+      el('circle', { cx: 0, cy: 0, r: 12, fill: '#E03E65', 'fill-opacity': 0.16, stroke: '#E03E65', 'stroke-width': 2.3 }, g);
+      el('line', { x1: 0, y1: 0, x2: 10.5, y2: 0, stroke: '#E03E65', 'stroke-width': 2.2, 'stroke-linecap': 'round' }, g);
+      el('polygon', { points: '11.5,0 6,-3.2 6,3.2', fill: '#E03E65' }, g);
+      el('circle', { cx: 0, cy: 0, r: 2.4, fill: '#FAF8F4', stroke: '#E03E65', 'stroke-width': 1.6 }, g);
+    }
+  }
+
+  function drawStartAndGoal(parent, goal, isDragging, oldGoal, ppm) {
+    const ms = Math.min(1.28, ppm / 50);
+    const sg = el('g', { transform: `translate(${wx(START.x, ppm)}, ${wy(START.y, ppm)}) scale(${ms.toFixed(2)})` }, parent);
+    el('circle', { cx: 0, cy: 0, r: 14, fill: '#12A17E', 'fill-opacity': 0.18 }, sg);
+    el('circle', { cx: 0, cy: 0, r: 10, fill: '#12A17E', stroke: '#FFFFFF', 'stroke-width': 1.6 }, sg);
+    const st = el('text', { x: 0, y: 3.8, 'text-anchor': 'middle', 'font-family': 'Geist, sans-serif', 'font-size': 11, 'font-weight': 800, fill: '#FFFFFF' }, sg);
+    st.textContent = 'S';
+
+    if (isDragging && oldGoal) {
+      const og = el('g', { transform: `translate(${wx(oldGoal.x, ppm)}, ${wy(oldGoal.y, ppm)}) scale(${ms.toFixed(2)})`, opacity: 0.45 }, parent);
+      el('circle', { cx: 0, cy: 0, r: 10, fill: 'none', stroke: '#D99000', 'stroke-width': 1.8, 'stroke-dasharray': '3 3' }, og);
+      el('line', {
+        x1: wx(oldGoal.x, ppm), y1: wy(oldGoal.y, ppm),
+        x2: wx(goal.x, ppm), y2: wy(goal.y, ppm),
+        stroke: '#D99000', 'stroke-width': 1.8, 'stroke-dasharray': '5 4', opacity: 0.7
+      }, parent);
+    }
+
+    const gg = el('g', { transform: `translate(${wx(goal.x, ppm)}, ${wy(goal.y, ppm)}) scale(${ms.toFixed(2)})` }, parent);
+    if (isDragging) {
+      el('circle', { cx: 0, cy: 0, r: 21, fill: '#F0A500', 'fill-opacity': 0.16, stroke: '#D99000', 'stroke-width': 2, 'stroke-dasharray': '4 3' }, gg);
+      el('rect', { x: -38, y: -39, width: 76, height: 18, rx: 5, fill: '#1B1F3B' }, gg);
+      const ct = el('text', { x: 0, y: -26.5, 'text-anchor': 'middle', 'font-family': 'Geist Mono, monospace', 'font-size': 9.5, 'font-weight': 700, fill: '#FFFFFF' }, gg);
+      ct.textContent = `(${goal.x.toFixed(1)}, ${goal.y.toFixed(1)})m`;
+    } else {
+      el('circle', { cx: 0, cy: 0, r: 16, fill: '#F0A500', 'fill-opacity': 0.24 }, gg);
+    }
+    el('circle', { cx: 0, cy: 0, r: 10.5, fill: '#F0A500', stroke: isDragging ? '#1B1F3B' : '#FFFFFF', 'stroke-width': 1.8 }, gg);
+    const gt = el('text', { x: 0, y: 3.8, 'text-anchor': 'middle', 'font-family': 'Geist, sans-serif', 'font-size': 11, 'font-weight': 800, fill: '#1B1F3B' }, gg);
+    gt.textContent = 'G';
+  }
+
+  function render() {
+    const sc = SCENARIOS[state.scenario];
+    const crates = state.scenario === 'nopath' ? [...BASE_CRATES, EXTRA_BLOCK_CRATE] : BASE_CRATES;
+    const allSolids = [...KNOWN_WALLS, ...crates];
+
+    // Tight zero-gap layout inside 1280 x 720 (stage y=58..662 = 604px tall):
+    // - Default (True World ONLY, Telemetry OFF): FULL-STAGE 900x600 @ 75 px/m (centered x=190, y=60)
+    // - Default (True World ONLY, Telemetry ON):  True World 744x496 @ 62 px/m (y=58..554) + 12px gap + CENTERED Telemetry (x=332, y=566..656)
+    // - Split ([B] Belief Map ON, Telemetry OFF): Two 600x400 panes (460px tall) vertically centered at y=130..590
+    // - Split ([B] Belief Map ON, Telemetry ON):  Two 600x400 panes at y=84..544 + 14px tight gap + CENTERED Telemetry (x=332, y=558..648) -> ZERO blank void!
+    // - [?] Keys Popover: Always a small corner floating reminder card (294x186) right above [?] button; never disrupts map layout!
+    const split = state.showBelief;
+    const telOpen = state.showTelemetry;
+    const tPpm = split ? 50 : (telOpen ? 62 : 75);
+    const tW = 12 * tPpm;
+    const tH = 8 * tPpm;
+
+    const paneBg = document.getElementById('true-pane-bg');
+    const paneTitle = document.getElementById('true-pane-title');
+    const paneSub = document.getElementById('true-pane-sub');
+    const paneHint = document.getElementById('true-pane-hint');
+    const trueMapLayer = document.getElementById('true-map-layer');
+    const trueMapRect = document.getElementById('true-map-rect');
+    const scaleBar = document.getElementById('true-scale-bar');
+    const paneBelief = document.getElementById('pane-belief');
+    const telDrawer = document.getElementById('drawer-telemetry');
+
+    if (split) {
+      const topY = telOpen ? 82 : 130;
+      paneBg.style.display = 'block';
+      paneTitle.style.display = 'block';
+      paneSub.style.display = 'block';
+      paneHint.style.display = 'block';
+      paneBg.setAttribute('x', '16'); paneBg.setAttribute('y', String(topY));
+      paneBg.setAttribute('width', '616'); paneBg.setAttribute('height', '460');
+      paneTitle.setAttribute('x', '30'); paneTitle.setAttribute('y', String(topY + 24));
+      paneSub.setAttribute('x', '618'); paneSub.setAttribute('y', String(topY + 24));
+      trueMapLayer.setAttribute('transform', `translate(24, ${topY + 34})`);
+      trueMapRect.setAttribute('width', '600'); trueMapRect.setAttribute('height', '400');
+      scaleBar.setAttribute('transform', 'translate(18, 366)');
+      document.getElementById('scale-bg').setAttribute('width', '66');
+      document.getElementById('scale-line').setAttribute('x2', '53');
+      document.getElementById('scale-end').setAttribute('x1', '53');
+      document.getElementById('scale-end').setAttribute('x2', '53');
+      document.getElementById('scale-lbl').setAttribute('x', '28');
+      paneHint.setAttribute('x', '30'); paneHint.setAttribute('y', String(topY + 449));
+
+      paneBelief.style.display = 'block';
+      document.getElementById('belief-pane-bg').setAttribute('y', String(topY));
+      document.getElementById('belief-pane-title').setAttribute('y', String(topY + 24));
+      document.getElementById('belief-pane-sub').setAttribute('y', String(topY + 24));
+      document.getElementById('belief-map-layer').setAttribute('transform', `translate(656, ${topY + 34})`);
+      document.getElementById('belief-sub').setAttribute('y', String(topY + 449));
+
+      // Telemetry docked tightly 14px beneath the split panes, centered symmetrically!
+      telDrawer.setAttribute('transform', `translate(332, ${topY + 460 + 14})`);
+    } else {
+      paneBg.style.display = 'none';
+      paneTitle.style.display = 'none';
+      paneSub.style.display = 'none';
+      paneHint.style.display = 'none';
+      paneBelief.style.display = 'none';
+
+      const mapX = Math.round((1280 - tW) / 2);
+      const mapY = telOpen ? 60 : 60;
+      trueMapLayer.setAttribute('transform', `translate(${mapX}, ${mapY})`);
+      trueMapRect.setAttribute('width', String(tW));
+      trueMapRect.setAttribute('height', String(tH));
+      scaleBar.setAttribute('transform', `translate(22, ${tH - 46})`);
+      document.getElementById('scale-bg').setAttribute('width', String(tPpm + 16));
+      document.getElementById('scale-line').setAttribute('x2', String(3 + tPpm));
+      document.getElementById('scale-end').setAttribute('x1', String(3 + tPpm));
+      document.getElementById('scale-end').setAttribute('x2', String(3 + tPpm));
+      document.getElementById('scale-lbl').setAttribute('x', String(3 + tPpm / 2));
+
+      // Telemetry docked tightly 12px beneath True World, centered in the middle!
+      telDrawer.setAttribute('transform', `translate(332, ${mapY + tH + 12})`);
+    }
+
+    // Update [B] Belief Map toggle style (top bar + preview toolbar)
+    const bBg = document.getElementById('svg-toggle-belief-bg');
+    const bTxt = document.getElementById('svg-toggle-belief-txt');
+    bBg.setAttribute('fill', split ? '#1B1F3B' : '#FAF8F4');
+    bBg.setAttribute('stroke', split ? '#1B1F3B' : '#E0E3EC');
+    bTxt.setAttribute('fill', split ? '#FFFFFF' : '#4A5268');
+    bTxt.textContent = split ? '[B] Hide Belief' : '[B] Belief Map';
+    document.getElementById('btn-belief').setAttribute('aria-pressed', String(split));
+
+    // 1. Quiet HUD + Footer updates
+    document.getElementById('hud-planner').textContent =
+      state.planner === 'wavefront' ? 'Wavefront' : 'A* (8-conn)';
+    const noiseEl = document.getElementById('hud-noise');
+    const noiseBg = document.getElementById('hud-noise-bg');
+    noiseEl.textContent = sc.noise;
+    if (sc.noiseTone === 'alert') {
+      noiseBg.setAttribute('fill', '#FDECEF');
+      noiseBg.setAttribute('stroke', '#F4B6C6');
+      noiseEl.setAttribute('fill', '#B81D46');
+    } else {
+      noiseBg.setAttribute('fill', '#FFFFFF');
+      noiseBg.setAttribute('stroke', '#E0E3EC');
+      noiseEl.setAttribute('fill', '#4A5268');
+    }
+    document.getElementById('hud-play').textContent = sc.playLabel;
+
+    // Status pill
+    const stBg = document.getElementById('hud-status-bg');
+    const stTxt = document.getElementById('hud-status-text');
+    const stIcon = document.getElementById('hud-status-icon');
+    stIcon.innerHTML = '';
+    stTxt.textContent = sc.status;
+    if (sc.statusType === 'running') {
+      stBg.setAttribute('stroke', '#E0E3EC');
+      stTxt.setAttribute('fill', '#1B1F3B');
+      el('circle', { cx: 16, cy: 14, r: 4.5, fill: '#0E9384' }, stIcon);
+    } else if (sc.statusType === 'reached') {
+      stBg.setAttribute('stroke', '#C7D7FE');
+      stTxt.setAttribute('fill', '#2B59C3');
+      el('polyline', { points: '11,14 15,18 22,10', fill: 'none', stroke: '#2B59C3', 'stroke-width': 2.2, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, stIcon);
+    } else {
+      stBg.setAttribute('stroke', '#F4B6C6');
+      stTxt.setAttribute('fill', '#B81D46');
+      el('line', { x1: 12, y1: 9.5, x2: 20, y2: 18.5, stroke: '#B81D46', 'stroke-width': 2.2, 'stroke-linecap': 'round' }, stIcon);
+      el('line', { x1: 20, y1: 9.5, x2: 12, y2: 18.5, stroke: '#B81D46', 'stroke-width': 2.2, 'stroke-linecap': 'round' }, stIcon);
+    }
+
+    // Footer inline summary + Drawer values
+    document.getElementById('foot-drift').textContent = sc.driftText;
+    document.getElementById('foot-time').textContent = sc.footTime;
+    document.getElementById('foot-replans').textContent = sc.footReplans;
+    document.getElementById('foot-note').textContent = sc.footNote;
+
+    document.getElementById('tel-true').textContent = `(${sc.truePose.x.toFixed(2)}, ${sc.truePose.y.toFixed(2)}) · ${sc.truePose.thDeg}°`;
+    document.getElementById('tel-est').textContent = `(${sc.estPose.x.toFixed(2)}, ${sc.estPose.y.toFixed(2)}) · ${sc.estPose.thDeg}°`;
+    document.getElementById('tel-drift').textContent = sc.driftText;
+    document.getElementById('tel-wheels').textContent = sc.wheels;
+    document.getElementById('tel-clock').textContent = sc.clock;
+    document.getElementById('tel-replans').textContent = sc.replans;
+
+    const activeLayers = [];
+    if (state.showCSpace) activeLayers.push('C-Space [I]');
+    if (state.showGhostOnTrue) activeLayers.push('Ghost [G]');
+    if (state.showWavefrontField && state.planner === 'wavefront') activeLayers.push('Wavefront Field [W]');
+    document.getElementById('belief-sub').textContent =
+      activeLayers.length ? `Active layers: ${activeLayers.join(' · ')}` : 'Active layers: Clean map only';
+
+    // Collapsible Drawers visibility + button states
+    const helpDrawer = document.getElementById('drawer-help');
+    telDrawer.style.display = state.showTelemetry ? 'block' : 'none';
+    helpDrawer.style.display = state.showHelp ? 'block' : 'none';
+
+    const telBg = document.getElementById('svg-toggle-tel-bg');
+    const telTxt = document.getElementById('svg-toggle-tel-txt');
+    telBg.setAttribute('fill', state.showTelemetry ? '#1B1F3B' : '#FAF8F4');
+    telBg.setAttribute('stroke', state.showTelemetry ? '#1B1F3B' : '#E0E3EC');
+    telTxt.setAttribute('fill', state.showTelemetry ? '#FFFFFF' : '#4A5268');
+    telTxt.textContent = state.showTelemetry ? '[T] Telemetry ▾' : '[T] Telemetry ▴';
+
+    const helpBg = document.getElementById('svg-toggle-help-bg');
+    const helpTxt = document.getElementById('svg-toggle-help-txt');
+    helpBg.setAttribute('fill', state.showHelp ? '#1B1F3B' : '#FAF8F4');
+    helpBg.setAttribute('stroke', state.showHelp ? '#1B1F3B' : '#E0E3EC');
+    helpTxt.setAttribute('fill', state.showHelp ? '#FFFFFF' : '#4A5268');
+    helpTxt.textContent = state.showHelp ? '[?] Keys ▾' : '[?] Keys ▴';
+
+    document.getElementById('btn-drawer-tel').setAttribute('aria-pressed', String(state.showTelemetry));
+    document.getElementById('btn-drawer-help').setAttribute('aria-pressed', String(state.showHelp));
+
+    // 2. Render TRUE WORLD (55px/m centered OR 50px/m split)
+    const tTicks = document.getElementById('true-grid-ticks');
+    const tWalls = document.getElementById('true-walls');
+    const tCrates = document.getElementById('true-crates');
+    const tPath = document.getElementById('true-path');
+    const tRays = document.getElementById('true-rays');
+    const tTrails = document.getElementById('true-trails');
+    const tMarkers = document.getElementById('true-markers');
+    const tRobots = document.getElementById('true-robots');
+    const tOverlays = document.getElementById('true-overlays');
+    const tAlert = document.getElementById('true-alert');
+    [tTicks, tWalls, tCrates, tPath, tRays, tTrails, tMarkers, tRobots, tOverlays, tAlert].forEach(n => n.innerHTML = '');
+
+    for (let x = 1; x < 12; x++) {
+      el('line', { x1: wx(x, tPpm), y1: 0, x2: wx(x, tPpm), y2: tH, stroke: '#EDEAE1', 'stroke-width': 1 }, tTicks);
+    }
+    for (let y = 1; y < 8; y++) {
+      el('line', { x1: 0, y1: wy(y, tPpm), x2: tW, y2: wy(y, tPpm), stroke: '#EDEAE1', 'stroke-width': 1 }, tTicks);
+    }
+
+    KNOWN_WALLS.forEach(w => {
+      el('rect', {
+        x: wx(w.x, tPpm), y: wy(w.y + w.h, tPpm), width: w.w * tPpm, height: w.h * tPpm,
+        rx: 2, fill: '#1B1F3B'
+      }, tWalls);
+    });
+
+    const cratePad = Math.round(6 * tPpm / 50);
+    crates.forEach(c => {
+      const cx = wx(c.x, tPpm), cy = wy(c.y + c.h, tPpm), cw = c.w * tPpm, ch = c.h * tPpm;
+      el('rect', { x: cx, y: cy, width: cw, height: ch, rx: split ? 5 : 8, fill: '#F28C4B', stroke: '#C45A1C', 'stroke-width': split ? 2 : 2.6 }, tCrates);
+      el('rect', { x: cx + cratePad, y: cy + cratePad, width: cw - cratePad * 2, height: ch - cratePad * 2, rx: split ? 2.5 : 4, fill: '#FBD0AD', stroke: '#C45A1C', 'stroke-width': split ? 1 : 1.3 }, tCrates);
+    });
+
+    // When Belief Map is hidden (Default Single View), show a subtle planned path preview on True World!
+    const pathPts = state.planner === 'wavefront' ? sc.wfPath : sc.asPath;
+    if (!split && pathPts && pathPts.length > 1) {
+      const pStr = pathPts.map(p => `${wx(p[0], tPpm).toFixed(1)},${wy(p[1], tPpm).toFixed(1)}`).join(' ');
+      el('polyline', {
+        points: pStr, fill: 'none', stroke: '#2563EB',
+        'stroke-width': 2.6, 'stroke-linecap': 'round', 'stroke-linejoin': 'round',
+        'stroke-dasharray': '6 5', opacity: 0.72
+      }, tPath);
+    }
+
+    const maxRange = 3.5;
+    const baseRad = sc.truePose.thDeg * Math.PI / 180;
+    for (let i = -7; i <= 7; i++) {
+      const ang = baseRad + (i * 12) * Math.PI / 180;
+      const dx = Math.cos(ang), dy = Math.sin(ang);
+      let bestT = maxRange;
+      let hit = false;
+      for (const box of allSolids) {
+        const t = rayHitBox(sc.truePose.x, sc.truePose.y, dx, dy, box);
+        if (t < bestT) { bestT = t; hit = true; }
+      }
+      const hx = sc.truePose.x + dx * bestT;
+      const hy = sc.truePose.y + dy * bestT;
+      el('line', {
+        x1: wx(sc.truePose.x, tPpm), y1: wy(sc.truePose.y, tPpm),
+        x2: wx(hx, tPpm), y2: wy(hy, tPpm),
+        stroke: hit ? '#DC2626' : '#0E9384',
+        'stroke-width': hit ? 1.6 : 1.15,
+        opacity: hit ? 0.72 : 0.28
+      }, tRays);
+      if (hit) {
+        el('circle', { cx: wx(hx, tPpm), cy: wy(hy, tPpm), r: 3.5, fill: '#DC2626', stroke: '#FFFFFF', 'stroke-width': 1.0 }, tRays);
+      }
+    }
+
+    const truePts = sc.trueTrail.map(p => `${wx(p[0], tPpm).toFixed(1)},${wy(p[1], tPpm).toFixed(1)}`).join(' ');
+    el('polyline', {
+      points: truePts, fill: 'none', stroke: '#2B59C3',
+      'stroke-width': 3, 'stroke-linecap': 'round', 'stroke-linejoin': 'round', opacity: 0.55
+    }, tTrails);
+
+    if (state.showGhostOnTrue) {
+      el('line', {
+        x1: wx(sc.truePose.x, tPpm), y1: wy(sc.truePose.y, tPpm),
+        x2: wx(sc.estPose.x, tPpm), y2: wy(sc.estPose.y, tPpm),
+        stroke: '#E03E65', 'stroke-width': 2, 'stroke-dasharray': '4 3'
+      }, tOverlays);
+      drawRobot(tRobots, sc.estPose, true, tPpm);
+      if (state.scenario === 'failure') {
+        el('circle', { cx: wx(5.42, tPpm), cy: wy(4.96, tPpm), r: 8, fill: 'none', stroke: '#E03E65', 'stroke-width': 2.5 }, tOverlays);
+        el('rect', { x: wx(4.5, tPpm), y: wy(6.85, tPpm), width: 190, height: 24, rx: 6, fill: '#FFFFFF', stroke: '#E03E65', 'stroke-width': 1.2 }, tOverlays);
+        const ft = el('text', { x: wx(4.5, tPpm) + 95, y: wy(6.85, tPpm) + 15.5, 'text-anchor': 'middle', 'font-family': 'Geist Mono, monospace', 'font-size': 10, 'font-weight': 700, fill: '#B81D46' }, tOverlays);
+        ft.textContent = 'DRIFT 1.22m · CLIPPED CRATE';
+      }
+    }
+
+    drawStartAndGoal(tMarkers, sc.goal, state.scenario === 'dragging', sc.oldGoal, tPpm);
+    drawRobot(tRobots, sc.truePose, false, tPpm);
+
+    // Status banner on True World when Belief Map is collapsed
+    if (!split) {
+      if (state.scenario === 'nopath') {
+        el('rect', { x: tW / 2 - 138, y: 18, width: 276, height: 32, rx: 8, fill: '#FFFFFF', stroke: '#E03E65', 'stroke-width': 1.5 }, tAlert);
+        const nt = el('text', { x: tW / 2, y: 38, 'text-anchor': 'middle', 'font-family': 'Geist Mono, monospace', 'font-size': 11.5, 'font-weight': 700, fill: '#B81D46' }, tAlert);
+        nt.textContent = '✕ NO PATH FOUND · SAFE STOP (v=0)';
+      } else if (state.scenario === 'reached') {
+        el('rect', { x: tW / 2 - 126, y: 18, width: 252, height: 32, rx: 8, fill: '#FFFFFF', stroke: '#2B59C3', 'stroke-width': 1.5 }, tAlert);
+        const rt = el('text', { x: tW / 2, y: 38, 'text-anchor': 'middle', 'font-family': 'Geist Mono, monospace', 'font-size': 11.5, 'font-weight': 700, fill: '#2B59C3' }, tAlert);
+        rt.textContent = '✓ GOAL REACHED IN 21.8 s';
+      }
+    }
+
+    // 3. Render RIGHT PANE (ROBOT BELIEF MAP 60x40 @ 50px/m) ONLY when split === true
+    if (!split) return;
+    const bPpm = 50;
+    const bCells = document.getElementById('belief-cells');
+    const bGrid = document.getElementById('belief-grid-lines');
+    const bWalls = document.getElementById('belief-walls');
+    const bPath = document.getElementById('belief-path');
+    const bTrails = document.getElementById('belief-trails');
+    const bMarkers = document.getElementById('belief-markers');
+    const bRobot = document.getElementById('belief-robot');
+    const bAlert = document.getElementById('belief-alert');
+    [bCells, bGrid, bWalls, bPath, bTrails, bMarkers, bRobot, bAlert].forEach(n => n.innerHTML = '');
+
+    const grid = Array.from({ length: ROWS }, () => new Uint8Array(COLS));
+    const driftDx = state.scenario === 'failure' ? 0.6 : -0.2;
+    const driftDy = state.scenario === 'failure' ? 0.4 : 0.0;
+    const mappedCrates = crates
+      .filter(c => c.discovered)
+      .map(c => ({ x: c.x + driftDx, y: c.y + driftDy, w: c.w, h: c.h }));
+
+    for (let r = 0; r < ROWS; r++) {
+      for (let c = 0; c < COLS; c++) {
+        const cx = (c + 0.5) * CELL_M;
+        const cy = (r + 0.5) * CELL_M;
+        for (const eb of sc.exploredBoxes) {
+          if (pointInRect(cx, cy, eb)) { grid[r][c] = 1; break; }
+        }
+        for (const w of KNOWN_WALLS) {
+          if (pointInRect(cx, cy, w)) { grid[r][c] = 2; break; }
+        }
+        if (grid[r][c] !== 2) {
+          for (const mc of mappedCrates) {
+            if (pointInRect(cx, cy, mc)) { grid[r][c] = 3; break; }
+          }
+        }
+      }
+    }
+
+    const cspace = Array.from({ length: ROWS }, () => new Uint8Array(COLS));
+    for (let r = 0; r < ROWS; r++) {
+      for (let c = 0; c < COLS; c++) {
+        if (grid[r][c] === 2 || grid[r][c] === 3) {
+          for (let dr = -1; dr <= 1; dr++) {
+            for (let dc = -1; dc <= 1; dc++) {
+              const nr = r + dr, nc = c + dc;
+              if (nr >= 0 && nr < ROWS && nc >= 0 && nc < COLS && grid[nr][nc] !== 2 && grid[nr][nc] !== 3) {
+                cspace[nr][nc] = 1;
+              }
+            }
+          }
+        }
+      }
+    }
+
+    const gx = sc.goal.x, gy = sc.goal.y;
+    for (let r = 0; r < ROWS; r++) {
+      for (let c = 0; c < COLS; c++) {
+        const val = grid[r][c];
+        const px = c * 10;
+        const py = (ROWS - 1 - r) * 10;
+        let fill = null;
+        if (val === 1) {
+          fill = '#FAF8F4';
+          if (state.showWavefrontField && state.planner === 'wavefront' && state.scenario !== 'nopath') {
+            const dist = Math.hypot((c + 0.5) * CELL_M - gx, (r + 0.5) * CELL_M - gy);
+            if (dist < 2.2) fill = '#DBEAFE';
+            else if (dist < 4.4) fill = '#EBF3FF';
+            else if (dist < 6.8) fill = '#F4F8FF';
+          }
+        } else if (val === 3) {
+          fill = '#6D42B5';
+        }
+        if (state.showCSpace && cspace[r][c] === 1 && val !== 2 && val !== 3) {
+          fill = val === 1 ? '#F5DCE4' : '#E7D7E2';
+        }
+        if (fill) {
+          el('rect', { x: px, y: py, width: 10, height: 10, fill }, bCells);
+        }
+      }
+    }
+
+    for (let x = 20; x < 600; x += 20) {
+      el('line', { x1: x, y1: 0, x2: x, y2: 400, stroke: '#B8C0D6', 'stroke-width': 0.55, opacity: 0.30 }, bGrid);
+    }
+    for (let y = 20; y < 400; y += 20) {
+      el('line', { x1: 0, y1: y, x2: 600, y2: y, stroke: '#B8C0D6', 'stroke-width': 0.55, opacity: 0.30 }, bGrid);
+    }
+
+    KNOWN_WALLS.forEach(w => {
+      el('rect', {
+        x: wx(w.x, bPpm), y: wy(w.y + w.h, bPpm), width: w.w * bPpm, height: w.h * bPpm,
+        rx: 2, fill: '#1B1F3B'
+      }, bWalls);
+    });
+
+    if (pathPts && pathPts.length > 1) {
+      const pStr = pathPts.map(p => `${wx(p[0], bPpm).toFixed(1)},${wy(p[1], bPpm).toFixed(1)}`).join(' ');
+      el('polyline', {
+        points: pStr, fill: 'none', stroke: '#2563EB',
+        'stroke-width': 3.2, 'stroke-linecap': 'round', 'stroke-linejoin': 'round'
+      }, bPath);
+
+      if (sc.lookahead) {
+        const lh = state.planner === 'wavefront' ? sc.lookahead.wf : sc.lookahead.as;
+        el('line', {
+          x1: wx(sc.estPose.x, bPpm), y1: wy(sc.estPose.y, bPpm),
+          x2: wx(lh[0], bPpm), y2: wy(lh[1], bPpm),
+          stroke: '#2563EB', 'stroke-width': 1.4, 'stroke-dasharray': '3 3', opacity: 0.75
+        }, bPath);
+        el('circle', { cx: wx(lh[0], bPpm), cy: wy(lh[1], bPpm), r: 5.5, fill: '#FFFFFF', stroke: '#2563EB', 'stroke-width': 2.4 }, bPath);
+      }
+    }
+
+    sc.estTrail.forEach(p => {
+      el('circle', { cx: wx(p[0], bPpm), cy: wy(p[1], bPpm), r: 2.3, fill: '#E03E65', opacity: 0.75 }, bTrails);
+    });
+
+    drawStartAndGoal(bMarkers, sc.goal, state.scenario === 'dragging', sc.oldGoal, bPpm);
+    drawRobot(bRobot, sc.estPose, true, bPpm);
+
+    if (state.scenario === 'nopath') {
+      el('rect', { x: 162, y: 18, width: 276, height: 32, rx: 8, fill: '#FFFFFF', stroke: '#E03E65', 'stroke-width': 1.5 }, bAlert);
+      const nt = el('text', { x: 300, y: 38, 'text-anchor': 'middle', 'font-family': 'Geist Mono, monospace', 'font-size': 11.5, 'font-weight': 700, fill: '#B81D46' }, bAlert);
+      nt.textContent = '✕ NO PATH FOUND · SAFE STOP (v=0)';
+    } else if (state.scenario === 'reached') {
+      el('rect', { x: 174, y: 18, width: 252, height: 32, rx: 8, fill: '#FFFFFF', stroke: '#2B59C3', 'stroke-width': 1.5 }, bAlert);
+      const rt = el('text', { x: 300, y: 38, 'text-anchor': 'middle', 'font-family': 'Geist Mono, monospace', 'font-size': 11.5, 'font-weight': 700, fill: '#2B59C3' }, bAlert);
+      rt.textContent = '✓ GOAL REACHED IN 21.8 s';
+    }
+  }
+
+  // Interactive bindings (toolbar + clickable buttons inside SVG)
+  function toggleBelief() {
+    state.showBelief = !state.showBelief;
+    render();
+  }
+  function toggleTel() {
+    state.showTelemetry = !state.showTelemetry;
+    render();
+  }
+  function toggleHelp() {
+    state.showHelp = !state.showHelp;
+    render();
+  }
+
+  document.getElementById('btn-belief').addEventListener('click', toggleBelief);
+  document.getElementById('svg-toggle-belief').addEventListener('click', toggleBelief);
+  document.getElementById('btn-drawer-tel').addEventListener('click', toggleTel);
+  document.getElementById('btn-drawer-help').addEventListener('click', toggleHelp);
+  document.getElementById('svg-toggle-tel').addEventListener('click', toggleTel);
+  document.getElementById('svg-toggle-help').addEventListener('click', toggleHelp);
+
+  document.querySelectorAll('.scenario-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      state.scenario = btn.dataset.scenario;
+      document.querySelectorAll('.scenario-btn').forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+      render();
+    });
+  });
+
+  const btnPlanner = document.getElementById('btn-planner');
+  btnPlanner.addEventListener('click', () => {
+    state.planner = state.planner === 'wavefront' ? 'astar' : 'wavefront';
+    btnPlanner.textContent = state.planner === 'wavefront' ? 'Planner: Wavefront' : 'Planner: A* (8-conn)';
+    btnPlanner.setAttribute('aria-pressed', String(state.planner === 'astar'));
+    render();
+  });
+
+  const btnCSpace = document.getElementById('btn-cspace');
+  btnCSpace.addEventListener('click', () => {
+    state.showCSpace = !state.showCSpace;
+    btnCSpace.setAttribute('aria-pressed', String(state.showCSpace));
+    render();
+  });
+
+  const btnGhost = document.getElementById('btn-ghost');
+  btnGhost.addEventListener('click', () => {
+    state.showGhostOnTrue = !state.showGhostOnTrue;
+    btnGhost.setAttribute('aria-pressed', String(state.showGhostOnTrue));
+    render();
+  });
+
+  const btnField = document.getElementById('btn-field');
+  btnField.addEventListener('click', () => {
+    state.showWavefrontField = !state.showWavefrontField;
+    btnField.setAttribute('aria-pressed', String(state.showWavefrontField));
+    render();
+  });
+
+  // URL parameter support for headless Chrome screenshots
+  const params = new URLSearchParams(window.location.search);
+  const capture = params.get('capture');
+  if (capture === 'spec') document.body.classList.add('capture-spec');
+  if (capture === 'cards') document.body.classList.add('capture-cards');
+  if (capture === 'app') document.body.classList.add('capture-app');
+  if (params.get('scenario') && SCENARIOS[params.get('scenario')]) {
+    state.scenario = params.get('scenario');
+    document.querySelectorAll('.scenario-btn').forEach(b =>
+      b.setAttribute('aria-pressed', String(b.dataset.scenario === state.scenario))
+    );
+  }
+  if (params.get('planner') === 'astar') {
+    state.planner = 'astar';
+    btnPlanner.textContent = 'Planner: A* (8-conn)';
+    btnPlanner.setAttribute('aria-pressed', 'true');
+  }
+  if (params.get('field') === '1') {
+    state.showWavefrontField = true;
+    btnField.setAttribute('aria-pressed', 'true');
+  }
+  if (params.get('belief') === '1') state.showBelief = true;
+  if (params.get('tel') === '1') state.showTelemetry = true;
+  if (params.get('help') === '1') state.showHelp = true;
+
+  render();
+})();
+</script>
+</body>
+</html>
