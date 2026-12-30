@@ -583,7 +583,7 @@
 
   .sim-canvas-wrap {
     inline-size: 100%;
-    aspect-ratio: 1280 / 800;
+    aspect-ratio: 1280 / 720;
     background: var(--bg-canvas);
   }
 
@@ -1236,50 +1236,59 @@
         </div>
       </article>
 
-      <!-- ASSET 11: EXPANDABLE KEYS & LEGEND + 1m SCALE -->
+      <!-- ASSET 11: SMALL REMINDER POPOVER & 1m SCALE -->
       <article class="asset-card">
         <div class="asset-head">
           <div class="asset-title-group">
             <span class="asset-num">11</span>
-            <h3 class="asset-name">Hidden Keys Sheet &amp; 1 m Scale</h3>
+            <h3 class="asset-name">Small Keys Popover &amp; 1 m Scale</h3>
           </div>
-          <span class="req-badge">COLLAPSIBLE</span>
+          <span class="req-badge">POPOVER</span>
         </div>
         <div class="asset-stage">
-          <svg viewBox="0 0 360 148" width="360" height="148" role="img" aria-label="Physical 1.0 metre map scale bar and collapsible shortcut and legend drawer toggled via question-mark button">
+          <svg viewBox="0 0 360 148" width="360" height="148" role="img" aria-label="Physical 1.0 metre map scale bar and small corner reminder popover for shortcuts and symbol legend">
             <rect width="360" height="148" rx="10" fill="#FAF8F4"/>
-            <!-- 1.0 m scale bar -->
-            <g transform="translate(18, 18)">
+            <!-- 1.0 m scale bar (left) -->
+            <g transform="translate(16, 22)">
               <rect width="128" height="44" rx="7" fill="#FFFFFF" stroke="#E0E3EC"/>
               <line x1="16" y1="28" x2="66" y2="28" stroke="#1B1F3B" stroke-width="2.4"/>
               <line x1="16" y1="22" x2="16" y2="33" stroke="#1B1F3B" stroke-width="2"/>
               <line x1="66" y1="22" x2="66" y2="33" stroke="#1B1F3B" stroke-width="2"/>
               <text x="41" y="18" text-anchor="middle" font-family="Geist Mono, monospace" font-size="10" font-weight="700" fill="#1B1F3B">1.0 m</text>
-              <text x="98" y="27" text-anchor="middle" font-family="Geist Mono, monospace" font-size="9.5" fill="#646D85">50 px</text>
+              <text x="98" y="27" text-anchor="middle" font-family="Geist Mono, monospace" font-size="9.5" fill="#646D85">SI scale</text>
             </g>
-            <!-- Toggle trigger pill -->
-            <g transform="translate(158, 18)">
-              <rect width="184" height="44" rx="7" fill="#FFFFFF" stroke="#E0E3EC"/>
-              <text x="92" y="20" text-anchor="middle" font-family="Geist Mono, monospace" font-size="10" font-weight="700" fill="#1B1F3B">[?] Keys &amp; Legend ▴</text>
-              <text x="92" y="35" text-anchor="middle" font-family="Geist, sans-serif" font-size="10.5" fill="#646D85">Hidden until user clicks / H</text>
+            <!-- Small trigger note below scale -->
+            <g transform="translate(16, 78)">
+              <rect width="128" height="46" rx="7" fill="#FFFFFF" stroke="#E0E3EC"/>
+              <text x="64" y="20" text-anchor="middle" font-family="Geist Mono, monospace" font-size="9.5" font-weight="700" fill="#1B1F3B">[?] Keys ▴</text>
+              <text x="64" y="35" text-anchor="middle" font-family="Geist, sans-serif" font-size="9.5" fill="#646D85">Small corner popover</text>
             </g>
-            <!-- Compact quiet cheat sheet preview -->
-            <rect x="18" y="74" width="324" height="58" rx="8" fill="#FFFFFF" stroke="#C4C9D8"/>
-            <g font-family="Geist Mono, monospace" font-size="9.8" fill="#4A5268">
-              <text x="30" y="95"><tspan fill="#1B1F3B" font-weight="700">Space</tspan> Pause</text>
-              <text x="122" y="95"><tspan fill="#1B1F3B" font-weight="700">S</tspan> +1 Tick</text>
-              <text x="200" y="95"><tspan fill="#1B1F3B" font-weight="700">Drag G</tspan> Goal</text>
-              <text x="288" y="95"><tspan fill="#1B1F3B" font-weight="700">P</tspan> Plan</text>
-              <text x="30" y="118"><tspan fill="#1B1F3B" font-weight="700">1/2/3</tspan> Noise</text>
-              <text x="122" y="118"><tspan fill="#1B1F3B" font-weight="700">I/G/W</tspan> Layers</text>
-              <text x="218" y="118"><tspan fill="#1B1F3B" font-weight="700">R/N</tspan> Seed</text>
-              <text x="288" y="118"><tspan fill="#B81D46" font-weight="700">F</tspan> Fail</text>
+            <!-- Compact small reminder card on right -->
+            <g transform="translate(158, 16)">
+              <rect width="186" height="114" rx="8" fill="#FFFFFF" stroke="#C4C9D8"/>
+              <text x="12" y="19" font-family="Geist Mono, monospace" font-size="8.5" font-weight="700" fill="#646D85">QUICK REMINDER</text>
+              <line x1="12" y1="25" x2="174" y2="25" stroke="#EEF0F5"/>
+              <g font-family="Geist Mono, monospace" font-size="8.8" fill="#4A5268">
+                <text x="12" y="40"><tspan fill="#1B1F3B" font-weight="700">B</tspan> Belief</text>
+                <text x="96" y="40"><tspan fill="#1B1F3B" font-weight="700">Space</tspan> Pause</text>
+                <text x="12" y="54"><tspan fill="#1B1F3B" font-weight="700">P</tspan> WF/A*</text>
+                <text x="96" y="54"><tspan fill="#1B1F3B" font-weight="700">1-3</tspan> Noise</text>
+                <text x="12" y="68"><tspan fill="#1B1F3B" font-weight="700">I/G</tspan> Layers</text>
+                <text x="96" y="68"><tspan fill="#B81D46" font-weight="700">F</tspan> Fail</text>
+              </g>
+              <line x1="12" y1="78" x2="174" y2="78" stroke="#EEF0F5"/>
+              <g transform="translate(12, 95)" font-family="Geist Mono, monospace" font-size="8.3" fill="#4A5268">
+                <circle cx="4" cy="-3" r="3.2" fill="#EAF0FF" stroke="#2B59C3" stroke-width="1.4"/><text x="11" y="0">True</text>
+                <circle cx="48" cy="-3" r="3.2" fill="#FDECEF" stroke="#E03E65" stroke-width="1.4"/><text x="55" y="0">Est</text>
+                <rect x="86" y="-6.5" width="7" height="7" rx="1.5" fill="#F28C4B"/><text x="97" y="0">Crate</text>
+                <rect x="134" y="-6.5" width="7" height="7" rx="1.5" fill="#6D42B5"/><text x="145" y="0">Map</text>
+              </g>
             </g>
           </svg>
         </div>
         <div class="asset-foot">
           <span class="recipe-label">Manual Pygame Recipe</span>
-          <p class="recipe-text">Scale bar: 3 lines (<code>px_per_m</code>). Keys + Legend stay hidden under <code>if show_help:</code> to keep the screen clean.</p>
+          <p class="recipe-text">Scale bar: 3 lines (<code>px_per_m</code>). Small corner popover card (<code>290x185</code>) drawn only when <code>show_help</code> is toggled.</p>
         </div>
       </article>
 
@@ -1333,9 +1342,9 @@
     <div class="section-head">
       <div class="section-title">
         <span class="section-num">03</span>
-        <h2 id="sec-3-title">Interactive Application Prototype (Full-Screen True World Default · 1280 x 800)</h2>
+        <h2 id="sec-3-title">Interactive Application Prototype (Full-Stage True World · 1280 x 720)</h2>
       </div>
-      <p class="section-note">Default fills the full stage with <strong>True World at maximum 1:1 SI scale (1032 x 688)</strong>; toggling <strong>[B] Belief Map</strong> scales down smoothly into side-by-side panes</p>
+      <p class="section-note">Zero wasted gaps: <strong>True World</strong> fills the full stage by default; <strong>[T] Telemetry</strong> docks cleanly centered underneath; <strong>[?] Keys &amp; Legend</strong> opens as a small corner reminder popover</p>
     </div>
 
     <!-- Interactive Preview Switcher -->
@@ -1352,7 +1361,7 @@
         <span class="toolbar-label">Expand / Layers</span>
         <button type="button" class="ctrl-btn toggle-btn" id="btn-belief" aria-pressed="false">[B] Belief Map</button>
         <button type="button" class="ctrl-btn toggle-btn" id="btn-drawer-tel" aria-pressed="false">[T] Telemetry</button>
-        <button type="button" class="ctrl-btn toggle-btn" id="btn-drawer-help" aria-pressed="false">[?] Keys &amp; Legend</button>
+        <button type="button" class="ctrl-btn toggle-btn" id="btn-drawer-help" aria-pressed="false">[?] Keys</button>
         <button type="button" class="ctrl-btn toggle-btn" id="btn-planner" aria-pressed="false">Planner: Wavefront</button>
         <button type="button" class="ctrl-btn toggle-btn" id="btn-cspace" aria-pressed="true">[I] C-Space</button>
         <button type="button" class="ctrl-btn toggle-btn" id="btn-ghost" aria-pressed="true">[G] Ghost</button>
@@ -1360,7 +1369,7 @@
       </div>
     </div>
 
-    <!-- Simulated Pygame Window (1280x800: Full-Stage True World Default, Split on [B]) -->
+    <!-- Simulated Pygame Window (1280x720: Tight Zero-Gap Layout) -->
     <div class="window-frame">
       <div class="window-chrome">
         <div class="traffic-lights" aria-hidden="true">
@@ -1369,13 +1378,19 @@
           <span class="tl" style="background:#28C840"></span>
         </div>
         <div class="window-title">Autonomous Delivery Robot Simulator · pygame-ce</div>
-        <div class="window-res">1280 x 800 · 60 FPS</div>
+        <div class="window-res">1280 x 720 · 60 FPS</div>
       </div>
 
       <div class="sim-canvas-wrap">
-        <svg id="sim-svg" viewBox="0 0 1280 800" width="1280" height="800" role="img" aria-label="Full-stage True World simulation prototype that scales down smoothly into side-by-side True World and Robot Belief Map when Belief Map is toggled on">
+        <svg id="sim-svg" viewBox="0 0 1280 720" width="1280" height="720" role="img" aria-label="Clean 1280 by 720 simulation prototype with full-stage True World default, centered Telemetry drawer, small corner Keys reminder popover, and on-demand Belief Map">
+          <defs>
+            <filter id="popover-shadow" x="-10%" y="-10%" width="120%" height="125%">
+              <feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#1B1F3B" flood-opacity="0.12"/>
+            </filter>
+          </defs>
+
           <!-- Window Canvas Background -->
-          <rect width="1280" height="800" fill="#FAF8F4"/>
+          <rect width="1280" height="720" fill="#FAF8F4"/>
 
           <!-- ================= QUIET TOP CONTROL BAR (y=10..50) ================= -->
           <g id="hud-bar">
@@ -1384,25 +1399,20 @@
             <text x="49" y="34" font-family="Geist, sans-serif" font-size="13" font-weight="700" fill="#1B1F3B">DeliveryBot</text>
             <line x1="138" y1="20" x2="138" y2="40" stroke="#E6E8F0"/>
 
-            <!-- Seed -->
             <rect x="148" y="18" width="82" height="24" rx="6" fill="#F3F1EC" stroke="#E0E3EC"/>
             <text id="hud-seed" x="189" y="34" text-anchor="middle" font-family="Geist Mono, monospace" font-size="11" font-weight="700" fill="#1B1F3B">SEED #42</text>
 
-            <!-- Map selector -->
             <rect x="238" y="18" width="136" height="24" rx="6" fill="#FFFFFF" stroke="#E0E3EC"/>
             <text x="306" y="34" text-anchor="middle" font-family="Geist, sans-serif" font-size="11.5" font-weight="600" fill="#4A5268">Office Rooms ▾</text>
 
-            <!-- Planner selector -->
             <rect x="382" y="18" width="128" height="24" rx="6" fill="#FFFFFF" stroke="#E0E3EC"/>
             <text id="hud-planner" x="446" y="34" text-anchor="middle" font-family="Geist Mono, monospace" font-size="11" font-weight="600" fill="#1B1F3B">Wavefront</text>
 
-            <!-- Noise selector -->
             <rect id="hud-noise-bg" x="518" y="18" width="114" height="24" rx="6" fill="#FFFFFF" stroke="#E0E3EC"/>
             <text id="hud-noise" x="575" y="34" text-anchor="middle" font-family="Geist Mono, monospace" font-size="11" font-weight="600" fill="#4A5268">Noise: Med</text>
 
             <line x1="644" y1="20" x2="644" y2="40" stroke="#E6E8F0"/>
 
-            <!-- Playback controls -->
             <rect x="656" y="18" width="74" height="24" rx="6" fill="#F3F1EC" stroke="#D8DCE8"/>
             <text id="hud-play" x="693" y="34" text-anchor="middle" font-family="Geist, sans-serif" font-size="11.5" font-weight="600" fill="#1B1F3B">❚❚ Pause</text>
             <rect x="738" y="18" width="62" height="24" rx="6" fill="#FFFFFF" stroke="#E0E3EC"/>
@@ -1410,13 +1420,11 @@
 
             <line x1="812" y1="20" x2="812" y2="40" stroke="#E6E8F0"/>
 
-            <!-- Clickable [B] Belief Map Toggle inside Top Bar -->
             <g id="svg-toggle-belief" class="svg-btn" transform="translate(824, 18)">
               <rect id="svg-toggle-belief-bg" width="134" height="24" rx="6" fill="#FAF8F4" stroke="#E0E3EC"/>
               <text id="svg-toggle-belief-txt" x="67" y="16" text-anchor="middle" font-family="Geist Mono, monospace" font-size="10.5" font-weight="600" fill="#4A5268">[B] Belief Map</text>
             </g>
 
-            <!-- Subtle status indicator (far right) -->
             <g id="hud-status-group" transform="translate(1110, 17)">
               <rect id="hud-status-bg" width="142" height="26" rx="6" fill="#FFFFFF" stroke="#E0E3EC" stroke-width="1.2"/>
               <g id="hud-status-icon">
@@ -1426,16 +1434,15 @@
             </g>
           </g>
 
-          <!-- ================= TRUE WORLD PANE (FULL STAGE 1032x688 BY DEFAULT, 600x400 IN SPLIT) ================= -->
+          <!-- ================= TRUE WORLD PANE ================= -->
           <g id="pane-true">
-            <!-- Outer card frame shown ONLY in split mode so default mode stays 100% full-stage! -->
-            <rect id="true-pane-bg" x="16" y="140" width="616" height="472" rx="12" fill="#FFFFFF" stroke="#E0E3EC" stroke-width="1" style="display:none"/>
-            <text id="true-pane-title" x="30" y="166" font-family="Geist Mono, monospace" font-size="11.5" font-weight="700" letter-spacing="0.05em" fill="#1B1F3B" style="display:none">TRUE WORLD</text>
-            <text id="true-pane-sub" x="618" y="166" text-anchor="end" font-family="Geist Mono, monospace" font-size="10.5" font-weight="500" fill="#646D85" style="display:none">12.0 m x 8.0 m · Ground Truth</text>
+            <rect id="true-pane-bg" x="16" y="72" width="616" height="460" rx="12" fill="#FFFFFF" stroke="#E0E3EC" stroke-width="1" style="display:none"/>
+            <text id="true-pane-title" x="30" y="96" font-family="Geist Mono, monospace" font-size="11.5" font-weight="700" letter-spacing="0.05em" fill="#1B1F3B" style="display:none">TRUE WORLD</text>
+            <text id="true-pane-sub" x="618" y="96" text-anchor="end" font-family="Geist Mono, monospace" font-size="10.5" font-weight="500" fill="#646D85" style="display:none">12.0 m x 8.0 m · Ground Truth</text>
 
-            <!-- True World Map Viewport (1032x688 @ 86px/m full-stage OR 600x400 @ 50px/m split) -->
-            <g id="true-map-layer" transform="translate(124, 58)">
-              <rect id="true-map-rect" width="1032" height="688" fill="#FAF8F4" stroke="#D2D7E4" stroke-width="1.2"/>
+            <!-- True World Map Viewport (900x600 full-stage OR 744x496 w/ Telemetry OR 600x400 split) -->
+            <g id="true-map-layer" transform="translate(190, 60)">
+              <rect id="true-map-rect" width="900" height="600" fill="#FAF8F4" stroke="#D2D7E4" stroke-width="1.2"/>
               <g id="true-grid-ticks"></g>
               <g id="true-walls"></g>
               <g id="true-crates"></g>
@@ -1447,25 +1454,24 @@
               <g id="true-overlays"></g>
               <g id="true-alert"></g>
               <!-- Clean 1.0 m scale bar -->
-              <g id="true-scale-bar" transform="translate(26, 638)">
-                <rect id="scale-bg" x="-8" y="-15" width="102" height="29" rx="6" fill="#FFFFFF" fill-opacity="0.93" stroke="#E0E3EC"/>
-                <line id="scale-line" x1="3" y1="7" x2="89" y2="7" stroke="#1B1F3B" stroke-width="2.4"/>
-                <line x1="3" y1="1.5" x2="3" y2="11" stroke="#1B1F3B" stroke-width="2"/>
-                <line id="scale-end" x1="89" y1="1.5" x2="89" y2="11" stroke="#1B1F3B" stroke-width="2"/>
-                <text id="scale-lbl" x="46" y="-2" text-anchor="middle" font-family="Geist Mono, monospace" font-size="10.5" font-weight="700" fill="#1B1F3B">1.0 m</text>
+              <g id="true-scale-bar" transform="translate(22, 554)">
+                <rect id="scale-bg" x="-7" y="-14" width="91" height="28" rx="5" fill="#FFFFFF" fill-opacity="0.93" stroke="#E0E3EC"/>
+                <line id="scale-line" x1="3" y1="6.5" x2="78" y2="6.5" stroke="#1B1F3B" stroke-width="2.2"/>
+                <line x1="3" y1="1.5" x2="3" y2="10.5" stroke="#1B1F3B" stroke-width="1.8"/>
+                <line id="scale-end" x1="78" y1="1.5" x2="78" y2="10.5" stroke="#1B1F3B" stroke-width="1.8"/>
+                <text id="scale-lbl" x="40.5" y="-2" text-anchor="middle" font-family="Geist Mono, monospace" font-size="10" font-weight="700" fill="#1B1F3B">1.0 m</text>
               </g>
             </g>
-            <text id="true-pane-hint" x="30" y="600" font-family="Geist, sans-serif" font-size="11" fill="#646D85" style="display:none">Drag <tspan fill="#8A5400" font-weight="700">G</tspan> anywhere on free floor to replan live</text>
+            <text id="true-pane-hint" x="30" y="521" font-family="Geist, sans-serif" font-size="11" fill="#646D85" style="display:none">Drag <tspan fill="#8A5400" font-weight="700">G</tspan> anywhere on free floor to replan live</text>
           </g>
 
-          <!-- ================= RIGHT PANE: ROBOT BELIEF MAP (SHOWN ON DEMAND VIA [B]) ================= -->
+          <!-- ================= RIGHT PANE: ROBOT BELIEF MAP (ON DEMAND VIA [B]) ================= -->
           <g id="pane-belief" style="display:none">
-            <rect id="belief-pane-bg" x="648" y="140" width="616" height="472" rx="12" fill="#FFFFFF" stroke="#E0E3EC" stroke-width="1"/>
-            <text id="belief-pane-title" x="662" y="166" font-family="Geist Mono, monospace" font-size="11.5" font-weight="700" letter-spacing="0.05em" fill="#1B1F3B">ROBOT BELIEF MAP</text>
-            <text id="belief-pane-sub" x="1250" y="166" text-anchor="end" font-family="Geist Mono, monospace" font-size="10.5" font-weight="500" fill="#646D85">60 x 40 Grid (0.20 m) · Agent View</text>
+            <rect id="belief-pane-bg" x="648" y="72" width="616" height="460" rx="12" fill="#FFFFFF" stroke="#E0E3EC" stroke-width="1"/>
+            <text id="belief-pane-title" x="662" y="96" font-family="Geist Mono, monospace" font-size="11.5" font-weight="700" letter-spacing="0.05em" fill="#1B1F3B">ROBOT BELIEF MAP</text>
+            <text id="belief-pane-sub" x="1250" y="96" text-anchor="end" font-family="Geist Mono, monospace" font-size="10.5" font-weight="500" fill="#646D85">60 x 40 Grid (0.20 m) · Agent View</text>
 
-            <!-- Exact 600x400 Map Viewport (10 px = 1 cell) -->
-            <g id="belief-map-layer" transform="translate(656, 180)">
+            <g id="belief-map-layer" transform="translate(656, 106)">
               <rect width="600" height="400" fill="#E2E6F0" stroke="#D2D7E4" stroke-width="1"/>
               <g id="belief-cells"></g>
               <g id="belief-grid-lines"></g>
@@ -1476,68 +1482,74 @@
               <g id="belief-robot"></g>
               <g id="belief-alert"></g>
             </g>
-            <text id="belief-sub" x="662" y="600" font-family="Geist, sans-serif" font-size="11" fill="#646D85">Active layers: C-Space [I] · Ghost [G]</text>
+            <text id="belief-sub" x="662" y="521" font-family="Geist, sans-serif" font-size="11" fill="#646D85">Active layers: C-Space [I] · Ghost [G]</text>
           </g>
 
-          <!-- ================= EXPANDABLE FLOATING DRAWERS (HIDDEN BY DEFAULT) ================= -->
-          <!-- 1. Expanded Telemetry Drawer ([T]) -->
-          <g id="drawer-telemetry" style="display:none">
-            <rect x="16" y="650" width="616" height="92" rx="10" fill="#FFFFFF" stroke="#C4C9D8" stroke-width="1.2"/>
-            <text x="32" y="672" font-family="Geist Mono, monospace" font-size="10" font-weight="700" letter-spacing="0.06em" fill="#646D85">SI TELEMETRY (PRESS T TO HIDE)</text>
-            <line x1="32" y1="680" x2="616" y2="680" stroke="#EEF0F5"/>
-            <line x1="236" y1="687" x2="236" y2="732" stroke="#EEF0F5"/>
-            <line x1="444" y1="687" x2="444" y2="732" stroke="#EEF0F5"/>
+          <!-- ================= 1. CENTERED SI TELEMETRY PANEL ([T], TIGHT 14px BELOW MAPS) ================= -->
+          <g id="drawer-telemetry" transform="translate(332, 566)" style="display:none">
+            <rect x="0" y="0" width="616" height="90" rx="10" fill="#FFFFFF" stroke="#C4C9D8" stroke-width="1.2"/>
+            <text x="16" y="21" font-family="Geist Mono, monospace" font-size="10" font-weight="700" letter-spacing="0.06em" fill="#646D85">SI TELEMETRY (PRESS T TO HIDE)</text>
+            <line x1="16" y1="29" x2="600" y2="29" stroke="#EEF0F5"/>
+            <line x1="220" y1="36" x2="220" y2="80" stroke="#EEF0F5"/>
+            <line x1="428" y1="36" x2="428" y2="80" stroke="#EEF0F5"/>
 
-            <circle cx="38" cy="700" r="3.2" fill="#2B59C3"/>
-            <text x="47" y="704" font-family="Geist Mono, monospace" font-size="10.5" fill="#646D85">True <tspan id="tel-true" fill="#1B1F3B" font-weight="700">(6.20, 4.40) · -52°</tspan></text>
-            <circle cx="38" cy="723" r="3.2" fill="#E03E65"/>
-            <text x="47" y="727" font-family="Geist Mono, monospace" font-size="10.5" fill="#646D85">Est  <tspan id="tel-est" fill="#1B1F3B" font-weight="700">(6.02, 4.54) · -48°</tspan></text>
+            <circle cx="22" cy="49" r="3.2" fill="#2B59C3"/>
+            <text x="31" y="53" font-family="Geist Mono, monospace" font-size="10.5" fill="#646D85">True <tspan id="tel-true" fill="#1B1F3B" font-weight="700">(6.20, 4.40) · -52°</tspan></text>
+            <circle cx="22" cy="72" r="3.2" fill="#E03E65"/>
+            <text x="31" y="76" font-family="Geist Mono, monospace" font-size="10.5" fill="#646D85">Est  <tspan id="tel-est" fill="#1B1F3B" font-weight="700">(6.02, 4.54) · -48°</tspan></text>
 
-            <text x="248" y="704" font-family="Geist Mono, monospace" font-size="10.5" fill="#646D85">Drift <tspan id="tel-drift" fill="#1B1F3B" font-weight="700">0.23 m · 4.0°</tspan></text>
-            <text x="248" y="727" font-family="Geist Mono, monospace" font-size="10.5" fill="#646D85">Whl   <tspan id="tel-wheels" fill="#1B1F3B" font-weight="700">L 4.10 · R 5.20 rad/s</tspan></text>
+            <text x="232" y="53" font-family="Geist Mono, monospace" font-size="10.5" fill="#646D85">Drift <tspan id="tel-drift" fill="#1B1F3B" font-weight="700">0.23 m · 4.0°</tspan></text>
+            <text x="232" y="76" font-family="Geist Mono, monospace" font-size="10.5" fill="#646D85">Whl   <tspan id="tel-wheels" fill="#1B1F3B" font-weight="700">L 4.10 · R 5.20 rad/s</tspan></text>
 
-            <text x="456" y="704" font-family="Geist Mono, monospace" font-size="10.5" fill="#646D85">Time <tspan id="tel-clock" fill="#1B1F3B" font-weight="700">12.4 s (#248)</tspan></text>
-            <text x="456" y="727" font-family="Geist Mono, monospace" font-size="10.5" fill="#646D85">Plan <tspan id="tel-replans" fill="#1B1F3B" font-weight="700">3 · 54% free</tspan></text>
+            <text x="440" y="53" font-family="Geist Mono, monospace" font-size="10.5" fill="#646D85">Time <tspan id="tel-clock" fill="#1B1F3B" font-weight="700">12.4 s (#248)</tspan></text>
+            <text x="440" y="76" font-family="Geist Mono, monospace" font-size="10.5" fill="#646D85">Plan <tspan id="tel-replans" fill="#1B1F3B" font-weight="700">3 · 54% free</tspan></text>
           </g>
 
-          <!-- 2. Expanded Keys & Legend Drawer ([?]) -->
-          <g id="drawer-help" style="display:none">
-            <rect x="648" y="622" width="616" height="120" rx="10" fill="#FFFFFF" stroke="#C4C9D8" stroke-width="1.2"/>
-            <text x="664" y="644" font-family="Geist Mono, monospace" font-size="10" font-weight="700" letter-spacing="0.06em" fill="#646D85">SHORTCUTS &amp; MAP LEGEND (PRESS H OR ? TO HIDE)</text>
-            <line x1="664" y1="652" x2="1248" y2="652" stroke="#EEF0F5"/>
+          <!-- ================= 2. SMALL FLOATING REMINDER POPOVER ([?], CORNER CARD ONLY!) ================= -->
+          <g id="drawer-help" transform="translate(970, 474)" filter="url(#popover-shadow)" style="display:none">
+            <rect x="0" y="0" width="294" height="186" rx="10" fill="#FFFFFF" stroke="#C4C9D8" stroke-width="1.2"/>
+            <text x="14" y="21" font-family="Geist Mono, monospace" font-size="9.5" font-weight="700" letter-spacing="0.06em" fill="#646D85">QUICK REMINDER (H / ?)</text>
+            <line x1="14" y1="29" x2="280" y2="29" stroke="#EEF0F5"/>
 
-            <g font-family="Geist Mono, monospace" font-size="10.5" fill="#4A5268">
-              <text x="664" y="672"><tspan fill="#1B1F3B" font-weight="700">B</tspan> Belief Map</text>
-              <text x="784" y="672"><tspan fill="#1B1F3B" font-weight="700">Space</tspan> Pause</text>
-              <text x="900" y="672"><tspan fill="#1B1F3B" font-weight="700">S</tspan> Step +1</text>
-              <text x="1018" y="672"><tspan fill="#1B1F3B" font-weight="700">P</tspan> WF / A*</text>
-              <text x="1142" y="672"><tspan fill="#B81D46" font-weight="700">F</tspan> Fail Mode</text>
+            <!-- Compact 2-column key reminder -->
+            <g font-family="Geist Mono, monospace" font-size="10" fill="#4A5268">
+              <text x="14" y="46"><tspan fill="#1B1F3B" font-weight="700">B</tspan>     Belief Map</text>
+              <text x="156" y="46"><tspan fill="#1B1F3B" font-weight="700">Space</tspan> Pause</text>
 
-              <text x="664" y="694"><tspan fill="#1B1F3B" font-weight="700">1/2/3</tspan> Noise</text>
-              <text x="784" y="694"><tspan fill="#1B1F3B" font-weight="700">I</tspan> C-Space</text>
-              <text x="900" y="694"><tspan fill="#1B1F3B" font-weight="700">G</tspan> Ghost</text>
-              <text x="1018" y="694"><tspan fill="#1B1F3B" font-weight="700">W/M</tspan> Field/Map</text>
-              <text x="1142" y="694"><tspan fill="#1B1F3B" font-weight="700">R/N</tspan> Seed</text>
+              <text x="14" y="63"><tspan fill="#1B1F3B" font-weight="700">S</tspan>     Step +1</text>
+              <text x="156" y="63"><tspan fill="#1B1F3B" font-weight="700">P</tspan>     WF / A*</text>
+
+              <text x="14" y="80"><tspan fill="#1B1F3B" font-weight="700">1/2/3</tspan> Noise</text>
+              <text x="156" y="80"><tspan fill="#1B1F3B" font-weight="700">I / G</tspan> C-Spc / Ghost</text>
+
+              <text x="14" y="97"><tspan fill="#1B1F3B" font-weight="700">W / M</tspan> Field / Map</text>
+              <text x="156" y="97"><tspan fill="#1B1F3B" font-weight="700">R / N</tspan> Seed</text>
+
+              <text x="14" y="114"><tspan fill="#8A5400" font-weight="700">Drag G</tspan> Move Goal</text>
+              <text x="156" y="114"><tspan fill="#B81D46" font-weight="700">F</tspan>     Fail Demo</text>
             </g>
 
-            <line x1="664" y1="707" x2="1248" y2="707" stroke="#EEF0F5"/>
+            <line x1="14" y1="126" x2="280" y2="126" stroke="#EEF0F5"/>
 
-            <g transform="translate(664, 726)" font-family="Geist Mono, monospace" font-size="10.2" fill="#4A5268">
-              <circle cx="5" cy="-3" r="4.5" fill="#EAF0FF" stroke="#2B59C3" stroke-width="1.8"/><text x="14" y="0.5">True</text>
-              <circle cx="66" cy="-3" r="4.5" fill="#FDECEF" stroke="#E03E65" stroke-width="1.8"/><text x="75" y="0.5">Est</text>
-              <rect x="116" y="-8" width="10" height="10" rx="2" fill="#F28C4B" stroke="#C45A1C" stroke-width="1.2"/><text x="131" y="0.5">Crate</text>
-              <rect x="184" y="-8" width="10" height="10" rx="2" fill="#6D42B5"/><text x="199" y="0.5">Mapped</text>
-              <rect x="260" y="-8" width="10" height="10" rx="2" fill="#E2E6F0" stroke="#B8C0D6"/><text x="275" y="0.5">Unknown</text>
-              <rect x="342" y="-8" width="10" height="10" rx="2" fill="#F5DCE4" stroke="#E03E65"/><text x="357" y="0.5">C-Space</text>
-              <circle cx="426" cy="-3" r="3.5" fill="#0E9384"/><text x="435" y="0.5">Hit</text>
-              <line x1="476" y1="-3" x2="494" y2="-3" stroke="#2563EB" stroke-width="2.6"/><text x="500" y="0.5">Path</text>
+            <!-- Compact 2-row symbol legend -->
+            <g transform="translate(14, 145)" font-family="Geist Mono, monospace" font-size="9.5" fill="#4A5268">
+              <circle cx="4.5" cy="-3" r="4" fill="#EAF0FF" stroke="#2B59C3" stroke-width="1.6"/><text x="13" y="0.5">True</text>
+              <circle cx="64.5" cy="-3" r="4" fill="#FDECEF" stroke="#E03E65" stroke-width="1.6"/><text x="73" y="0.5">Est</text>
+              <rect x="114" y="-7.5" width="9" height="9" rx="2" fill="#F28C4B" stroke="#C45A1C" stroke-width="1.1"/><text x="128" y="0.5">Crate</text>
+              <rect x="186" y="-7.5" width="9" height="9" rx="2" fill="#6D42B5"/><text x="200" y="0.5">Mapped</text>
+            </g>
+            <g transform="translate(14, 168)" font-family="Geist Mono, monospace" font-size="9.5" fill="#4A5268">
+              <rect x="0" y="-7.5" width="9" height="9" rx="2" fill="#E2E6F0" stroke="#B8C0D6"/><text x="13" y="0.5">Unkn</text>
+              <rect x="60" y="-7.5" width="9" height="9" rx="2" fill="#F5DCE4" stroke="#E03E65"/><text x="73" y="0.5">C-Spc</text>
+              <circle cx="118.5" cy="-3" r="3.2" fill="#0E9384"/><text x="128" y="0.5">Hit</text>
+              <line x1="186" y1="-3" x2="200" y2="-3" stroke="#2563EB" stroke-width="2.4"/><text x="205" y="0.5">Path</text>
             </g>
           </g>
 
-          <!-- ================= QUIET SINGLE-LINE FOOTER (y=750..790) ================= -->
+          <!-- ================= QUIET SINGLE-LINE FOOTER (y=670..710) ================= -->
           <g id="footer-bar">
-            <rect x="16" y="750" width="1248" height="40" rx="9" fill="#FFFFFF" stroke="#E0E3EC" stroke-width="1"/>
-            <text x="32" y="774" font-family="Geist Mono, monospace" font-size="11.5" fill="#646D85">
+            <rect x="16" y="670" width="1248" height="40" rx="9" fill="#FFFFFF" stroke="#E0E3EC" stroke-width="1"/>
+            <text x="32" y="694" font-family="Geist Mono, monospace" font-size="11.5" fill="#646D85">
               Drift <tspan id="foot-drift" fill="#1B1F3B" font-weight="700">0.23 m · 4.0°</tspan>
               <tspan fill="#D0D4E0">   |   </tspan>
               Time <tspan id="foot-time" fill="#1B1F3B" font-weight="700">12.4 s</tspan>
@@ -1547,14 +1559,13 @@
               <tspan id="foot-note" fill="#646D85">54% mapped</tspan>
             </text>
 
-            <!-- Clickable Expand Triggers on right -->
-            <g id="svg-toggle-tel" class="svg-btn" transform="translate(972, 757)">
+            <g id="svg-toggle-tel" class="svg-btn" transform="translate(1014, 677)">
               <rect id="svg-toggle-tel-bg" width="126" height="26" rx="6" fill="#FAF8F4" stroke="#E0E3EC"/>
               <text id="svg-toggle-tel-txt" x="63" y="17" text-anchor="middle" font-family="Geist Mono, monospace" font-size="11" font-weight="600" fill="#4A5268">[T] Telemetry ▴</text>
             </g>
-            <g id="svg-toggle-help" class="svg-btn" transform="translate(1106, 757)">
-              <rect id="svg-toggle-help-bg" width="144" height="26" rx="6" fill="#FAF8F4" stroke="#E0E3EC"/>
-              <text id="svg-toggle-help-txt" x="72" y="17" text-anchor="middle" font-family="Geist Mono, monospace" font-size="11" font-weight="600" fill="#4A5268">[?] Keys &amp; Legend ▴</text>
+            <g id="svg-toggle-help" class="svg-btn" transform="translate(1148, 677)">
+              <rect id="svg-toggle-help-bg" width="102" height="26" rx="6" fill="#FAF8F4" stroke="#E0E3EC"/>
+              <text id="svg-toggle-help-txt" x="51" y="17" text-anchor="middle" font-family="Geist Mono, monospace" font-size="11" font-weight="600" fill="#4A5268">[?] Keys ▴</text>
             </g>
           </g>
         </svg>
@@ -1856,12 +1867,15 @@
     const crates = state.scenario === 'nopath' ? [...BASE_CRATES, EXTRA_BLOCK_CRATE] : BASE_CRATES;
     const allSolids = [...KNOWN_WALLS, ...crates];
 
-    // Layout mode:
-    // - Default (True World ONLY): FULL-STAGE 1032x688 @ 86 px/m (100% stage height, zero outer box waste!)
-    // - Split ([B] Belief Map ON): Smoothly shrinks to 600x400 @ 50 px/m side-by-side; shifts up when drawers open so drawers NEVER overlap the maps!
+    // Tight zero-gap layout inside 1280 x 720 (stage y=58..662 = 604px tall):
+    // - Default (True World ONLY, Telemetry OFF): FULL-STAGE 900x600 @ 75 px/m (centered x=190, y=60)
+    // - Default (True World ONLY, Telemetry ON):  True World 744x496 @ 62 px/m (y=58..554) + 12px gap + CENTERED Telemetry (x=332, y=566..656)
+    // - Split ([B] Belief Map ON, Telemetry OFF): Two 600x400 panes (460px tall) vertically centered at y=130..590
+    // - Split ([B] Belief Map ON, Telemetry ON):  Two 600x400 panes at y=84..544 + 14px tight gap + CENTERED Telemetry (x=332, y=558..648) -> ZERO blank void!
+    // - [?] Keys Popover: Always a small corner floating reminder card (294x186) right above [?] button; never disrupts map layout!
     const split = state.showBelief;
-    const anyDrawer = state.showTelemetry || state.showHelp;
-    const tPpm = split ? 50 : 86;
+    const telOpen = state.showTelemetry;
+    const tPpm = split ? 50 : (telOpen ? 62 : 75);
     const tW = 12 * tPpm;
     const tH = 8 * tPpm;
 
@@ -1873,18 +1887,19 @@
     const trueMapRect = document.getElementById('true-map-rect');
     const scaleBar = document.getElementById('true-scale-bar');
     const paneBelief = document.getElementById('pane-belief');
+    const telDrawer = document.getElementById('drawer-telemetry');
 
     if (split) {
-      const topY = anyDrawer ? 64 : 156;
+      const topY = telOpen ? 82 : 130;
       paneBg.style.display = 'block';
       paneTitle.style.display = 'block';
       paneSub.style.display = 'block';
       paneHint.style.display = 'block';
       paneBg.setAttribute('x', '16'); paneBg.setAttribute('y', String(topY));
-      paneBg.setAttribute('width', '616'); paneBg.setAttribute('height', '472');
-      paneTitle.setAttribute('x', '30'); paneTitle.setAttribute('y', String(topY + 26));
-      paneSub.setAttribute('x', '618'); paneSub.setAttribute('y', String(topY + 26));
-      trueMapLayer.setAttribute('transform', `translate(24, ${topY + 40})`);
+      paneBg.setAttribute('width', '616'); paneBg.setAttribute('height', '460');
+      paneTitle.setAttribute('x', '30'); paneTitle.setAttribute('y', String(topY + 24));
+      paneSub.setAttribute('x', '618'); paneSub.setAttribute('y', String(topY + 24));
+      trueMapLayer.setAttribute('transform', `translate(24, ${topY + 34})`);
       trueMapRect.setAttribute('width', '600'); trueMapRect.setAttribute('height', '400');
       scaleBar.setAttribute('transform', 'translate(18, 366)');
       document.getElementById('scale-bg').setAttribute('width', '66');
@@ -1892,30 +1907,38 @@
       document.getElementById('scale-end').setAttribute('x1', '53');
       document.getElementById('scale-end').setAttribute('x2', '53');
       document.getElementById('scale-lbl').setAttribute('x', '28');
-      paneHint.setAttribute('x', '30'); paneHint.setAttribute('y', String(topY + 460));
+      paneHint.setAttribute('x', '30'); paneHint.setAttribute('y', String(topY + 449));
 
-      // Align Right Belief Pane identically!
       paneBelief.style.display = 'block';
       document.getElementById('belief-pane-bg').setAttribute('y', String(topY));
-      document.getElementById('belief-pane-title').setAttribute('y', String(topY + 26));
-      document.getElementById('belief-pane-sub').setAttribute('y', String(topY + 26));
-      document.getElementById('belief-map-layer').setAttribute('transform', `translate(656, ${topY + 40})`);
-      document.getElementById('belief-sub').setAttribute('y', String(topY + 460));
+      document.getElementById('belief-pane-title').setAttribute('y', String(topY + 24));
+      document.getElementById('belief-pane-sub').setAttribute('y', String(topY + 24));
+      document.getElementById('belief-map-layer').setAttribute('transform', `translate(656, ${topY + 34})`);
+      document.getElementById('belief-sub').setAttribute('y', String(topY + 449));
+
+      // Telemetry docked tightly 14px beneath the split panes, centered symmetrically!
+      telDrawer.setAttribute('transform', `translate(332, ${topY + 460 + 14})`);
     } else {
-      // FULL-STAGE True World (1032x688 centered at x=124, y=56 -> 100% stage height!)
       paneBg.style.display = 'none';
       paneTitle.style.display = 'none';
       paneSub.style.display = 'none';
       paneHint.style.display = 'none';
-      trueMapLayer.setAttribute('transform', 'translate(124, 56)');
-      trueMapRect.setAttribute('width', '1032'); trueMapRect.setAttribute('height', '688');
-      scaleBar.setAttribute('transform', 'translate(28, 636)');
-      document.getElementById('scale-bg').setAttribute('width', '102');
-      document.getElementById('scale-line').setAttribute('x2', '89');
-      document.getElementById('scale-end').setAttribute('x1', '89');
-      document.getElementById('scale-end').setAttribute('x2', '89');
-      document.getElementById('scale-lbl').setAttribute('x', '46');
       paneBelief.style.display = 'none';
+
+      const mapX = Math.round((1280 - tW) / 2);
+      const mapY = telOpen ? 60 : 60;
+      trueMapLayer.setAttribute('transform', `translate(${mapX}, ${mapY})`);
+      trueMapRect.setAttribute('width', String(tW));
+      trueMapRect.setAttribute('height', String(tH));
+      scaleBar.setAttribute('transform', `translate(22, ${tH - 46})`);
+      document.getElementById('scale-bg').setAttribute('width', String(tPpm + 16));
+      document.getElementById('scale-line').setAttribute('x2', String(3 + tPpm));
+      document.getElementById('scale-end').setAttribute('x1', String(3 + tPpm));
+      document.getElementById('scale-end').setAttribute('x2', String(3 + tPpm));
+      document.getElementById('scale-lbl').setAttribute('x', String(3 + tPpm / 2));
+
+      // Telemetry docked tightly 12px beneath True World, centered in the middle!
+      telDrawer.setAttribute('transform', `translate(332, ${mapY + tH + 12})`);
     }
 
     // Update [B] Belief Map toggle style (top bar + preview toolbar)
@@ -1986,7 +2009,6 @@
       activeLayers.length ? `Active layers: ${activeLayers.join(' · ')}` : 'Active layers: Clean map only';
 
     // Collapsible Drawers visibility + button states
-    const telDrawer = document.getElementById('drawer-telemetry');
     const helpDrawer = document.getElementById('drawer-help');
     telDrawer.style.display = state.showTelemetry ? 'block' : 'none';
     helpDrawer.style.display = state.showHelp ? 'block' : 'none';
@@ -2003,7 +2025,7 @@
     helpBg.setAttribute('fill', state.showHelp ? '#1B1F3B' : '#FAF8F4');
     helpBg.setAttribute('stroke', state.showHelp ? '#1B1F3B' : '#E0E3EC');
     helpTxt.setAttribute('fill', state.showHelp ? '#FFFFFF' : '#4A5268');
-    helpTxt.textContent = state.showHelp ? '[?] Keys & Legend ▾' : '[?] Keys & Legend ▴';
+    helpTxt.textContent = state.showHelp ? '[?] Keys ▾' : '[?] Keys ▴';
 
     document.getElementById('btn-drawer-tel').setAttribute('aria-pressed', String(state.showTelemetry));
     document.getElementById('btn-drawer-help').setAttribute('aria-pressed', String(state.showHelp));
