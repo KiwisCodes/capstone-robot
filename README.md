@@ -15,9 +15,11 @@ A 2D autonomous differential-drive delivery robot simulation written **100% from
 ### Architecture & Workflow Diagrams *(open in any browser)*
 1. [01 - 1-Tick Sense-Plan-Act Architecture & Belief Boundary](./docs/diagrams/01-tick-architecture.html)
 2. [02 - Start-to-End Autonomous Delivery Flowchart](./docs/diagrams/02-start-to-end-flowchart.html)
-3. [03 - OOP Class Contracts & Ownership](./docs/diagrams/03-oop-class-contracts.html)
-4. [04 - 2-Person Phase Roadmap Swimlane](./docs/diagrams/04-two-person-phase-swimlane.html)
-5. [05 - 2-Person Git Branch Strategy](./docs/diagrams/05-git-branch-strategy.html)
+3. [03a - UML Class Diagram (1/2): Robot Brain & Planning Classes](./docs/diagrams/03a-uml-robot-belief-classes.html)
+4. [03b - UML Class Diagram (2/2): World, Kinematics, Sensors & UI Classes](./docs/diagrams/03b-uml-world-sim-classes.html)
+5. [04 - Balanced 2-Person Roadmap & Conversation Checkpoints](./docs/diagrams/04-two-person-phase-swimlane.html)
+6. [05 - 2-Person Git Branch Strategy](./docs/diagrams/05-git-branch-strategy.html)
+7. [06 - Unified Task Dependency Graph & Cross-Person Contracts](./docs/diagrams/06-task-dependency-graph.html)
 
 ---
 
