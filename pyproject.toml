@@ -1,0 +1,19 @@
+[project]
+name = "capstone-robot"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "hoangvu1118", email = "mhoang.vuduc@gmail.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "numpy>=2.6.0",
+    "pygame-ce>=2.5.9",
+]
+
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+]
