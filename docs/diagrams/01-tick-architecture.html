@@ -94,12 +94,12 @@
         <rect width="100%" height="100%" fill="#FAF8F4"/>
 
         <!-- ZONES (painted first) -->
-        <!-- Zone 1: True World (Person A) -->
+        <!-- Zone 1: True World & Sensors (Person A + B) -->
         <rect x="24" y="36" width="268" height="444" rx="8"
               fill="rgba(27,31,59,0.025)" stroke="rgba(27,31,59,0.14)" stroke-width="1"/>
-        <rect x="40" y="42" width="184" height="14" rx="2" fill="#FAF8F4"/>
-        <text x="132" y="52" fill="#545D82" font-size="7.5" font-weight="500"
-              font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.14em">TRUE WORLD · PERSON A</text>
+        <rect x="40" y="42" width="212" height="14" rx="2" fill="#FAF8F4"/>
+        <text x="146" y="52" fill="#545D82" font-size="7.5" font-weight="500"
+              font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.14em">TRUE WORLD &amp; SENSORS · A + B</text>
 
         <!-- Strict OOP Belief Barrier between zones -->
         <line x1="340" y1="36" x2="340" y2="480" stroke="#C4254E" stroke-width="1.2" stroke-dasharray="5,4"/>
@@ -191,56 +191,56 @@
         <!-- Node 1: TrueWorld -->
         <rect x="68" y="88" width="200" height="80" rx="6" fill="#FAF8F4"/>
         <rect x="68" y="88" width="200" height="80" rx="6" fill="#FFFFFF" stroke="#1B1F3B" stroke-width="1.1"/>
-        <rect x="76" y="96" width="44" height="12" rx="2" fill="transparent" stroke="rgba(27,31,59,0.35)" stroke-width="0.8"/>
-        <text x="98" y="105" fill="#475278" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">WORLD</text>
+        <rect x="76" y="96" width="60" height="12" rx="2" fill="transparent" stroke="rgba(27,31,59,0.35)" stroke-width="0.8"/>
+        <text x="106" y="105" fill="#475278" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">SIM · A</text>
         <text x="168" y="132" fill="#1B1F3B" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">TrueWorld (Physics)</text>
         <text x="168" y="150" fill="#475278" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">walls + seed obs + FK</text>
 
         <!-- Node 2: EncoderSensor -->
         <rect x="68" y="220" width="200" height="80" rx="6" fill="#FAF8F4"/>
         <rect x="68" y="220" width="200" height="80" rx="6" fill="rgba(10,115,110,0.06)" stroke="#0A736E" stroke-width="1.1"/>
-        <rect x="76" y="228" width="56" height="12" rx="2" fill="transparent" stroke="rgba(10,115,110,0.45)" stroke-width="0.8"/>
-        <text x="104" y="237" fill="#0A736E" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">PROPRIO</text>
+        <rect x="76" y="228" width="72" height="12" rx="2" fill="transparent" stroke="rgba(10,115,110,0.45)" stroke-width="0.8"/>
+        <text x="112" y="237" fill="#0A736E" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">PROPRIO · A</text>
         <text x="168" y="264" fill="#1B1F3B" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">EncoderSensor</text>
         <text x="168" y="282" fill="#475278" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">bias + speed Gauss</text>
 
         <!-- Node 3: RangeSensor -->
         <rect x="68" y="364" width="200" height="80" rx="6" fill="#FAF8F4"/>
         <rect x="68" y="364" width="200" height="80" rx="6" fill="rgba(10,115,110,0.06)" stroke="#0A736E" stroke-width="1.1"/>
-        <rect x="76" y="372" width="52" height="12" rx="2" fill="transparent" stroke="rgba(10,115,110,0.45)" stroke-width="0.8"/>
-        <text x="102" y="381" fill="#0A736E" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">EXTERO</text>
+        <rect x="76" y="372" width="68" height="12" rx="2" fill="transparent" stroke="rgba(10,115,110,0.45)" stroke-width="0.8"/>
+        <text x="110" y="381" fill="#0A736E" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">EXTERO · B</text>
         <text x="168" y="408" fill="#1B1F3B" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">RangeSensor (Lidar)</text>
         <text x="168" y="426" fill="#475278" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">15–19 rays · 3.5m noise</text>
 
         <!-- Node 4: WaypointController -->
         <rect x="416" y="88" width="208" height="80" rx="6" fill="#FAF8F4"/>
         <rect x="416" y="88" width="208" height="80" rx="6" fill="#FFFFFF" stroke="#1B1F3B" stroke-width="1.1"/>
-        <rect x="424" y="96" width="56" height="12" rx="2" fill="transparent" stroke="rgba(27,31,59,0.35)" stroke-width="0.8"/>
-        <text x="452" y="105" fill="#475278" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">R1 CTRL</text>
+        <rect x="424" y="96" width="68" height="12" rx="2" fill="transparent" stroke="rgba(27,31,59,0.35)" stroke-width="0.8"/>
+        <text x="458" y="105" fill="#475278" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">R1 CTRL · A</text>
         <text x="520" y="132" fill="#1B1F3B" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">WaypointController</text>
         <text x="520" y="150" fill="#475278" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">lookahead (v,ω) → IK</text>
 
         <!-- Node 5: EncoderOdometry -->
         <rect x="416" y="220" width="208" height="80" rx="6" fill="#FAF8F4"/>
         <rect x="416" y="220" width="208" height="80" rx="6" fill="#FFFFFF" stroke="#1B1F3B" stroke-width="1.1"/>
-        <rect x="424" y="228" width="56" height="12" rx="2" fill="transparent" stroke="rgba(27,31,59,0.35)" stroke-width="0.8"/>
-        <text x="452" y="237" fill="#475278" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">R2 POSE</text>
+        <rect x="424" y="228" width="68" height="12" rx="2" fill="transparent" stroke="rgba(27,31,59,0.35)" stroke-width="0.8"/>
+        <text x="458" y="237" fill="#475278" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">R2 POSE · A</text>
         <text x="520" y="264" fill="#1B1F3B" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">EncoderOdometry</text>
         <text x="520" y="282" fill="#475278" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">dead-reckoning FK step</text>
 
         <!-- Node 6: OccupancyGrid (FOCAL ACCENT #2) -->
         <rect x="416" y="364" width="208" height="80" rx="6" fill="#FAF8F4"/>
         <rect x="416" y="364" width="208" height="80" rx="6" fill="rgba(196,37,78,0.08)" stroke="#C4254E" stroke-width="1.5"/>
-        <rect x="424" y="372" width="52" height="12" rx="2" fill="transparent" stroke="rgba(196,37,78,0.50)" stroke-width="0.8"/>
-        <text x="450" y="381" fill="#C4254E" font-size="7" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">R3 MAP</text>
+        <rect x="424" y="372" width="64" height="12" rx="2" fill="transparent" stroke="rgba(196,37,78,0.50)" stroke-width="0.8"/>
+        <text x="456" y="381" fill="#C4254E" font-size="7" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">R3 MAP · B</text>
         <text x="520" y="408" fill="#1B1F3B" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">OccupancyGrid</text>
         <text x="520" y="426" fill="#475278" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">log-odds OC + C-space</text>
 
         <!-- Node 7: Planner -->
         <rect x="704" y="220" width="208" height="80" rx="6" fill="#FAF8F4"/>
         <rect x="704" y="220" width="208" height="80" rx="6" fill="#FFFFFF" stroke="#1B1F3B" stroke-width="1.1"/>
-        <rect x="712" y="228" width="56" height="12" rx="2" fill="transparent" stroke="rgba(27,31,59,0.35)" stroke-width="0.8"/>
-        <text x="740" y="237" fill="#475278" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">R4 PLAN</text>
+        <rect x="712" y="228" width="68" height="12" rx="2" fill="transparent" stroke="rgba(27,31,59,0.35)" stroke-width="0.8"/>
+        <text x="746" y="237" fill="#475278" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">R4 PLAN · B</text>
         <text x="808" y="264" fill="#1B1F3B" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Planner (Wavefront / A*)</text>
         <text x="808" y="282" fill="#475278" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">optimistic on belief grid</text>
 

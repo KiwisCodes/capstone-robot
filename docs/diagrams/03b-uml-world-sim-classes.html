@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UML Class Diagram (2/2): World, Kinematics, Sensors &amp; UI Classes</title>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --color-paper:   #FAF8F4;
+      --color-ink:     #1B1F3B;
+      --color-muted:   #475278;
+      --color-soft:    #545D82;
+      --color-accent:  #C4254E;
+      --color-link:    #0A736E;
+      --font-sans:     'Geist', system-ui, sans-serif;
+      --font-serif:    'Instrument Serif', Georgia, serif;
+      --font-mono:     'Geist Mono', ui-monospace, monospace;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background: var(--color-paper);
+      color: var(--color-ink);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2.5rem 2rem;
+    }
+
+    .frame { max-width: 1120px; width: 100%; }
+    .diagram-container { width: 100%; overflow-x: auto; }
+
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--color-muted);
+      margin-bottom: 0.45rem;
+    }
+
+    h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.6rem, 2.5vw + 0.75rem, 2.2rem);
+      font-weight: 400;
+      letter-spacing: -0.015em;
+      line-height: 1.15;
+      color: var(--color-ink);
+      margin-bottom: 0.4rem;
+    }
+
+    .subtitle {
+      font-size: 0.9rem;
+      color: var(--color-muted);
+      margin-bottom: 1.5rem;
+    }
+
+    svg { width: 100%; min-width: 960px; display: block; }
+
+    @media print {
+      .diagram-container { overflow-x: visible; }
+      svg { min-width: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <p class="eyebrow">UML Class Diagram (2/2) · Simulation, Sensors, DRY Kinematics &amp; UI</p>
+    <h1>World Physics, Sensors, Kinematics &amp; Renderer Classes</h1>
+    <p class="subtitle">SimulationEngine orchestrates TrueWorld, noisy sensors, and PygameRenderer (C5), while RangeSensor reads obstacles via WorldQuery (C2).</p>
+
+    <div class="diagram-container">
+      <svg viewBox="0 0 960 612" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="uml-world-title uml-world-desc">
+        <title id="uml-world-title">UML Class Diagram (2/2): World Physics, Sensors, Kinematics and Renderer</title>
+        <desc id="uml-world-desc">UML class diagram showing SimulationEngine composing TrueWorld, EncoderSensor, and RangeSensor, TrueWorld realizing the WorldQuery interface C2 used by RangeSensor, PygameRenderer depending on SimSnapshot C5, and DifferentialDriveModel as the DRY kinematics focal class.</desc>
+        <defs>
+          <marker id="uml-inherit" markerWidth="12" markerHeight="10" refX="11" refY="5" orient="auto">
+            <polygon points="0 0, 11 5, 0 10" fill="#FAF8F4" stroke="#1B1F3B" stroke-width="1.2"/>
+          </marker>
+          <marker id="uml-comp" markerWidth="14" markerHeight="10" refX="1" refY="5" orient="auto">
+            <polygon points="0 5, 6 1, 12 5, 6 9" fill="#1B1F3B" stroke="#1B1F3B" stroke-width="1"/>
+          </marker>
+          <marker id="uml-agg" markerWidth="14" markerHeight="10" refX="1" refY="5" orient="auto">
+            <polygon points="0 5, 6 1, 12 5, 6 9" fill="#FAF8F4" stroke="#1B1F3B" stroke-width="1.2"/>
+          </marker>
+          <marker id="uml-open" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+            <polyline points="1 1, 9 4, 1 7" fill="none" stroke="#475278" stroke-width="1.2"/>
+          </marker>
+          <marker id="uml-open-accent" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+            <polyline points="1 1, 9 4, 1 7" fill="none" stroke="#C4254E" stroke-width="1.3"/>
+          </marker>
+          <marker id="uml-open-link" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+            <polyline points="1 1, 9 4, 1 7" fill="none" stroke="#0A736E" stroke-width="1.2"/>
+          </marker>
+        </defs>
+
+        <rect width="100%" height="100%" fill="#FAF8F4"/>
+
+        <!-- RELATIONSHIPS (painted BEFORE boxes; 7 total, zero crossings) -->
+
+        <!-- 1. SimulationEngine ◆─── TrueWorld (Composition, horizontal y=92) -->
+        <line x1="364" y1="92" x2="280" y2="92"
+              stroke="#1B1F3B" stroke-width="1.3" marker-start="url(#uml-comp)"/>
+        <rect x="340" y="70" width="16" height="14" rx="2" fill="#FAF8F4"/>
+        <text x="348" y="80" fill="#545D82" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">1</text>
+        <rect x="288" y="70" width="16" height="14" rx="2" fill="#FAF8F4"/>
+        <text x="296" y="80" fill="#545D82" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">1</text>
+
+        <!-- 2. PygameRenderer - - -> SimulationEngine (Dependency: C5 SimSnapshot / CONV 4, horizontal y=92) -->
+        <line x1="680" y1="92" x2="596" y2="92"
+              stroke="#0A736E" stroke-width="1.2" stroke-dasharray="4,3" marker-end="url(#uml-open-link)"/>
+        <rect x="602" y="70" width="72" height="14" rx="2" fill="#FAF8F4"/>
+        <text x="638" y="80" fill="#0A736E" font-size="7.5" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">C5 · CONV 4</text>
+
+        <!-- 3. SimulationEngine ◆─── EncoderSensor (Composition, vertical x=480) -->
+        <line x1="480" y1="156" x2="480" y2="224"
+              stroke="#1B1F3B" stroke-width="1.3" marker-start="url(#uml-comp)"/>
+        <rect x="488" y="164" width="16" height="14" rx="2" fill="#FAF8F4"/>
+        <text x="496" y="174" fill="#545D82" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">1</text>
+        <rect x="488" y="202" width="16" height="14" rx="2" fill="#FAF8F4"/>
+        <text x="496" y="212" fill="#545D82" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">1</text>
+
+        <!-- 4. SimulationEngine ◆─── RangeSensor (Composition, elbow from bottom-right x=544) -->
+        <path d="M 544,156 V 184 Q 544,192 552,192 H 732 Q 740,192 740,200 V 224"
+              fill="none" stroke="#1B1F3B" stroke-width="1.3" marker-start="url(#uml-comp)"/>
+        <rect x="552" y="164" width="16" height="14" rx="2" fill="#FAF8F4"/>
+        <text x="560" y="174" fill="#545D82" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">1</text>
+        <rect x="748" y="202" width="16" height="14" rx="2" fill="#FAF8F4"/>
+        <text x="756" y="212" fill="#545D82" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">1</text>
+
+        <!-- 5. TrueWorld - - ▷ WorldQuery (Realization: implements C2, vertical x=160) -->
+        <line x1="160" y1="156" x2="160" y2="224"
+              stroke="#1B1F3B" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#uml-inherit)"/>
+        <rect x="168" y="182" width="84" height="14" rx="2" fill="#FAF8F4"/>
+        <text x="210" y="192" fill="#545D82" font-size="7.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">IMPLEMENTS</text>
+
+        <!-- 6. RangeSensor - - -> WorldQuery (Dependency: C2 / CONV 2, open corridor y=360) -->
+        <path d="M 802,332 V 352 Q 802,360 794,360 H 168 Q 160,360 160,352 V 320"
+              fill="none" stroke="#0A736E" stroke-width="1.2" stroke-dasharray="4,3" marker-end="url(#uml-open-link)"/>
+        <rect x="644" y="338" width="84" height="14" rx="2" fill="#FAF8F4"/>
+        <text x="686" y="348" fill="#0A736E" font-size="7.5" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">C2 · CONV 2</text>
+
+        <!-- 7. TrueWorld - - -> DifferentialDriveModel (DRY C1: ACCENT #2, outer left channel x=20) -->
+        <path d="M 40,92 H 28 Q 20,92 20,100 V 442 Q 20,450 28,450 H 348"
+              fill="none" stroke="#C4254E" stroke-width="1.3" stroke-dasharray="4,3" marker-end="url(#uml-open-accent)"/>
+        <rect x="136" y="428" width="88" height="14" rx="2" fill="#FAF8F4"/>
+        <text x="180" y="438" fill="#C4254E" font-size="7.5" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">DRY FK (C1)</text>
+
+        <!-- CLASS BOXES (7 total: heights follow content) -->
+
+        <!-- Class 1: TrueWorld (Person A, Sim) -->
+        <rect x="40" y="32" width="240" height="124" rx="6" fill="#FAF8F4"/>
+        <rect x="40" y="32" width="240" height="124" rx="6" fill="#FFFFFF" stroke="#1B1F3B" stroke-width="1.1"/>
+        <text x="160" y="46" fill="#0A736E" font-size="7.5" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.12em">PERSON A · SIM</text>
+        <text x="160" y="60" fill="#1B1F3B" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">TrueWorld</text>
+        <line x1="40" y1="68" x2="280" y2="68" stroke="rgba(27,31,59,0.14)" stroke-width="1"/>
+        <text x="52" y="84" fill="#475278" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">- true_pose: Pose</text>
+        <text x="52" y="98" fill="#475278" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">- walls, obs: list[Rect]</text>
+        <line x1="40" y1="108" x2="280" y2="108" stroke="rgba(27,31,59,0.14)" stroke-width="1"/>
+        <text x="52" y="124" fill="#1B1F3B" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">+ step_robot(cmd, dt): Pose</text>
+        <text x="52" y="138" fill="#1B1F3B" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">+ get_solid_rects(): list[Rect]</text>
+
+        <!-- Class 2: SimulationEngine (Shared) -->
+        <rect x="364" y="32" width="232" height="124" rx="6" fill="#FAF8F4"/>
+        <rect x="364" y="32" width="232" height="124" rx="6" fill="#FFFFFF" stroke="#1B1F3B" stroke-width="1.2"/>
+        <text x="480" y="46" fill="#545D82" font-size="7.5" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.12em">SHARED · ENGINE</text>
+        <text x="480" y="60" fill="#1B1F3B" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">SimulationEngine</text>
+        <line x1="364" y1="68" x2="596" y2="68" stroke="rgba(27,31,59,0.14)" stroke-width="1"/>
+        <text x="376" y="84" fill="#475278" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">- world: TrueWorld</text>
+        <text x="376" y="98" fill="#475278" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">- agent: RobotAgent (03a)</text>
+        <line x1="364" y1="108" x2="596" y2="108" stroke="rgba(27,31,59,0.14)" stroke-width="1"/>
+        <text x="376" y="124" fill="#1B1F3B" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">+ tick(dt): SimSnapshot (C5)</text>
+        <text x="376" y="138" fill="#1B1F3B" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">+ set_goal(xy) / reset(seed)</text>
+
+        <!-- Class 3: PygameRenderer (Person B, UI) -->
+        <rect x="680" y="32" width="244" height="124" rx="6" fill="#FAF8F4"/>
+        <rect x="680" y="32" width="244" height="124" rx="6" fill="#FFFFFF" stroke="#1B1F3B" stroke-width="1.1"/>
+        <text x="802" y="46" fill="#545D82" font-size="7.5" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.12em">PERSON B · SIM UI</text>
+        <text x="802" y="60" fill="#1B1F3B" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">PygameRenderer</text>
+        <line x1="680" y1="68" x2="924" y2="68" stroke="rgba(27,31,59,0.14)" stroke-width="1"/>
+        <text x="692" y="84" fill="#475278" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">- px_per_m: float</text>
+        <text x="692" y="98" fill="#475278" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">- on_goal_dragged: Callable</text>
+        <line x1="680" y1="108" x2="924" y2="108" stroke="rgba(27,31,59,0.14)" stroke-width="1"/>
+        <text x="692" y="124" fill="#1B1F3B" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">+ draw(snap: SimSnapshot)</text>
+        <text x="692" y="138" fill="#1B1F3B" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">+ screen_to_world(px): (m,m)</text>
+
+        <!-- Class 4: WorldQuery (Interface C2, Shared, 2 compartments) -->
+        <rect x="40" y="224" width="240" height="96" rx="6" fill="#FAF8F4"/>
+        <rect x="40" y="224" width="240" height="96" rx="6" fill="rgba(10,115,110,0.06)" stroke="#0A736E" stroke-width="1.2"/>
+        <text x="160" y="240" fill="#0A736E" font-size="8" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.10em">«interface» · SHARED (C2)</text>
+        <text x="160" y="256" fill="#1B1F3B" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">WorldQuery</text>
+        <line x1="40" y1="266" x2="280" y2="266" stroke="rgba(10,115,110,0.28)" stroke-width="1"/>
+        <text x="52" y="286" fill="#1B1F3B" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">+ get_solid_rects(): list[Rect]</text>
+        <text x="52" y="302" fill="#1B1F3B" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">+ get_known_walls(): list[Rect]</text>
+
+        <!-- Class 5: EncoderSensor (Person A, R2) -->
+        <rect x="364" y="224" width="232" height="108" rx="6" fill="#FAF8F4"/>
+        <rect x="364" y="224" width="232" height="108" rx="6" fill="#FFFFFF" stroke="#1B1F3B" stroke-width="1.1"/>
+        <text x="480" y="238" fill="#0A736E" font-size="7.5" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.12em">PERSON A · R2</text>
+        <text x="480" y="252" fill="#1B1F3B" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">EncoderSensor</text>
+        <line x1="364" y1="260" x2="596" y2="260" stroke="rgba(27,31,59,0.14)" stroke-width="1"/>
+        <text x="376" y="276" fill="#475278" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">- noise_cfg: NoiseConfig</text>
+        <text x="376" y="290" fill="#475278" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">- rng: Generator</text>
+        <line x1="364" y1="300" x2="596" y2="300" stroke="rgba(27,31,59,0.14)" stroke-width="1"/>
+        <text x="376" y="318" fill="#1B1F3B" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">+ measure(cmd): EncoderReading</text>
+
+        <!-- Class 6: RangeSensor (Person B, R3) -->
+        <rect x="680" y="224" width="244" height="108" rx="6" fill="#FAF8F4"/>
+        <rect x="680" y="224" width="244" height="108" rx="6" fill="#FFFFFF" stroke="#1B1F3B" stroke-width="1.1"/>
+        <text x="802" y="238" fill="#545D82" font-size="7.5" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.12em">PERSON B · R3</text>
+        <text x="802" y="252" fill="#1B1F3B" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">RangeSensor</text>
+        <line x1="680" y1="260" x2="924" y2="260" stroke="rgba(27,31,59,0.14)" stroke-width="1"/>
+        <text x="692" y="276" fill="#475278" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">- num_rays: int, max_m: float</text>
+        <text x="692" y="290" fill="#475278" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">- rng: Generator</text>
+        <line x1="680" y1="300" x2="924" y2="300" stroke="rgba(27,31,59,0.14)" stroke-width="1"/>
+        <text x="692" y="318" fill="#1B1F3B" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">+ scan(world_q, pose): Scan</text>
+
+        <!-- Class 7: DifferentialDriveModel (Person A, R1 DRY: FOCAL ACCENT #1) -->
+        <rect x="348" y="396" width="264" height="108" rx="6" fill="#FAF8F4"/>
+        <rect x="348" y="396" width="264" height="108" rx="6" fill="rgba(196,37,78,0.08)" stroke="#C4254E" stroke-width="1.5"/>
+        <text x="480" y="410" fill="#C4254E" font-size="7.5" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.12em">PERSON A · R1 DRY (C1)</text>
+        <text x="480" y="424" fill="#1B1F3B" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">DifferentialDriveModel</text>
+        <line x1="348" y1="432" x2="612" y2="432" stroke="rgba(196,37,78,0.28)" stroke-width="1"/>
+        <text x="360" y="448" fill="#475278" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">+ wheel_r_m, half_axle_m: float</text>
+        <line x1="348" y1="458" x2="612" y2="458" stroke="rgba(196,37,78,0.28)" stroke-width="1"/>
+        <text x="360" y="476" fill="#1B1F3B" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">+ step_pose(pose, cmd, dt): Pose</text>
+        <text x="360" y="492" fill="#1B1F3B" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">+ inverse_kin(v, w): WheelCmd</text>
+
+        <!-- FULL UML RELATIONSHIP LEGEND (all 6 required by type-uml-class.md) -->
+        <line x1="24" y1="536" x2="936" y2="536" stroke="rgba(27,31,59,0.12)" stroke-width="1"/>
+        <text x="24" y="560" fill="#545D82" font-size="8" font-weight="600"
+              font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">UML VOCABULARY</text>
+
+        <line x1="160" y1="556" x2="196" y2="556" stroke="#1B1F3B" stroke-width="1.2" marker-end="url(#uml-inherit)"/>
+        <text x="206" y="560" fill="#475278" font-size="9" font-family="'Geist', system-ui, sans-serif">Inheritance</text>
+
+        <line x1="308" y1="556" x2="344" y2="556" stroke="#1B1F3B" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#uml-inherit)"/>
+        <text x="354" y="560" fill="#475278" font-size="9" font-family="'Geist', system-ui, sans-serif">Realization</text>
+
+        <line x1="464" y1="556" x2="500" y2="556" stroke="#1B1F3B" stroke-width="1.2" marker-start="url(#uml-comp)"/>
+        <text x="510" y="560" fill="#475278" font-size="9" font-family="'Geist', system-ui, sans-serif">Composition (owns)</text>
+
+        <line x1="160" y1="582" x2="196" y2="582" stroke="#1B1F3B" stroke-width="1.2" marker-start="url(#uml-agg)"/>
+        <text x="206" y="586" fill="#475278" font-size="9" font-family="'Geist', system-ui, sans-serif">Aggregation (has)</text>
+
+        <line x1="308" y1="582" x2="344" y2="582" stroke="#475278" stroke-width="1.2" marker-end="url(#uml-open)"/>
+        <text x="354" y="586" fill="#475278" font-size="9" font-family="'Geist', system-ui, sans-serif">Association</text>
+
+        <line x1="464" y1="582" x2="500" y2="582" stroke="#475278" stroke-width="1.2" stroke-dasharray="4,3" marker-end="url(#uml-open)"/>
+        <text x="510" y="586" fill="#475278" font-size="9" font-family="'Geist', system-ui, sans-serif">Dependency (uses)</text>
+
+        <rect x="668" y="574" width="16" height="12" rx="2" fill="rgba(196,37,78,0.08)" stroke="#C4254E" stroke-width="1.2"/>
+        <text x="692" y="584" fill="#475278" font-size="9" font-family="'Geist', system-ui, sans-serif">Focal DRY math (C1)</text>
+      </svg>
+    </div>
+  </div>
+</body>
+</html>

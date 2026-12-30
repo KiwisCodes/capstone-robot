@@ -43,11 +43,11 @@ Visual diagram: **[05-git-branch-strategy.html](./diagrams/05-git-branch-strateg
 1. **`main` is always runnable.** Never push broken or half-finished code straight to `main`.
 2. **Short-lived feature branches only** (1 branch = 1 small task/phase, merged within 0.5–1 day, avoiding giant 4-day branches that cause merge hell!).
 3. **Branch naming convention:**
-   - Person A: `feat/a-<topic>` (e.g., `feat/a-true-world`, `feat/a-range-sensor`, `feat/a-occ-grid`)
-   - Person B: `feat/b-<topic>` (e.g., `feat/b-kinematics`, `feat/b-odometry`, `feat/b-wavefront`)
+   - Person A (`R1 + R2 + Sim World`): `feat/a-<topic>` (e.g., `feat/a-kinematics`, `feat/a-true-world`, `feat/a-odometry`, `feat/a-controller`)
+   - Person B (`R3 + R4 + Sim UI`): `feat/b-<topic>` (e.g., `feat/b-range-sensor`, `feat/b-occ-grid`, `feat/b-wavefront`, `feat/b-split-ui`)
    - Bug fixes: `fix/<topic>` (e.g., `fix/doorway-inflation`)
    - Shared docs/contracts: `chore/<topic>` (e.g., `chore/phase0-contracts`)
-4. **Zero-Conflict Ownership:** Person A edits `world/`, `perception/`, `ui/`; Person B edits `motion/`, `planning/`. Only edit `core/`, `agent/`, or `engine/` after a quick 2-minute sync with your teammate.
+4. **Zero-Conflict Folder Ownership:** Person A edits `src/motion/` and `src/world/`; Person B edits `src/perception/`, `src/planning/`, and `src/ui/`. Only edit `src/core/`, `src/agent/`, or `src/engine/` together during a `CONV` sync checkpoint.
 5. **Cross-Review Before Every Merge:** Every PR is reviewed by the *other* teammate (10-minute walkthrough + `uv run pytest` passes) before merging into `main` with a **merge commit** (`--no-ff`) so history stays clear.
 
 ### Simple Commit Message Format
@@ -62,7 +62,7 @@ Use short, clear prefixes:
 ```bash
 # 1. Start a new task from latest main
 git checkout main && git pull origin main
-git checkout -b feat/b-kinematics
+git checkout -b feat/a-kinematics
 
 # 2. Commit small working chunks with tests passing
 git add <files>
@@ -73,16 +73,16 @@ git fetch origin
 git merge origin/main
 
 # 4. Push branch and open Pull Request for teammate review
-git push -u origin feat/b-kinematics
+git push -u origin feat/a-kinematics
 
 # 5. After teammate approves & merges PR, switch back and clean up
 git checkout main && git pull origin main
-git branch -d feat/b-kinematics
+git branch -d feat/a-kinematics
 ```
 
 ### Milestone Tags on `main`
 Tag key integration gates on `main` so you can always roll back to a working demo before trying risky upgrades:
-- `p0-contracts`: Shared `types.py`, `config.py`, and `uv` setup done
-- `v0.1-r1-r2`: Kinematics + TrueWorld + Noisy Odometry working
-- `v0.2-r3`: Range Sensor + Log-Odds Occupancy Grid + Split View working
-- `v1.0-demo`: Full R1–R4 autonomous delivery + live drag goal + failure seed ready for TA demo
+- `p0-contracts`: Shared `C0-C5` contracts (`types.py`, `config.py`, `interfaces.py`) and `uv` setup done (`CONV 1`)
+- `v0.1-wave1`: Wave 1 parallel foundations merged by both teammates (FK/IK, Maps, Encoders, RangeSensor, OccGrid, Split UI)
+- `v0.2-integrated`: Full `SimulationEngine` + `RobotAgent` loop wired end-to-end (`CONV 4` + `S1`)
+- `v1.0-demo`: Full R1–R4 autonomous delivery + live drag goal + swap-tests + failure seed ready for TA demo (`CONV 5`)
