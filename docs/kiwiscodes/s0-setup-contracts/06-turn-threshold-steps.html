@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>turn_threshold_rad = 45° (Step-by-Step Visual)</title>
+<link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@500;600;700&family=Geist:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 28px 28px 44px;
+    background: #FAF8F4;
+    color: #1B1F3B;
+    font-family: 'Geist', -apple-system, sans-serif;
+    line-height: 1.5;
+  }
+  .wrap { max-width: 1120px; margin: 0 auto; display: grid; gap: 16px; }
+  .eyebrow {
+    font-family: 'Geist Mono', monospace;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: #2B59C3;
+    text-transform: uppercase;
+    margin: 0 0 4px;
+  }
+  h1 {
+    font-family: 'Instrument Serif', Georgia, serif;
+    font-weight: 400;
+    font-size: 36px;
+    line-height: 1.1;
+    margin: 0 0 6px;
+  }
+  h2 {
+    font-family: 'Instrument Serif', Georgia, serif;
+    font-weight: 400;
+    font-size: 23px;
+    margin: 0 0 8px;
+  }
+  .sub { margin: 0; font-size: 14px; color: #4A5268; }
+  .card {
+    background: #FFFFFF;
+    border: 1px solid #E0E3EC;
+    border-radius: 14px;
+    padding: 16px 20px;
+  }
+  svg { display: block; width: 100%; height: auto; }
+  code {
+    font-family: 'Geist Mono', monospace;
+    font-size: 11.5px;
+    background: #F3F1EC;
+    padding: 1px 5px;
+    border-radius: 4px;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div>
+    <p class="eyebrow">C6 Controller · Heading Error Cutoff Rule</p>
+    <h1>What Does <code>turn_threshold_rad = 45°</code> Do? (Step-by-Step)</h1>
+    <p class="sub">It is <strong>NOT</strong> "turn 45°". It is the <strong>switch</strong> between: <strong>STOP &amp; SPIN</strong> (when pointing way off target) vs. <strong>DRIVE &amp; STEER</strong> (when mostly facing the target).</p>
+  </div>
+
+  <!-- SECTION 1: 5-STEP WALKTHROUGH AT A 90° CORNER -->
+  <div class="card">
+    <h2>1. Watching a 90° Corner Step-by-Step (<code>turn_threshold_rad = 45°</code>)</h2>
+    <svg viewBox="0 0 1080 228" width="1080" height="228">
+      <defs>
+        <marker id="arrow-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+          <path d="M0 1 L10 5 L0 9 z" fill="#2B59C3"/>
+        </marker>
+        <marker id="arrow-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+          <path d="M0 1 L10 5 L0 9 z" fill="#0A736E"/>
+        </marker>
+        <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+          <path d="M0 1 L10 5 L0 9 z" fill="#C4254E"/>
+        </marker>
+      </defs>
+
+      <!-- Step 1: e = 90° > 45° -> SPIN IN PLACE -->
+      <g transform="translate(8,8)">
+        <rect width="204" height="212" rx="10" fill="#FEF2F4" stroke="#F4B6C2"/>
+        <text x="12" y="22" font-family="Geist Mono, monospace" font-size="9.5" font-weight="700" fill="#9F1239">STEP 1 · e_θ = 90°</text>
+        <text x="12" y="36" font-family="Geist Mono, monospace" font-size="8.5" font-weight="600" fill="#C4254E">90° &gt; 45° → SPIN (v=0)</text>
+        <!-- Target dot UP -->
+        <line x1="102" y1="138" x2="102" y2="66" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="4 3"/>
+        <circle cx="102" cy="64" r="6" fill="#F0A500" stroke="#FFFFFF" stroke-width="1.5"/>
+        <text x="115" y="68" font-family="Geist Mono, monospace" font-size="8.5" font-weight="700" fill="#92400E">target</text>
+        <!-- Robot facing RIGHT (0°), error is 90° -->
+        <circle cx="102" cy="138" r="20" fill="#2B59C3" stroke="#FFFFFF" stroke-width="2"/>
+        <line x1="102" y1="138" x2="132" y2="138" stroke="#1B1F3B" stroke-width="3" stroke-linecap="round"/>
+        <!-- Spin arc CCW -->
+        <path d="M 134,138 A 32,32 0 0,0 102,106" fill="none" stroke="#C4254E" stroke-width="2.2" marker-end="url(#arrow-red)"/>
+        <text x="137" y="109" font-family="Geist Mono, monospace" font-size="9" font-weight="700" fill="#C4254E">90°</text>
+        <text x="102" y="185" text-anchor="middle" font-family="Geist, sans-serif" font-size="10.5" font-weight="600" fill="#1B1F3B">Stays on the spot</text>
+        <text x="102" y="200" text-anchor="middle" font-family="Geist, sans-serif" font-size="10" fill="#9F1239">Spins left in place</text>
+      </g>
+
+      <!-- Step 2: e = 60° > 45° -> STILL SPINNING -->
+      <g transform="translate(222,8)">
+        <rect width="204" height="212" rx="10" fill="#FEF2F4" stroke="#F4B6C2"/>
+        <text x="12" y="22" font-family="Geist Mono, monospace" font-size="9.5" font-weight="700" fill="#9F1239">STEP 2 · e_θ = 60°</text>
+        <text x="12" y="36" font-family="Geist Mono, monospace" font-size="8.5" font-weight="600" fill="#C4254E">60° &gt; 45° → SPIN (v=0)</text>
+        <line x1="102" y1="138" x2="102" y2="66" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="4 3"/>
+        <circle cx="102" cy="64" r="6" fill="#F0A500" stroke="#FFFFFF" stroke-width="1.5"/>
+        <!-- Robot facing 30° up-right -->
+        <circle cx="102" cy="138" r="20" fill="#2B59C3" stroke="#FFFFFF" stroke-width="2"/>
+        <line x1="102" y1="138" x2="128" y2="123" stroke="#1B1F3B" stroke-width="3" stroke-linecap="round"/>
+        <path d="M 130,122 A 32,32 0 0,0 102,106" fill="none" stroke="#C4254E" stroke-width="2.2" marker-end="url(#arrow-red)"/>
+        <text x="131" y="106" font-family="Geist Mono, monospace" font-size="9" font-weight="700" fill="#C4254E">60°</text>
+        <text x="102" y="185" text-anchor="middle" font-family="Geist, sans-serif" font-size="10.5" font-weight="600" fill="#1B1F3B">Still too sideways</text>
+        <text x="102" y="200" text-anchor="middle" font-family="Geist, sans-serif" font-size="10" fill="#9F1239">Keeps spinning (v = 0)</text>
+      </g>
+
+      <!-- Step 3: e = 45° <= 45° -> SWITCH! START DRIVING + STEERING -->
+      <g transform="translate(436,8)">
+        <rect width="204" height="212" rx="10" fill="#ECFDF9" stroke="#7AD8C9" stroke-width="1.8"/>
+        <text x="12" y="22" font-family="Geist Mono, monospace" font-size="9.5" font-weight="700" fill="#065F5B">STEP 3 · e_θ = 45°</text>
+        <text x="12" y="36" font-family="Geist Mono, monospace" font-size="8.5" font-weight="700" fill="#0A736E">45° ≤ 45° → GO! (v&gt;0)</text>
+        <line x1="102" y1="138" x2="102" y2="66" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="4 3"/>
+        <circle cx="102" cy="64" r="6" fill="#F0A500" stroke="#FFFFFF" stroke-width="1.5"/>
+        <!-- Subtle forward curve arrow -->
+        <path d="M 102,138 Q 124,116 112,86" fill="none" stroke="#0A736E" stroke-width="2.6" marker-end="url(#arrow-g)"/>
+        <!-- Robot facing 45° -->
+        <circle cx="102" cy="138" r="20" fill="#2B59C3" stroke="#FFFFFF" stroke-width="2"/>
+        <line x1="102" y1="138" x2="123" y2="117" stroke="#1B1F3B" stroke-width="3" stroke-linecap="round"/>
+        <text x="136" y="114" font-family="Geist Mono, monospace" font-size="9" font-weight="700" fill="#0A736E">45°</text>
+        <text x="102" y="185" text-anchor="middle" font-family="Geist, sans-serif" font-size="10.5" font-weight="600" fill="#065F5B">Threshold crossed!</text>
+        <text x="102" y="200" text-anchor="middle" font-family="Geist, sans-serif" font-size="10" fill="#086963">Drives + steers gently</text>
+      </g>
+
+      <!-- Step 4: e = 15° -> FASTER + SMALL STEER -->
+      <g transform="translate(650,8)">
+        <rect width="204" height="212" rx="10" fill="#ECFDF9" stroke="#A7E3D8"/>
+        <text x="12" y="22" font-family="Geist Mono, monospace" font-size="9.5" font-weight="700" fill="#065F5B">STEP 4 · e_θ = 15°</text>
+        <text x="12" y="36" font-family="Geist Mono, monospace" font-size="8.5" font-weight="600" fill="#0A736E">15° ≤ 45° → FAST + STEER</text>
+        <line x1="102" y1="146" x2="102" y2="66" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="4 3"/>
+        <circle cx="102" cy="64" r="6" fill="#F0A500" stroke="#FFFFFF" stroke-width="1.5"/>
+        <path d="M 102,138 Q 108,100 102,76" fill="none" stroke="#0A736E" stroke-width="2.6" marker-end="url(#arrow-g)"/>
+        <!-- Robot moved forward slightly, almost facing up -->
+        <circle cx="106" cy="118" r="20" fill="#2B59C3" stroke="#FFFFFF" stroke-width="2"/>
+        <line x1="106" y1="118" x2="114" y2="90" stroke="#1B1F3B" stroke-width="3" stroke-linecap="round"/>
+        <text x="102" y="185" text-anchor="middle" font-family="Geist, sans-serif" font-size="10.5" font-weight="600" fill="#1B1F3B">Almost lined up</text>
+        <text x="102" y="200" text-anchor="middle" font-family="Geist, sans-serif" font-size="10" fill="#086963">Speed increases (cos 15°)</text>
+      </g>
+
+      <!-- Step 5: e = 0° -> FULL SPEED STRAIGHT -->
+      <g transform="translate(864,8)">
+        <rect width="208" height="212" rx="10" fill="#ECFDF9" stroke="#A7E3D8"/>
+        <text x="12" y="22" font-family="Geist Mono, monospace" font-size="9.5" font-weight="700" fill="#065F5B">STEP 5 · e_θ = 0°</text>
+        <text x="12" y="36" font-family="Geist Mono, monospace" font-size="8.5" font-weight="600" fill="#0A736E">0° ≤ 45° → FULL STRAIGHT</text>
+        <circle cx="104" cy="60" r="6" fill="#F0A500" stroke="#FFFFFF" stroke-width="1.5"/>
+        <line x1="104" y1="108" x2="104" y2="72" stroke="#0A736E" stroke-width="3" marker-end="url(#arrow-g)"/>
+        <!-- Robot straight toward target -->
+        <circle cx="104" cy="120" r="20" fill="#2B59C3" stroke="#FFFFFF" stroke-width="2"/>
+        <line x1="104" y1="120" x2="104" y2="90" stroke="#1B1F3B" stroke-width="3" stroke-linecap="round"/>
+        <text x="104" y="185" text-anchor="middle" font-family="Geist, sans-serif" font-size="10.5" font-weight="600" fill="#1B1F3B">Locked on target</text>
+        <text x="104" y="200" text-anchor="middle" font-family="Geist, sans-serif" font-size="10" fill="#086963">Straight at max speed</text>
+      </g>
+    </svg>
+  </div>
+
+  <!-- SECTION 2: COMPARE 10° vs 45° vs 90° AT A REAL DOORWAY / CRATE CORNER -->
+  <div class="card">
+    <h2>2. Same 90° Corner: Why <code>45°</code> Beats <code>90°</code> (and How <code>10°</code> Compares)</h2>
+    <svg viewBox="0 0 1080 226" width="1080" height="226">
+      <!-- 10° -->
+      <g transform="translate(8,8)">
+        <rect width="342" height="210" rx="10" fill="#FAF8F4" stroke="#E0E3EC"/>
+        <text x="16" y="24" font-family="Geist Mono, monospace" font-size="10" font-weight="700" fill="#1B1F3B">THRESHOLD = 10° (0.17 rad)</text>
+        <!-- Crate -->
+        <rect x="172" y="96" width="110" height="66" rx="5" fill="#6D42B5"/>
+        <!-- Grid path -->
+        <polyline points="42,164 118,164 118,62 292,62" fill="none" stroke="#94A3B8" stroke-width="1.8" stroke-dasharray="4 3"/>
+        <!-- Sharp almost-90° turn -->
+        <polyline points="42,164 118,164 118,62 292,62" fill="none" stroke="#2B59C3" stroke-width="3" stroke-linejoin="round"/>
+        <circle cx="118" cy="164" r="7" fill="#2B59C3" stroke="#FFFFFF" stroke-width="1.5"/>
+        <text x="171" y="187" text-anchor="middle" font-family="Geist, sans-serif" font-size="11" fill="#475278">Spins almost all 90° in place, then goes straight.</text>
+        <text x="171" y="201" text-anchor="middle" font-family="Geist, sans-serif" font-size="10" fill="#646D85">Safest corner, slightly more stop-and-spin.</text>
+      </g>
+
+      <!-- 45° -->
+      <g transform="translate(368,8)">
+        <rect width="342" height="210" rx="10" fill="#ECFDF9" stroke="#7AD8C9" stroke-width="1.6"/>
+        <text x="16" y="24" font-family="Geist Mono, monospace" font-size="10" font-weight="700" fill="#065F5B">THRESHOLD = 45° (0.785 rad) · DEFAULT</text>
+        <rect x="172" y="96" width="110" height="66" rx="5" fill="#6D42B5"/>
+        <polyline points="42,164 118,164 118,62 292,62" fill="none" stroke="#94A3B8" stroke-width="1.8" stroke-dasharray="4 3"/>
+        <!-- Neat small arc -->
+        <path d="M 42,164 L 118,164 Q 144,164 134,126 L 118,74 Q 118,62 140,62 L 292,62" fill="none" stroke="#0A736E" stroke-width="3"/>
+        <circle cx="118" cy="164" r="7" fill="#2B59C3" stroke="#FFFFFF" stroke-width="1.5"/>
+        <text x="171" y="187" text-anchor="middle" font-family="Geist, sans-serif" font-size="11" fill="#065F5B">Spins 45° in place, rolls out smoothly on last 45°.</text>
+        <text x="171" y="201" text-anchor="middle" font-family="Geist, sans-serif" font-size="10" fill="#086963">Clears the crate cleanly, minimal jitter.</text>
+      </g>
+
+      <!-- 90° (BAD: clips crate!) -->
+      <g transform="translate(728,8)">
+        <rect width="344" height="210" rx="10" fill="#FEF2F4" stroke="#F4B6C2"/>
+        <text x="16" y="24" font-family="Geist Mono, monospace" font-size="10" font-weight="700" fill="#9F1239">THRESHOLD = 90° (1.57 rad) · TOO WIDE!</text>
+        <rect x="172" y="96" width="110" height="66" rx="5" fill="#6D42B5"/>
+        <polyline points="42,164 118,164 118,62 292,62" fill="none" stroke="#94A3B8" stroke-width="1.8" stroke-dasharray="4 3"/>
+        <!-- Huge wide drifting arc right into the crate! -->
+        <path d="M 42,164 L 118,164 Q 204,164 196,112 Q 190,62 118,62 L 292,62" fill="none" stroke="#C4254E" stroke-width="3" stroke-dasharray="6 3"/>
+        <circle cx="192" cy="126" r="10" fill="#FFFFFF" stroke="#C4254E" stroke-width="2.2"/>
+        <line x1="187" y1="121" x2="197" y2="131" stroke="#C4254E" stroke-width="2.2"/>
+        <line x1="197" y1="121" x2="187" y2="131" stroke="#C4254E" stroke-width="2.2"/>
+        <circle cx="118" cy="164" r="7" fill="#2B59C3" stroke="#FFFFFF" stroke-width="1.5"/>
+        <text x="172" y="187" text-anchor="middle" font-family="Geist, sans-serif" font-size="11" fill="#9F1239">At 80° error, it drives sideways while turning!</text>
+        <text x="172" y="201" text-anchor="middle" font-family="Geist, sans-serif" font-size="10" fill="#C4254E">Swings wide right into the crate/doorframe.</text>
+      </g>
+    </svg>
+  </div>
+
+  <!-- SECTION 3: TOP-DOWN PIE VIEW -->
+  <div class="card">
+    <h2>3. Top-Down Rule Around the Robot's Nose (Works for ANY Angle: 25°, 90°, 165°)</h2>
+    <svg viewBox="0 0 1080 180" width="1080" height="180">
+      <!-- Pie centered at (180, 108) -->
+      <circle cx="180" cy="100" r="70" fill="#FDECEF" stroke="#F4B6C2" stroke-width="1.5"/>
+      <!-- Green ±45° forward cone pointing RIGHT (angle -45° to +45°) -->
+      <path d="M 180,100 L 229.5,50.5 A 70,70 0 0,1 229.5,149.5 Z" fill="#CCFBF1" stroke="#0A736E" stroke-width="1.6"/>
+      <!-- Robot in center -->
+      <circle cx="180" cy="100" r="18" fill="#2B59C3" stroke="#FFFFFF" stroke-width="2"/>
+      <line x1="180" y1="100" x2="210" y2="100" stroke="#1B1F3B" stroke-width="3" stroke-linecap="round"/>
+      <text x="239" y="103" font-family="Geist Mono, monospace" font-size="9" font-weight="700" fill="#065F5B">±45°</text>
+      <text x="148" y="66" text-anchor="middle" font-family="Geist Mono, monospace" font-size="8.5" font-weight="700" fill="#9F1239">SPIN</text>
+      <text x="148" y="138" text-anchor="middle" font-family="Geist Mono, monospace" font-size="8.5" font-weight="700" fill="#9F1239">SPIN</text>
+      <text x="208" y="104" font-family="Geist Mono, monospace" font-size="7.5" fill="#1B1F3B"></text>
+
+      <!-- Explanation cards on right -->
+      <g transform="translate(310, 22)">
+        <rect width="356" height="136" rx="10" fill="#ECFDF9" stroke="#A7E3D8"/>
+        <text x="18" y="28" font-family="Geist Mono, monospace" font-size="10.5" font-weight="700" fill="#065F5B">TARGET IN GREEN CONE (|e_θ| ≤ 45°)</text>
+        <text x="18" y="54" font-family="Geist, sans-serif" font-size="13" fill="#1B1F3B">Robot drives forward <tspan font-weight="700">AND</tspan> steers smoothly.</text>
+        <text x="18" y="78" font-family="Geist Mono, monospace" font-size="11" fill="#086963">v &gt; 0   (faster as e_θ → 0°)</text>
+        <text x="18" y="98" font-family="Geist Mono, monospace" font-size="11" fill="#086963">ω = k_ω · e_θ   (small gentle turn)</text>
+        <text x="18" y="120" font-family="Geist, sans-serif" font-size="11.5" fill="#475278">Handles small drift (e.g., 12°, 25°) effortlessly.</text>
+      </g>
+
+      <g transform="translate(690, 22)">
+        <rect width="366" height="136" rx="10" fill="#FEF2F4" stroke="#F4B6C2"/>
+        <text x="18" y="28" font-family="Geist Mono, monospace" font-size="10.5" font-weight="700" fill="#9F1239">TARGET IN RED ZONE (|e_θ| &gt; 45°)</text>
+        <text x="18" y="54" font-family="Geist, sans-serif" font-size="13" fill="#1B1F3B">Robot <tspan font-weight="700">STOPS</tspan> moving forward and spins in place.</text>
+        <text x="18" y="78" font-family="Geist Mono, monospace" font-size="11" fill="#C4254E">v = 0   (zero sideways arc!)</text>
+        <text x="18" y="98" font-family="Geist Mono, monospace" font-size="11" fill="#C4254E">ω = k_ω · e_θ   (rotates toward dot)</text>
+        <text x="18" y="120" font-family="Geist, sans-serif" font-size="11.5" fill="#475278">Handles 90° corners AND 165° U-turns automatically!</text>
+      </g>
+    </svg>
+  </div>
+</div>
+</body>
+</html>

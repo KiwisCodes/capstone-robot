@@ -71,12 +71,12 @@
   <div class="frame">
     <p class="eyebrow">Dependency Graph · Unified Person A + Person B · Cross-Person Contracts &amp; Sync Points</p>
     <h1>Unified Task Dependency Graph &amp; A ↔ B Sync Checkpoints</h1>
-    <p class="subtitle">Arrows mean "depends on". Dashed teal edges mark every cross-person A ↔ B dependency that Day-1 contracts C0-C5 mock out for parallel work.</p>
+    <p class="subtitle">Arrows mean "depends on". Dashed teal edges mark every cross-person A ↔ B dependency that Day-1 contracts C0-C6 mock out for parallel work.</p>
 
     <div class="diagram-container">
       <svg viewBox="0 0 1000 620" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="task-dep-title task-dep-desc">
         <title id="task-dep-title">Unified Task Dependency Graph and Cross-Person Sync Checkpoints</title>
-        <desc id="task-dep-desc">Unified four-rank dependency graph combining Person A and Person B tasks, explicitly showing cross-person A to B and B to A dependencies via contracts C2, C4, and C5, DRY FK reuse C1, and the Day-1 C0-C5 contract foundation with zero cycles.</desc>
+        <desc id="task-dep-desc">Unified four-rank dependency graph combining Person A and Person B tasks, explicitly showing cross-person A to B and B to A dependencies via contracts C2, C4, and C5, DRY FK reuse C1, and the Day-1 C0-C6 contract foundation with zero cycles.</desc>
         <defs>
           <marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
             <polygon points="0 0, 8 3, 0 6" fill="#475278"/>
@@ -152,15 +152,15 @@
         <rect x="596" y="326" width="88" height="14" rx="2" fill="#FAF8F4"/>
         <text x="640" y="336" fill="#0A736E" font-size="7.5" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">C2 · CONV 2</text>
 
-        <!-- 11. A: FK/IK & Odom -> C0-C5 Contracts -->
+        <!-- 11. A: FK/IK & Odom -> C0-C6 Contracts -->
         <path d="M 228,376 V 400 Q 228,408 236,408 H 452 Q 460,408 460,416 V 440"
               fill="none" stroke="#475278" stroke-width="1.2" marker-end="url(#arrow)"/>
 
-        <!-- 12. B: Rays & OccGrid -> C0-C5 Contracts (straight) -->
+        <!-- 12. B: Rays & OccGrid -> C0-C6 Contracts (straight) -->
         <line x1="500" y1="376" x2="500" y2="440"
               stroke="#475278" stroke-width="1.2" marker-end="url(#arrow)"/>
 
-        <!-- 13. A: TrueWorld & Maps -> C0-C5 Contracts -->
+        <!-- 13. A: TrueWorld & Maps -> C0-C6 Contracts -->
         <path d="M 772,376 V 400 Q 772,408 764,408 H 548 Q 540,408 540,416 V 440"
               fill="none" stroke="#475278" stroke-width="1.2" marker-end="url(#arrow)"/>
 
@@ -190,8 +190,8 @@
         <text x="176" y="215" fill="#0A736E" font-size="7" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">A · R1+R4</text>
         <rect x="264" y="206" width="28" height="12" rx="2" fill="transparent" stroke="rgba(27,31,59,0.35)" stroke-width="0.8"/>
         <text x="278" y="215" fill="#1B1F3B" font-size="7.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">1 IN</text>
-        <text x="220" y="234" fill="#1B1F3B" font-size="11.5" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">A6: Controller</text>
-        <text x="220" y="248" fill="#475278" font-size="8.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">lookahead (v,ω) → IK</text>
+        <text x="220" y="234" fill="#1B1F3B" font-size="11.5" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">A6: Controller (C6)</text>
+        <text x="220" y="248" fill="#475278" font-size="8.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">SpinAndGo / Lookahead</text>
 
         <!-- B: Wavefront & A* -->
         <rect x="420" y="200" width="160" height="56" rx="6" fill="#FAF8F4"/>
@@ -244,14 +244,14 @@
         <text x="780" y="354" fill="#1B1F3B" font-size="11.5" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">A2+A4: TrueWorld</text>
         <text x="780" y="368" fill="#475278" font-size="8.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">maps, seed obs, collide</text>
 
-        <!-- RANK 3: Leaf Contracts C0-C5 (3 IN direct / all modules transitively) -->
+        <!-- RANK 3: Leaf Contracts C0-C6 (3 IN direct / all modules transitively) -->
         <rect x="420" y="440" width="160" height="56" rx="6" fill="#FAF8F4"/>
         <rect x="420" y="440" width="160" height="56" rx="6" fill="rgba(10,115,110,0.06)" stroke="#0A736E" stroke-width="1.2"/>
         <rect x="428" y="446" width="52" height="12" rx="2" fill="transparent" stroke="rgba(10,115,110,0.45)" stroke-width="0.8"/>
         <text x="454" y="455" fill="#0A736E" font-size="7" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">CONV 1</text>
         <rect x="544" y="446" width="28" height="12" rx="2" fill="rgba(10,115,110,0.10)" stroke="#0A736E" stroke-width="0.9"/>
         <text x="558" y="455" fill="#0A736E" font-size="7.5" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">3 IN</text>
-        <text x="500" y="474" fill="#1B1F3B" font-size="11.5" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">S0: Contracts C0-C5</text>
+        <text x="500" y="474" fill="#1B1F3B" font-size="11.5" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">S0: Contracts C0-C6</text>
         <text x="500" y="488" fill="#475278" font-size="8.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">types, ABCs, mocks</text>
 
         <!-- LEGEND STRIP -->
@@ -262,7 +262,7 @@
         <text x="152" y="576" fill="#475278" font-size="9" font-family="'Geist', system-ui, sans-serif">Same-person / integration dep</text>
 
         <line x1="364" y1="572" x2="396" y2="572" stroke="#0A736E" stroke-width="1.4" stroke-dasharray="5,4" marker-end="url(#arrow-link)"/>
-        <text x="404" y="576" fill="#475278" font-size="9" font-family="'Geist', system-ui, sans-serif">Cross-person A ↔ B (mockable via C0-C5)</text>
+        <text x="404" y="576" fill="#475278" font-size="9" font-family="'Geist', system-ui, sans-serif">Cross-person A ↔ B (mockable via C0-C6)</text>
 
         <rect x="668" y="566" width="16" height="12" rx="2" fill="rgba(10,115,110,0.06)" stroke="#0A736E" stroke-width="1.1"/>
         <text x="692" y="576" fill="#475278" font-size="9" font-family="'Geist', system-ui, sans-serif">Day-1 leaf contract (CONV 1)</text>

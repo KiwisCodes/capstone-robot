@@ -159,10 +159,10 @@
         <text x="160" y="60" fill="#1B1F3B" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">TrueWorld</text>
         <line x1="40" y1="68" x2="280" y2="68" stroke="rgba(27,31,59,0.14)" stroke-width="1"/>
         <text x="52" y="84" fill="#475278" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">- true_pose: Pose</text>
-        <text x="52" y="98" fill="#475278" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">- walls, obs: list[Rect]</text>
+        <text x="52" y="98" fill="#475278" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">- walls, obs: list[Rectangle]</text>
         <line x1="40" y1="108" x2="280" y2="108" stroke="rgba(27,31,59,0.14)" stroke-width="1"/>
         <text x="52" y="124" fill="#1B1F3B" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">+ step_robot(cmd, dt): Pose</text>
-        <text x="52" y="138" fill="#1B1F3B" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">+ get_solid_rects(): list[Rect]</text>
+        <text x="52" y="138" fill="#1B1F3B" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">+ get_solid_rects(): list[Rectangle]</text>
 
         <!-- Class 2: SimulationEngine (Shared) -->
         <rect x="364" y="32" width="232" height="124" rx="6" fill="#FAF8F4"/>
@@ -194,8 +194,8 @@
         <text x="160" y="240" fill="#0A736E" font-size="8" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.10em">«interface» · SHARED (C2)</text>
         <text x="160" y="256" fill="#1B1F3B" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">WorldQuery</text>
         <line x1="40" y1="266" x2="280" y2="266" stroke="rgba(10,115,110,0.28)" stroke-width="1"/>
-        <text x="52" y="286" fill="#1B1F3B" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">+ get_solid_rects(): list[Rect]</text>
-        <text x="52" y="302" fill="#1B1F3B" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">+ get_known_walls(): list[Rect]</text>
+        <text x="52" y="286" fill="#1B1F3B" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">+ get_solid_rects(): list[Rectangle]</text>
+        <text x="52" y="302" fill="#1B1F3B" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">+ get_known_walls(): list[Rectangle]</text>
 
         <!-- Class 5: EncoderSensor (Person A, R2) -->
         <rect x="364" y="224" width="232" height="108" rx="6" fill="#FAF8F4"/>
@@ -228,7 +228,7 @@
         <text x="360" y="448" fill="#475278" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">+ wheel_r_m, half_axle_m: float</text>
         <line x1="348" y1="458" x2="612" y2="458" stroke="rgba(196,37,78,0.28)" stroke-width="1"/>
         <text x="360" y="476" fill="#1B1F3B" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">+ step_pose(pose, cmd, dt): Pose</text>
-        <text x="360" y="492" fill="#1B1F3B" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">+ inverse_kin(v, w): WheelCmd</text>
+        <text x="360" y="492" fill="#1B1F3B" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">+ inverse_kin(v, w): WheelCommand</text>
 
         <!-- FULL UML RELATIONSHIP LEGEND (all 6 required by type-uml-class.md) -->
         <line x1="24" y1="536" x2="936" y2="536" stroke="rgba(27,31,59,0.12)" stroke-width="1"/>
