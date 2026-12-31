@@ -1,6 +1,6 @@
 # Kinematics Explained (R1)
 
-Study notes for [`src/motion/kinematics.py`](../src/motion/kinematics.py), in plain words, for the TA demo.
+Study notes for [`src/motion/kinematics.py`](../../src/motion/kinematics.py), in plain words, for the TA demo.
 Lecture source: Lec 4 (Slides 14, 17–21).
 
 | Function | Question it answers |

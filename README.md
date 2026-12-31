@@ -11,7 +11,7 @@ A 2D autonomous differential-drive delivery robot simulation written **100% from
 - **[Master Capstone Blueprint](./docs/CAPSTONE_BLUEPRINT.md)**: Requirements (R1–R4), slide-to-code mapping (Lectures 1–6), OOP architecture, phase plan, and TA demo Q&A.
 - **[Blank-Canvas Question Tree](./docs/QUESTION_TREE.md)**: First-principles ASCII tree of every `[FIXED]`, `[DECIDED]`, and `[OPEN]` question from scratch.
 - **[Programming Guidelines & Git Strategy](./docs/GUIDELINES_AND_GIT.md)**: Simple OOP/DRY coding rules, commit conventions, and our 2-person branch workflow.
-- **[Kinematics Explained](./docs/KINEMATICS.md)**: How the inverse kinematics formula is derived, and why the pose update uses the midpoint heading (R1).
+- **[Kinematics Explained](./docs/Hoang/KINEMATICS.md)**: How the inverse kinematics formula is derived, and why the pose update uses the midpoint heading (R1).
 
 ### Architecture & Workflow Diagrams *(open in any browser)*
 1. [01 - 1-Tick Sense-Plan-Act Architecture & Belief Boundary](./docs/diagrams/01-tick-architecture.html)
