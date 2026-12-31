@@ -1,6 +1,6 @@
 from math import atan2, cos, isclose, pi, sin
 
-from core.config import RobotConfig
+from core.config import RobotConfig, SimConfig
 from core.types import WheelCmd, Pose
 
 def wrap_angle(theta: float) -> float:
@@ -8,9 +8,10 @@ def wrap_angle(theta: float) -> float:
     return atan2(sin(theta), cos(theta))
 
 class DifferentialDriveModel:
-    def __init__(self, config: RobotConfig) -> None:
+    def __init__(self, config: RobotConfig, simConfig: SimConfig) -> None:
         self._r = config.wheel_radius_m
         self._l = config.half_wheel_distance_m
+        self._time_step = simConfig.time_step
         self._max_wheel_speed = config.max_wheel_speed_rad_per_second
 
     def forward_kinematics(self, cmd: WheelCmd) -> tuple[float, float]:
@@ -37,18 +38,18 @@ class DifferentialDriveModel:
             right_rad_per_second
         )
 
-    def step_pose(self, pose: Pose, cmd: WheelCmd, dt_s: float) -> Pose:
-        """Pose after driving at cmd for dt_s seconds (midpoint)."""
+    def step_pose(self, pose: Pose, cmd: WheelCmd) -> Pose:
+        """Pose after driving at cmd for self._time_step seconds (midpoint)."""
         v, omega = self.forward_kinematics(cmd)
-        theta_mid = pose.theta + omega * dt_s / 2
+        theta_mid = pose.theta + omega * self._time_step / 2
         return Pose(
-            x = pose.x + v *cos(theta_mid) * dt_s, # x + d where d = v * dt * cos(theta)
-            y = pose.y + v *sin(theta_mid) * dt_s,
-            theta=wrap_angle(pose.theta + omega * dt_s)
+            x = pose.x + v * cos(theta_mid) * self._time_step, # x + d where d = v * dt * cos(theta)
+            y = pose.y + v * sin(theta_mid) * self._time_step,
+            theta=wrap_angle(pose.theta + omega * self._time_step)
         )
 
 if __name__ == "__main__":
-    model = DifferentialDriveModel(RobotConfig())
+    model = DifferentialDriveModel(RobotConfig(), SimConfig())
     for left, right in [(10, 10), (-10, 10), (8, 12), (12, 8), (0, 10)]:
         v, omega = model.forward_kinematics(WheelCmd(left, right))
         back = model.inverse_kinematics(v, omega)
@@ -65,12 +66,12 @@ if __name__ == "__main__":
 
     pose = Pose(0.0, 0.0, 0.0)
     for _ in range(20):  # 20 ticks * 0.05 s = 1 s at 0.5 m/s
-        pose = model.step_pose(pose, WheelCmd(10, 10), 0.05)
+        pose = model.step_pose(pose, WheelCmd(10, 10))
     assert isclose(pose.x, 0.5) and pose.y == 0 and pose.theta == 0
 
     pose = Pose(1.0, 2.0, 0.0)
     for _ in range(20):  # spin in place, past pi
-        pose = model.step_pose(pose, WheelCmd(-10, 10), 0.05)
+        pose = model.step_pose(pose, WheelCmd(-10, 10))
     assert pose.x == 1.0 and pose.y == 2.0
     assert isclose(pose.theta, 10 / 3 - 2 * pi)  # wrapped
 

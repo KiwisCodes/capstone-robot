@@ -9,7 +9,7 @@ class RobotConfig:
 
 @dataclass(frozen=True)
 class SimConfig:
-    dt_s: float = 0.05 # how much simulated time one tick covers
+    time_step: float = 0.05 # how much simulated time one tick covers
     seed: int = 42
 
 @dataclass(frozen=True)
