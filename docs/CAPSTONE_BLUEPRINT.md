@@ -347,7 +347,7 @@ capstone-robot/
 | Checkpoint | When | Exact Things to Confirm Together | What It Unlocks |
 | :--- | :--- | :--- | :--- |
 | **`CONV 1` Lock Contracts** | Day 1 AM (60 min) | Math Y-up `Pose`, exact `C0–C5` fields, `BuildingMap` schema, `[OPEN]` numeric defaults (`R, r, l, res_m, FOV, noise`), zero-conflict folder rules. | 100% parallel Wave 1 (`A1–A3` and `B1–B3`). |
-| **`CONV 2` World ↔ Sensor (`C2`)** | Day 2 Midday (15 min) | `Rect(x, y, w, h)` origin corner, known walls vs. hidden obstacles, 1-room ray hit sanity check. | Real `TrueWorld` replaces B's dummy rects in `RangeSensor` & `OccupancyGrid`. |
+| **`CONV 2` World ↔ Sensor (`C2`)** | Day 2 Midday (15 min) | `Rectangle(x, y, width, height)` with `(x, y)` = bottom-left corner, known walls vs. hidden obstacles, 1-room ray hit sanity check. | Real `TrueWorld` replaces B's dummy rects in `RangeSensor` & `OccupancyGrid`. |
 | **`CONV 3` Grid/Plan ↔ Ctrl (`C3`/`C4`)** | Day 2 Evening (15 min) | `Cell(row, col)` axis order, `cell_to_world_center()` math, `start -> goal` path order, `None` (`NO_PATH`) & inflated start-cell escape rule. | Real Wavefront/A\* replaces A's dummy path in `WaypointController`. |
 | **`CONV 4` Snapshot & Drag `G` (`C5`)** | Day 3 Evening (20 min) | Exact `SimSnapshot` fields (3-state enum, C-space overlay, trails, drift HUD), dropping `G` in known wall vs. hidden obstacle, hotkeys. | Shared `S1` end-to-end integration. |
 | **`CONV 5` Swap-Test & Rehearsal** | Day 6–7 (30 min) | Swap-test PRs pass (`A` tests R3/R4; `B` tests R1/R2), lock curated Failure Seed (`F`), reversed whiteboard rehearsal. | 10-minute TA live demo readiness. |
