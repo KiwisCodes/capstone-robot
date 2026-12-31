@@ -65,12 +65,12 @@ if __name__ == "__main__":
     assert v > 0 and omega > 0  # curve left
 
     pose = Pose(0.0, 0.0, 0.0)
-    for _ in range(20):  # 20 ticks * 0.05 s = 1 s at 0.5 m/s
+    for tick in range(20):  # 20 ticks * 0.05 s = 1 s at 0.5 m/s
         pose = model.step_pose(pose, WheelCmd(10, 10))
     assert isclose(pose.x, 0.5) and pose.y == 0 and pose.theta == 0
 
     pose = Pose(1.0, 2.0, 0.0)
-    for _ in range(20):  # spin in place, past pi
+    for tick in range(20):  # spin in place, past pi
         pose = model.step_pose(pose, WheelCmd(-10, 10))
     assert pose.x == 1.0 and pose.y == 2.0
     assert isclose(pose.theta, 10 / 3 - 2 * pi)  # wrapped

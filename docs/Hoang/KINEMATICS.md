@@ -7,7 +7,7 @@ Lecture source: Lec 4 (Slides 14, 17–21).
 |---|---|
 | `forward_kinematics(cmd)` | The wheels turn this fast. How is the robot moving? |
 | `inverse_kinematics(v, omega)` | I want the robot to move like this. How fast must each wheel turn? |
-| `step_pose(pose, cmd)` | After one tick (`SimConfig.dt_s` seconds) at these wheel speeds, where is the robot? |
+| `step_pose(pose, cmd)` | After one tick (`SimConfig.time_step` seconds) at these wheel speeds, where is the robot? |
 
 None of them knows about the goal. Choosing where to go is the controller's job:
 
@@ -141,7 +141,7 @@ With our settings the turn per tick is much smaller. At wheels (8, 12) and $\Del
 | Question | Value used |
 |---|---|
 | Which direction did it move this tick? | `theta_mid` |
-| Where is it facing now? | the full turn, `theta + omega * dt_s` |
+| Where is it facing now? | the full turn, `theta + omega * time_step` |
 
 Each tick starts from the pose where the last one ended:
 
