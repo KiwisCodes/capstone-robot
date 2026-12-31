@@ -11,6 +11,7 @@ class DifferentialDriveModel:
     def __init__(self, config: RobotConfig) -> None:
         self._r = config.wheel_radius_m
         self._l = config.half_wheel_distance_m
+        self._max_wheel_speed = config.max_wheel_speed_rad_per_second
 
     def forward_kinematics(self, cmd: WheelCmd) -> tuple[float, float]:
         """Wheel speeds -> (v in m/s, omega in rad/s)."""
@@ -21,9 +22,19 @@ class DifferentialDriveModel:
 
     def inverse_kinematics(self, v: float, omega: float) -> WheelCmd:
         """Desired (v, omega) -> wheel speeds."""
+        left_rad_per_second= (v - self._l * omega)  / self._r
+        right_rad_per_second= (v + self._l * omega) / self._r
+
+        fastest = max(abs(left_rad_per_second), abs(right_rad_per_second))
+
+        if fastest > self._max_wheel_speed:
+            scale = self._max_wheel_speed / fastest
+            left_rad_per_second *= scale
+            right_rad_per_second *= scale
+             
         return WheelCmd(
-            left_rad_per_second= (v - self._l * omega)  / self._r,
-            right_rad_per_second= (v + self._l * omega) / self._r
+            left_rad_per_second,
+            right_rad_per_second
         )
 
     def step_pose(self, pose: Pose, cmd: WheelCmd, dt_s: float) -> Pose:
@@ -51,7 +62,6 @@ if __name__ == "__main__":
     assert v == 0 and isclose(omega, 10 / 3)  # spin counter-clockwise
     v, omega = model.forward_kinematics(WheelCmd(8, 12))
     assert v > 0 and omega > 0  # curve left
-    print("ok")   
 
     pose = Pose(0.0, 0.0, 0.0)
     for _ in range(20):  # 20 ticks * 0.05 s = 1 s at 0.5 m/s
@@ -63,4 +73,14 @@ if __name__ == "__main__":
         pose = model.step_pose(pose, WheelCmd(-10, 10), 0.05)
     assert pose.x == 1.0 and pose.y == 2.0
     assert isclose(pose.theta, 10 / 3 - 2 * pi)  # wrapped
+
+    cmd = model.inverse_kinematics(1.0, 2.0)  # would need (14, 26)
+    assert isclose(cmd.right_rad_per_second, 16.0)
+    v, omega = model.forward_kinematics(cmd)
+    assert isclose(omega / v, 2.0)  # slower, same curve
+
+    cmd = model.inverse_kinematics(-1.0, 0.0)  # too fast in reverse
+    assert isclose(cmd.left_rad_per_second, -16.0)
+    assert isclose(cmd.right_rad_per_second, -16.0)
+    print("ok")
 
