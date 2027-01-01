@@ -82,11 +82,6 @@ NOISE_PRESETS: dict[NoiseLevel, NoiseConfig] = {
 
 @dataclass(frozen=True)
 class GridConfig:
-    """Grid cell size, log-odds update scores, occupancy probability cutoffs, and safety padding for OccupancyGrid."""
-    #Reconsider this later
+    """Grid cell size and safety padding for OccupancyGrid."""
     cell_resolution_m: float = 0.20  # 12 m x 8 m -> 60 x 40 cells
-    log_odds_occupied: float = 0.85  # score added when a lidar beam hits a cell
-    log_odds_free: float = -0.40  # score subtracted when a lidar beam passes through a cell
-    free_probability_max: float = 0.35  # below 35% occupancy probability -> FREE
-    occupied_probability_min: float = 0.65  # above 65% occupancy probability -> OCCUPIED (between = UNKNOWN)
-    safety_margin_m: float = 0.05
+    safety_margin_m: float = 0.05  # extra buffer added to body_radius_m for Configuration Space
