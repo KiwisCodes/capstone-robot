@@ -36,3 +36,10 @@ Rules:
 | 06 | [06-turn-threshold-steps.html](./s0-setup-contracts/06-turn-threshold-steps.html) | [PNG](./s0-setup-contracts/previews/06-turn-threshold-steps.png) | Step-by-step `turn_threshold_rad` (`45°` vs. `10°` vs. `90°`) and top-down spin/drive cone |
 | 07 | [07-snapshot-and-belief-layers.html](./s0-setup-contracts/07-snapshot-and-belief-layers.html) | [PNG](./s0-setup-contracts/previews/07-snapshot-and-belief-layers.png) | `known_walls` vs. `hidden_obstacles` and the 3 stacked belief-map layers (`grid_states`, mask, `path`) |
 | 08 | [08-noise-presets-log-odds-fov.html](./s0-setup-contracts/08-noise-presets-log-odds-fov.html) | [PNG](./s0-setup-contracts/previews/08-noise-presets-log-odds-fov.png) | To-scale Gaussian curves for `LOW`/`MEDIUM`/`HIGH`, `180°` FOV, and optional probability meter |
+
+### `b1-range-sensor/` (branch: `feat/b-range-sensor`)
+
+| # | Visual | Preview | Covers |
+| :--- | :--- | :--- | :--- |
+| 01 | [01-unit-circle-and-beam-angles.html](./b1-range-sensor/01-unit-circle-and-beam-angles.html) | [PNG](./b1-range-sensor/previews/01-unit-circle-and-beam-angles.png) | Y-up CCW unit circle (`0 rad` = `+X` right), `-90°` right to `+90°` left, and `world_angle = theta_rad + rel_angle` |
+| 02 | [02-cast-ray-footsteps.html](./b1-range-sensor/02-cast-ray-footsteps.html) | [PNG](./b1-range-sensor/previews/02-cast-ray-footsteps.png) | Visual walkthrough of `_cast_ray()`: `(dx, dy)` triangle, stepping into a rectangle (HIT), and max-range miss |
