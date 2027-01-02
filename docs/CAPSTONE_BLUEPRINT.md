@@ -47,7 +47,7 @@ Open any of these self-contained HTML diagrams directly in a browser:
 
 1. **[01-tick-architecture.html](./diagrams/01-tick-architecture.html):** *1-Tick Sense-Plan-Act Architecture & True World vs. Robot Belief Boundary* (use this to walk the TA through Demo step `b`).
 2. **[02-start-to-end-flowchart.html](./diagrams/02-start-to-end-flowchart.html):** *Start-to-End Autonomous Delivery Flowchart* (complete runtime control flow from seed init through sensing, mapping, replanning, driving, and terminal outcomes).
-3. **[03a-uml-robot-belief-classes.html](./diagrams/03a-uml-robot-belief-classes.html):** *UML Class Diagram (1/2): Robot Brain & Planning Classes* (`RobotAgent`, `EncoderOdometry`, `WaypointController`, `OccupancyGrid`, `Planner` ABC `C4`, `WavefrontPlanner`, `AStarPlanner`).
+3. **[03a-uml-robot-belief-classes.html](./diagrams/03a-uml-robot-belief-classes.html):** *UML Class Diagram (1/2): Robot Brain & Planning Classes* (`RobotAgent`, `EncoderOdometry`, `Controller` ABC `C6`, `SpinAndGoController`, `LookaheadController`, `OccupancyGrid`, `Planner` ABC `C4`, `WavefrontPlanner`, `AStarPlanner`).
 4. **[03b-uml-world-sim-classes.html](./diagrams/03b-uml-world-sim-classes.html):** *UML Class Diagram (2/2): World, Kinematics, Sensors & UI Classes* (`SimulationEngine`, `TrueWorld`, `WorldQuery` `C2`, `EncoderSensor`, `RangeSensor`, `DifferentialDriveModel` `C1`, `PygameRenderer` `C5`).
 5. **[04-two-person-phase-swimlane.html](./diagrams/04-two-person-phase-swimlane.html):** *Balanced 2-Person Roadmap & Conversation Checkpoints* (`CONV 1` through `CONV 5`).
 6. **[05-git-branch-strategy.html](./diagrams/05-git-branch-strategy.html):** *2-Person Git Branch Strategy* (short-lived feature branches & tagged gates).
@@ -64,7 +64,7 @@ Open any of these self-contained HTML diagrams directly in a browser:
 | **Lec 3** (`VGU_CollRob3`) | **Wheeled Locomotion**: Standard fixed wheel 2-DoF non-holonomic constraint (no sideways motion, Slide 21); Differential drive with two active fixed wheels + 1 passive caster/ball (simplest statically stable setup, Slides 22, 24–28). Passive caster adds no kinematic constraint (Lec 4 Slide 33), so it needs 0 lines of physics code (optional dot in renderer). | `RobotConfig` (`wheel_radius r`, `half_axle l`, `body_radius R`, `max_wheel_speed`). |
 | **Lec 4** (`VGU_CollRob4`) | **Global Pose** $p = [x, y, \theta]^T$ and Rotation Matrix $R(\theta)$ (Slide 15); **Differential Drive Forward Kinematics** (Slides 17–21): $v = \frac{r}{2}(\dot{\varphi}_R + \dot{\varphi}_L)$, $\omega = \frac{r}{2l}(\dot{\varphi}_R - \dot{\varphi}_L)$, $\dot{x}=v\cos\theta$, $\dot{y}=v\sin\theta$, $\dot{\theta}=\omega$; **Inverse Kinematics**: $\dot{\varphi}_R = \frac{v + l\omega}{r}$, $\dot{\varphi}_L = \frac{v - l\omega}{r}$; ICR (Slide 20, 36); Non-holonomic sliding constraint (Slide 28, 41). | `DifferentialDriveModel` (`forward_step`, `inverse_kinematics`) used identically by both `TrueWorld` (physics) and `EncoderOdometry` (DRY!). |
 | **Lec 5** (`VGU_CollRob5`) | **Metric Maps: 2D Occupancy Grid** (Slide 17): $(r, w, h, o_x, o_y, OC)$ with $OC_{i,j} \in [0, 1]$; Discretisation trade-off (Lec 2 Slide 33); Global static walls vs. local dynamic obstacle updates (Slide 10); Uncertainty representation (Slide 9). | `OccupancyGrid` (log-odds matrix converted to $OC \in [0,1]$, thresholded to `UNKNOWN / FREE / OCCUPIED`, Bresenham ray-marking). |
-| **Lec 6** (`VGU_CollRob6`) | **Soundness & Completeness** (Slide 15); **Configuration Space (C-space)** obstacle enlargement by robot body radius (Slide 16); **Wavefront Algorithm** (BFS from goal to start, Slides 21–22); **A\* Search** $f(n)=g(n)+h(n)$ with admissible heuristic (Slide 20); Replanning & real-time latency separation (Slide 50). | `C-space inflation` inside `OccupancyGrid.planning_grid()`, `WavefrontPlanner` (Mode 1), `AStarPlanner` (Mode 2), `WaypointController` + replan trigger. |
+| **Lec 6** (`VGU_CollRob6`) | **Soundness & Completeness** (Slide 15); **Configuration Space (C-space)** obstacle enlargement by robot body radius (Slide 16); **Wavefront Algorithm** (BFS from goal to start, Slides 21–22); **A\* Search** $f(n)=g(n)+h(n)$ with admissible heuristic (Slide 20); Replanning & real-time latency separation (Slide 50). | `C-space inflation` inside `OccupancyGrid.planning_grid()`, `WavefrontPlanner` (Mode 1), `AStarPlanner` (Mode 2), `Controller` (`SpinAndGoController` Mode 1 default / `LookaheadController` Mode 2) + replan trigger. |
 | **Lec 7–8** *(Optional Phase 5)* | **Recursive Bayes Filter** (Prediction + Measurement update); **EKF** (Lec 7 Slides 36–37) or **Monte Carlo / Particle Filter** (Lec 8 Slides 20–30) with known wall landmarks. | Optional `LandmarkLocalizer` ABC plugged into `RobotAgent` ONLY after R1–R4 pass all tests. |
 
 ---
@@ -79,14 +79,14 @@ capstone-robot/
 ├── main.py                         # SHARED: Thin entry point wiring Config → Engine → PygameRenderer
 ├── src/
 │   ├── core/                       # SHARED CONTRACTS (S0 / CONV 1: both teammates co-author)
-│   │   ├── types.py                # C0 & C5 DTOs: Pose, Rect, Cell, WheelCmd, EncoderReading, ScanReading, BuildingMap, SimSnapshot
-│   │   ├── config.py               # C0 Configs: SimConfig, RobotConfig, NoiseConfig, GridConfig (all SI units)
-│   │   └── interfaces.py           # C2 WorldQuery Protocol & C4 Planner ABC
+│   │   ├── types.py                # C0 & C5 DTOs: Pose, Rectangle, Cell, WheelCommand, EncoderReading, BeamReading, ScanReading, BuildingMap, SimSnapshot
+│   │   ├── config.py               # C0 Configs: SimConfig, RobotConfig, NoiseConfig, GridConfig, PlannerMode, ControllerMode (all SI units)
+│   │   └── interfaces.py           # C2 WorldQuery Protocol, C4 Planner ABC & C6 Controller ABC
 │   ├── motion/                     # PERSON A (R1 + R2): Kinematics, Encoders, Odometry & Control
 │   │   ├── kinematics.py           # A1: DifferentialDriveModel (DRY FK + IK + speed scaling + angle wrapping, C1)
 │   │   ├── encoder_sensor.py       # A3: Noisy wheel encoder simulator (bias + speed-scaled Gaussian + slip)
 │   │   ├── odometry.py             # A5: EncoderOdometry dead-reckoning estimator (R2, reuses A1)
-│   │   └── controller.py           # A6: WaypointController lookahead (v, ω) → IK (R1+R4, uses C4 path)
+│   │   └── controller.py           # A6: SpinAndGoController (Mode 1 default) & LookaheadController (Mode 2) implementing C6 (R1+R4, uses C4 path)
 │   ├── world/                      # PERSON A (Sim Part 1): Ground Truth World & Maps
 │   │   ├── maps.py                 # A2: BuildingMap presets + seeded random obstacle generator
 │   │   └── true_world.py           # A4: TrueWorld physics step + circle-vs-rect collision (implements C2)
@@ -110,15 +110,16 @@ capstone-robot/
     └── test_planners.py            # Written/reviewed by Person A: Wavefront & A* paths + no-path None
 ```
 
-### Day-1 Contracts (`C0–C5`) Unlocking 100% Parallel Work
+### Day-1 Contracts (`C0–C6`) Unlocking 100% Parallel Work
 | Contract | Exact Definition (`src/core/`) | Producer | Consumer(s) | Parallel Mock Strategy |
 | :--- | :--- | :--- | :--- | :--- |
-| **`C0` Core Types** | `Pose`, `Rect`, `Cell`, `WheelCmd`, `EncoderReading`, `ScanReading`, `BuildingMap`, `Configs` | Shared (`S0`) | All (`A1–A6`, `B1–B6`, `S1`) | Single source of truth for SI units (`m`, `s`, `rad`). |
-| **`C1` Kinematics** | `step_pose(pose, cmd, dt) -> Pose`, `inverse_kin(v, w) -> WheelCmd` | Person A (`A1`) | Person A (`A4`, `A5`, `A6`) | Internal to Person A's track (DRY reuse). |
-| **`C2` WorldQuery** | `get_solid_rects() -> list[Rect]`, `get_known_walls() -> list[Rect]` | Person A (`A2`/`A4`) | Person B (`B1` RangeSensor) | Person B tests `RangeSensor` on Day 1 using 3 dummy `Rect` boxes. |
+| **`C0` Core Types** | `Pose`, `Rectangle`, `Cell`, `WheelCommand`, `EncoderReading`, `BeamReading`, `ScanReading`, `BuildingMap`, `Configs` | Shared (`S0`) | All (`A1–A6`, `B1–B6`, `S1`) | Single source of truth for SI units (`m`, `s`, `rad`). |
+| **`C1` Kinematics** | `step_pose(pose, cmd, dt) -> Pose`, `inverse_kin(v, w) -> WheelCommand` | Person A (`A1`) | Person A (`A4`, `A5`, `A6`) | Internal to Person A's track (DRY reuse). |
+| **`C2` WorldQuery** | `get_solid_rects() -> list[Rectangle]`, `get_known_walls() -> list[Rectangle]` | Person A (`A2`/`A4`) | Person B (`B1` RangeSensor) | Person B tests `RangeSensor` on Day 1 using 3 dummy `Rectangle` boxes. |
 | **`C3` MapMask** | `cspace_mask(r_m) -> ndarray[bool]`, `world_to_cell`, `cell_to_world` | Person B (`B2`/`B4`) | Person B (`B5`) & Person A (`A6` via agent) | Internal to Person B; cell-to-metre helper confirmed at `CONV 3`. |
-| **`C4` Planner ABC** | `plan(cspace_mask, start_cell, goal_cell) -> list[Cell] \| None` | Shared ABC / Person B impls | Person A (`A6` Controller) & Shared (`S1`) | Person A tests `WaypointController` on Day 1 using a hardcoded 5-cell path. |
+| **`C4` Planner ABC** | `plan(cspace_mask, start_cell, goal_cell) -> list[Cell] \| None` | Shared ABC / Person B impls | Person A (`A6` Controller) & Shared (`S1`) | Person A tests `Controller` impls on Day 1 using a hardcoded 5-cell path. |
 | **`C5` SimSnapshot** | Read-only render DTO (`seed`, poses, walls, obstacles, scan, 3-state grid, path, goal, status) + `on_goal_dragged(x, y)` | Shared (`S1`) | Person B (`B3` Renderer, `B6` Drag `G`) | Person B tests full Pygame Split-View + live drag `G` on Day 1 with a fake `SimSnapshot`. |
+| **`C6` Controller ABC** | `compute(pose, path_xy_m) -> WheelCommand`, `goal_reached(pose, goal_xy_m) -> bool` | Shared ABC / Person A impls | Shared (`S1` `RobotAgent`) | Start with `SpinAndGoController` (Mode 1, default); swap in `LookaheadController` (Mode 2) later via `ControllerMode`. |
 
 ### How OOP Enforces the Capstone Information Barrier
 - `TrueWorld` knows **all walls, hidden obstacles, and `true_pose`**.
@@ -146,15 +147,16 @@ capstone-robot/
    - **Answer:** Careful! Lecture 4 Slide 17 & Slide 21 define $l$ as the **half-distance** from robot center to each wheel (so full axle width $L = 2l$ and $\omega = \frac{r(\dot{\varphi}_R - \dot{\varphi}_L)}{2l}$), whereas Slide 22 casually calls $l$ "wheelbase". In code we name the attribute **`half_axle_length: float`** (e.g., `0.15 m`, full track width `0.30 m`) and **`wheel_radius: float = 0.05 m`** so there is **zero ambiguity** on the whiteboard or in code.
 3. **(Brief Rule 2) What exact immutable data structures cross the `TrueWorld ↔ RobotAgent` boundary?**
    - **Answer:** Only 3 dataclasses cross:
-     - `WheelCmd(left_rad_s: float, right_rad_s: float)` (Agent → World)
+     - `WheelCommand(left_rad_s: float, right_rad_s: float)` (Agent → World)
      - `EncoderReading(left_rad_s: float, right_rad_s: float)` (World → Agent)
-     - `ScanReading(angles_rad: tuple[float, ...], ranges_m: tuple[float, ...], hit: tuple[bool, ...])` (World → Agent)
+     - `BeamReading(angle_rad: float, range_m: float, is_hit: bool)` (1 beam in the robot's local frame)
+     - `ScanReading(beams: tuple[BeamReading, ...])` (1 full sweep, World → Agent)
 4. **(Lec 5 Slide 17 & Lec 2 Slide 33) What building dimensions and grid cell resolution `r` give the best speed vs. precision trade-off?**
    - **Answer:** Building `12.0 m × 8.0 m` (realistic multi-room floorplan with hallways & doorways ≥ `1.2 m` wide), robot body radius `R = 0.20 m`, grid resolution `res = 0.20 m` → `60 × 40` cells (`2,400` cells total). Wavefront and A\* finish in **< 1 ms**, ray-casting is instant, and C-space inflation is cleanly `ceil(0.20 / 0.20) = 1` cell (plus optional `0.05 m` safety margin = `2` cells if doorways are ≥ `1.4 m`).
 
 #### Step-by-Step Tasks (Phase 0)
 - [ ] Initialize `uv` project with `pygame-ce`, `numpy`, `pytest` and verify `uv run pytest` passes.
-- [ ] Co-write `src/core/types.py` (`Pose`, `WheelCmd`, `EncoderReading`, `ScanReading`, `Cell`) and `src/core/config.py` (`SimConfig`, `RobotConfig`, `NoiseConfig`, `GridConfig`).
+- [ ] Co-write `src/core/types.py` (`Pose`, `Rectangle`, `WheelCommand`, `EncoderReading`, `BeamReading`, `ScanReading`, `Cell`) and `src/core/config.py` (`SimConfig`, `RobotConfig`, `NoiseConfig`, `GridConfig`).
 - [ ] Agree on git branch workflow (`main` protected by teammate review; feature branches `feat/person-a-...`, `feat/person-b-...`).
 
 ---
@@ -182,7 +184,7 @@ capstone-robot/
 
 #### Step-by-Step Tasks (Phase 1)
 - **Person A (`src/motion/kinematics.py`, `src/world/maps.py`, `src/world/true_world.py`):**
-  - [ ] (`A1`) Implement `DifferentialDriveModel`: `wheel_to_twist(cmd) -> (v, omega)`, `inverse_kinematics(v, omega) -> WheelCmd` (with proportional scaling), `step_pose(pose, cmd, dt) -> Pose`, `wrap_angle(theta)`.
+  - [ ] (`A1`) Implement `DifferentialDriveModel`: `wheel_to_twist(cmd) -> (v, omega)`, `inverse_kinematics(v, omega) -> WheelCommand` (with proportional scaling), `step_pose(pose, cmd, dt) -> Pose`, `wrap_angle(theta)`.
   - [ ] (`A2` + `A4`) Implement `BuildingMap` presets + seeded random obstacle generator + `TrueWorld` circle-vs-rect collision detection and `step_robot(cmd, dt)` calling `DifferentialDriveModel.step_pose` (implements `C2 WorldQuery`).
 - **Person B (`src/ui/renderer.py` + `tests/test_kinematics.py`):**
   - [ ] (`B3`) Build `PygameRenderer` with `world_to_screen` / `screen_to_world` metric-to-pixel transforms, split-view layout, drawing walls, obstacles, Start `S`, Goal `G`, true/est poses, and seed banner against a mock `C5 SimSnapshot`.
@@ -227,14 +229,15 @@ capstone-robot/
 1. **(Lec 2 Slide 26 & Brief R3) How many rays, field of view, and max range should our 2D range sensor have?**
    - **Answer:** e.g., **15–21 rays** across a **180° front arc** (or **24 rays across 360°**; **Recommendation: 15–19 rays across 180°–240° front-facing arc, max range `3.5 m`**). Why? Front-facing fan looks unmistakably like a real mobile robot sensor, leaves areas behind the robot visibly `UNKNOWN` (great for Demo Q3!), and 15–19 rays are fast, readable on screen, and still catch narrow obstacles.
 2. **(Lec 2 Slide 38) How do we cast rays against `TrueWorld` and add range noise?**
-   - **Answer:** Analytic ray-vs-segment / ray-vs-AABB intersection (exact continuous distance $d_{\text{true}} \in [0, R_{\max}]$) against all true walls and hidden obstacles. If a ray hits at $d_{\text{true}} < R_{\max}$, return $\tilde{d} = \text{clip}(d_{\text{true}} + \mathcal{N}(0, \sigma_r^2),\; 0.05,\; R_{\max})$ with `hit = True`; otherwise return `R_max` with `hit = False`.
-3. **(Lec 5 Slide 17 & Demo Q3) How does log-odds occupancy grid updating work, and which cells become Free, Occupied, or stay Unknown?**
-   - **Answer:** Each grid cell $(i, j)$ stores log-odds $L_{i,j} = \log\frac{p_{i,j}}{1 - p_{i,j}}$, initialized to $L_0 = 0$ ($p = 0.50 \Rightarrow$ **`UNKNOWN`**), while known building walls are locked to `L_wall = +5.0` ($p \approx 0.993 \Rightarrow$ **`OCCUPIED`**).
+   - **Answer:** Analytic ray-vs-segment / ray-vs-AABB intersection (exact continuous distance $d_{\text{true}} \in [0, R_{\max}]$) against all true walls and hidden obstacles. If a ray hits at $d_{\text{true}} < R_{\max}$, return $\tilde{d} = \text{clip}(d_{\text{true}} + \mathcal{N}(0, \sigma_r^2),\; 0.05,\; R_{\max})$ with `is_hit = True`; otherwise return `R_max` with `is_hit = False`.
+3. **(Lec 5 Slide 17 & Demo Q3) How does occupancy grid updating work, and which cells become Free, Occupied, or stay Unknown?**
+   - **v1 Simple Baseline (Start here, matches `capstone-revised.pdf`):** Store one `0/1/2` array (`0 = UNKNOWN`, `1 = FREE`, `2 = OCCUPIED`, known walls locked `2`). Walk half-cell footsteps (`0.10 m`) along each beam from `est_pose` to mark pass-through cells `FREE` and hit endpoint `OCCUPIED` (max-range miss marks tip `FREE`).
+   - **Optional Upgrade (Log-odds + Bresenham, only if time allows):** Each grid cell $(i, j)$ stores log-odds $L_{i,j} = \log\frac{p_{i,j}}{1 - p_{i,j}}$, initialized to $L_0 = 0$ ($p = 0.50 \Rightarrow$ **`UNKNOWN`**), while known building walls are locked to `L_wall = +5.0` ($p \approx 0.993 \Rightarrow$ **`OCCUPIED`**).
    - For each ray cast from the robot's **estimated pose** $(\hat{x}, \hat{y}, \hat{\theta})$ at beam angle $\hat{\theta} + \alpha_k$ out to measured distance $\tilde{d}_k$:
      - Trace grid cells from the robot cell to the endpoint cell using **Bresenham's line algorithm** (written manually from scratch!).
      - Every cell **strictly before** the endpoint was passed through by the beam → **decrease** log-odds: $L_{i,j} \leftarrow \text{clip}(L_{i,j} + l_{\text{free}},\; L_{\min},\; L_{\max})$ (e.g., $l_{\text{free}} = -0.4$).
-     - If `hit == True`, the **endpoint cell** blocked the beam → **increase** log-odds: $L_{i,j} \leftarrow \text{clip}(L_{i,j} + l_{\text{occ}},\; L_{\min},\; L_{\max})$ (e.g., $l_{\text{occ}} = +0.85$).
-     - If `hit == False` (max range reached with no hit), all cells along the ray get $l_{\text{free}}$ and **no** occupied cell is marked at the end!
+     - If `is_hit == True`, the **endpoint cell** blocked the beam → **increase** log-odds: $L_{i,j} \leftarrow \text{clip}(L_{i,j} + l_{\text{occ}},\; L_{\min},\; L_{\max})$ (e.g., $l_{\text{occ}} = +0.85$).
+     - If `is_hit == False` (max range reached with no hit), all cells along the ray get $l_{\text{free}}$ and **no** occupied cell is marked at the end!
    - Probability is $OC_{i,j} = \frac{1}{1 + e^{-L_{i,j}}}$. Three discrete states for display & planning:
      - `FREE`: $OC_{i,j} < 0.35$
      - `OCCUPIED`: $OC_{i,j} > 0.65$
@@ -274,22 +277,23 @@ capstone-robot/
 3. **(Demo Q4) What happens when NO path exists (blocked corridor, or robot starts inside inflated margin)?**
    - **Answer:**
      - **Edge case 1 (Robot slightly inside inflated C-space due to drift):** Allow the planner to escape from the robot's current cell into adjacent free cells (or temporarily relax inflation by 1 cell only at the start cell) so slight drift doesn't falsely freeze the robot.
-     - **Edge case 2 (Genuinely no collision-free path on the belief grid):** Queue/open-set empties without reaching `start`/`goal` → planner returns `None`. The robot **stops safely (`WheelCmd(0, 0)`)**, transitions state to `NO_PATH_FOUND`, and displays a clear red banner on the HUD explaining why no path exists on its current map!
+     - **Edge case 2 (Genuinely no collision-free path on the belief grid):** Queue/open-set empties without reaching `start`/`goal` → planner returns `None`. The robot **stops safely (`WheelCommand(0, 0)`)**, transitions state to `NO_PATH_FOUND`, and displays a clear red banner on the HUD explaining why no path exists on its current map!
 4. **(Brief R4) When should the robot replan?**
    - **Answer:** On every tick after `OccupancyGrid.update(scan)`:
      - Check whether **any remaining cell** along the current planned path is now blocked in the C-space planning grid (newly discovered obstacle!).
      - Also replan if the robot has no path yet, or if its estimated pose drifted more than `0.6 m` off the current path.
      - **Efficiency:** Only replan when triggered (plus optional periodic throttle, e.g., max every `0.25 s`) so the simulation stays smooth at 60 FPS!
-5. **(Lec 4 + Lec 6) How does the Lookahead Controller turn discrete grid cells into smooth `(v, ω)` → wheel speeds `(φ̇_L, φ̇_R)`?**
-   - **Answer:**
+5. **(Lec 4 + Lec 6) How does the `Controller` (`C6`) turn discrete grid cells into `(v, ω)` → wheel speeds `(φ̇_L, φ̇_R)`?**
+   - **Answer:** Just like `C4 Planner`, we put path-following behind a small `C6 Controller` ABC (`ControllerMode`: `SPIN_AND_GO` vs. `LOOKAHEAD`). Neither algorithm comes directly from Lectures 1–8; both are simple practical glue bridging the Lecture 6 grid path to Lecture 4 Inverse Kinematics (DWA from Lec 6 Slide 45 is intentionally skipped for our 1-week scope because arc simulation and weight tuning add unnecessary complexity).
      1. Convert path cells to world-metre waypoints (`cell_to_world_center`).
-     2. Pick the first waypoint along the remaining path at distance $\ge L_{\text{lookahead}}$ (e.g., `0.40 m`) from `est_pose` (or the final goal if closer).
-     3. Compute desired heading $\theta_{\text{des}} = \text{atan2}(y_w - \hat{y}, x_w - \hat{x})$ and wrapped heading error $e_\theta = \text{wrap}(\theta_{\text{des}} - \hat{\theta}) \in [-\pi, \pi]$.
-     4. **Turn-then-drive / smooth proportional law:**
+     2. **Mode 1 (`SpinAndGoController`, Default / Simplest first):** Aim directly at the **next cell center** along the path (advance when close). Easiest to write (~10 lines), hugs cell centers, and never cuts corners.
+     3. **Mode 2 (`LookaheadController`, Optional Upgrade):** Pick the first waypoint along the remaining path at distance $\ge L_{\text{lookahead}}$ (e.g., `0.40 m`) from `est_pose` (or the final goal if closer) for smoother curved turns around 90° corners.
+     4. Compute desired heading $\theta_{\text{des}} = \text{atan2}(y_w - \hat{y}, x_w - \hat{x})$ and wrapped heading error $e_\theta = \text{wrap}(\theta_{\text{des}} - \hat{\theta}) \in [-\pi, \pi]$.
+     5. **Turn-then-drive / smooth proportional law:**
         - If $|e_\theta| > 45^\circ$: rotate in place ($v = 0$, $\omega = \text{clip}(k_\omega e_\theta, -\omega_{\max}, \omega_{\max})$), which prevents wide arcs that clip doorways!
         - Else: $v = v_{\max} \cdot \cos(e_\theta) \cdot \min(1, \frac{d_{\text{goal}}}{0.5})$ and $\omega = \text{clip}(k_\omega e_\theta, -\omega_{\max}, \omega_{\max})$.
-     5. Pass $(v, \omega)$ into `DifferentialDriveModel.inverse_kinematics(v, ω)` → `WheelCmd(wl, wr)`.
-     6. Goal reached when $\|\mathbf{p}_{\text{est}} - \mathbf{p}_{\text{goal}}\| < 0.25\text{ m}$ → command `WheelCmd(0, 0)`, status = `GOAL_REACHED`!
+     6. Pass $(v, \omega)$ into `DifferentialDriveModel.inverse_kinematics(v, ω)` → `WheelCommand(wl, wr)`.
+     7. Goal reached when $\|\mathbf{p}_{\text{est}} - \mathbf{p}_{\text{goal}}\| < 0.25\text{ m}$ → command `WheelCommand(0, 0)`, status = `GOAL_REACHED`!
 
 #### Step-by-Step Tasks (Phase 4)
 - **Person B (`src/planning/wavefront.py`, `src/planning/astar.py`, `src/ui/controls.py`):**
@@ -303,7 +307,7 @@ capstone-robot/
     - `R`: Reset same seed · `N`: Random new seed · `1/2/3`: Noise presets (`LOW / MED / HIGH`)
     - `P`: Toggle Planner (`Wavefront` ↔ `A*`) · `I`: Toggle C-space inflation overlay · `F`: Load curated **Failure Demo Seed**
 - **Person A (`src/motion/controller.py` + Swap-Test `tests/test_planners.py`):**
-  - [ ] (`A6`) Implement `WaypointController` (lookahead selection + turn-in-place / proportional `(v, ω)` + `A1` IK call + goal arrival check; confirmed against `C3`/`C4` at `CONV 3`).
+  - [ ] (`A6`) Implement `SpinAndGoController` (Mode 1 default) first behind `C6 Controller` ABC, then `LookaheadController` (Mode 2 optional upgrade), both reusing `A1` IK and goal arrival check (confirmed against `C3`/`C4` at `CONV 3`).
   - [ ] (Swap-Test) Test Wavefront & A\* on open grids, U-shaped traps, narrow doorways, and sealed-off no-path grids.
 - **Both (`S1`: `src/agent/robot_agent.py`, `src/engine/simulation.py`, `main.py`):**
   - [ ] Wire `RobotAgent` (replan trigger + belief updates) and `SimulationEngine.tick(dt)` strictly honoring the 4-stage Sense → Estimate/Map → Plan → Act tick and emitting `C5 SimSnapshot`.
@@ -336,7 +340,7 @@ capstone-robot/
 | | **B3** | Sim Part 2a: Pygame Split-View Renderer (`ui/renderer.py`) | **Person B** | **Sim UI** | `C0`, `C5` *(mock)* |
 | **Wave 2** | **A4** | Sim Part 1b: `TrueWorld` physics + collision (`world/true_world.py`, `C2`) | **Person A** | **R1 + Sim World** | `A1`, `A2` |
 | *(parallel)* | **A5** | Odometry Estimator (`motion/odometry.py`, reuses `A1`) | **Person A** | **R2** · Lec 4 | `A1`, `A3` |
-| | **A6** | Waypoint Controller (`motion/controller.py`, uses `A1` + `C4`) | **Person A** | **R1+R4** · Lec 4, 6 | `A1`, `C4` *(mock)* |
+| | **A6** | Path Controller (`motion/controller.py`, `C6`: SpinAndGo + Lookahead, uses `A1` + `C4`) | **Person A** | **R1+R4** · Lec 4, 6 | `A1`, `C4` *(mock)* |
 | | **B4** | C-Space Obstacle Inflation (`perception/occupancy_grid.py`, `C3`) | **Person B** | **R3+R4** · Lec 6 | `B2` |
 | | **B5** | Wavefront (Mode 1) + A\* (Mode 2) (`planning/wavefront.py`, `astar.py`) | **Person B** | **R4** · Lec 6 | `B4`, `C4` |
 | | **B6** | Sim Part 2b: Live Drag Goal `G` + Hotkeys (`ui/controls.py`) | **Person B** | **Sim UI** | `B3`, `C5` *(mock)* |
@@ -346,9 +350,9 @@ capstone-robot/
 ### Where Person A & Person B Must Talk (`CONV 1`–`CONV 5`)
 | Checkpoint | When | Exact Things to Confirm Together | What It Unlocks |
 | :--- | :--- | :--- | :--- |
-| **`CONV 1` Lock Contracts** | Day 1 AM (60 min) | Math Y-up `Pose`, exact `C0–C5` fields, `BuildingMap` schema, `[OPEN]` numeric defaults (`R, r, l, res_m, FOV, noise`), zero-conflict folder rules. | 100% parallel Wave 1 (`A1–A3` and `B1–B3`). |
-| **`CONV 2` World ↔ Sensor (`C2`)** | Day 2 Midday (15 min) | `Rect(x, y, w, h)` origin corner, known walls vs. hidden obstacles, 1-room ray hit sanity check. | Real `TrueWorld` replaces B's dummy rects in `RangeSensor` & `OccupancyGrid`. |
-| **`CONV 3` Grid/Plan ↔ Ctrl (`C3`/`C4`)** | Day 2 Evening (15 min) | `Cell(row, col)` axis order, `cell_to_world_center()` math, `start -> goal` path order, `None` (`NO_PATH`) & inflated start-cell escape rule. | Real Wavefront/A\* replaces A's dummy path in `WaypointController`. |
+| **`CONV 1` Lock Contracts** | Day 1 AM (60 min) | Math Y-up `Pose`, exact `C0–C6` fields, `BuildingMap` schema, `[OPEN]` numeric defaults (`R, r, l, res_m, FOV, noise`), zero-conflict folder rules. | 100% parallel Wave 1 (`A1–A3` and `B1–B3`). |
+| **`CONV 2` World ↔ Sensor (`C2`)** | Day 2 Midday (15 min) | `Rectangle(x_m, y_m, width_m, height_m)` origin corner, known walls vs. hidden obstacles, 1-room ray hit sanity check. | Real `TrueWorld` replaces B's dummy rectangles in `RangeSensor` & `OccupancyGrid`. |
+| **`CONV 3` Grid/Plan ↔ Ctrl (`C3`/`C4`/`C6`)** | Day 2 Evening (15 min) | `Cell(row, col)` axis order, `cell_to_world_center()` math, `start -> goal` path order, `None` (`NO_PATH`) & inflated start-cell escape rule. | Real Wavefront/A\* replaces A's dummy path in `Controller` (`SpinAndGo` / `Lookahead`). |
 | **`CONV 4` Snapshot & Drag `G` (`C5`)** | Day 3 Evening (20 min) | Exact `SimSnapshot` fields (3-state enum, C-space overlay, trails, drift HUD), dropping `G` in known wall vs. hidden obstacle, hotkeys. | Shared `S1` end-to-end integration. |
 | **`CONV 5` Swap-Test & Rehearsal** | Day 6–7 (30 min) | Swap-test PRs pass (`A` tests R3/R4; `B` tests R1/R2), lock curated Failure Seed (`F`), reversed whiteboard rehearsal. | 10-minute TA live demo readiness. |
 
@@ -363,7 +367,7 @@ capstone-robot/
 
 | TA Question | Ready Answer (Ground Truth in Our Code) |
 |---|---|
-| **1. Walk through one tick (`Sense → Map → Plan → Act`)** | Pause (`Space`), hit `S` (1-tick step), and point directly to `SimulationEngine.tick(dt)` + Diagram 1: `RangeSensor`/`EncoderSensor` → `RobotAgent.update_belief()` → `Planner.plan()` (on trigger) → `WaypointController` → `IK` → `TrueWorld.step_robot()`. |
+| **1. Walk through one tick (`Sense → Map → Plan → Act`)** | Pause (`Space`), hit `S` (1-tick step), and point directly to `SimulationEngine.tick(dt)` + Diagram 1: `RangeSensor`/`EncoderSensor` → `RobotAgent.update_belief()` → `Planner.plan()` (on trigger) → `Controller` (`SpinAndGo` / `Lookahead`) → `IK` → `TrueWorld.step_robot()`. |
 | **2. Write FK on the board. Equal vs. opposite wheel speeds?** | $v = \frac{r}{2}(\dot{\varphi}_R+\dot{\varphi}_L)$, $\omega = \frac{r}{2l}(\dot{\varphi}_R-\dot{\varphi}_L)$, $\dot{x}=v\cos\theta$, $\dot{y}=v\sin\theta$, $\dot{\theta}=\omega$. Equal $\Rightarrow \omega=0$ straight line (ICR at $\infty$). Opposite $\Rightarrow v=0$ spin in place (ICR at center). |
 | **3. Why does estimated pose drift, and what makes it drift faster?** | Open-loop integration accumulates every tick's random Gaussian + systematic encoder error; small heading errors rotate all subsequent forward travel. Faster drift from: higher $\sigma_{\text{rel}}$, stronger bias $b_L \neq b_R$, frequent turns, collision wheel slip, or narrower axle $2l$. |
 | **4. Point to a FREE cell & UNKNOWN cells: why?** | FREE: sensor rays passed through that cell without hitting, lowering log-odds below `0.35`. UNKNOWN: cells behind obstacles (occluded), beyond max range `3.5 m`, or outside the sensor's FOV, so never intersected by a ray (`OC ≈ 0.50`). |

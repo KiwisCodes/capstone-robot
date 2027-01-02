@@ -71,12 +71,12 @@
   <div class="frame">
     <p class="eyebrow">UML Class Diagram (1/2) · Robot Belief &amp; Control · No TrueWorld Reference</p>
     <h1>Robot Brain, Mapping &amp; Planning Classes</h1>
-    <p class="subtitle">RobotAgent composes Person A's odometry/controller and Person B's occupancy grid while aggregating the shared Planner ABC (C4).</p>
+    <p class="subtitle">RobotAgent composes Person A's odometry and swappable Controller ABC (C6), Person B's occupancy grid, and aggregates the shared Planner ABC (C4).</p>
 
     <div class="diagram-container">
-      <svg viewBox="0 0 960 612" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="uml-robot-title uml-robot-desc">
+      <svg viewBox="0 0 1120 700" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="uml-robot-title uml-robot-desc">
         <title id="uml-robot-title">UML Class Diagram (1/2): Robot Brain and Planning Classes</title>
-        <desc id="uml-robot-desc">UML class diagram showing RobotAgent composing EncoderOdometry, WaypointController, and OccupancyGrid, aggregating the abstract Planner contract C4 implemented by WavefrontPlanner and AStarPlanner, with zero reference to TrueWorld.</desc>
+        <desc id="uml-robot-desc">UML class diagram showing RobotAgent composing EncoderOdometry, abstract Controller C6 (realized by SpinAndGoController default Mode 1 and LookaheadController Mode 2), and OccupancyGrid, aggregating abstract Planner C4 (realized by WavefrontPlanner and AStarPlanner), with zero reference to TrueWorld.</desc>
         <defs>
           <marker id="uml-inherit" markerWidth="12" markerHeight="10" refX="11" refY="5" orient="auto">
             <polygon points="0 0, 11 5, 0 10" fill="#FAF8F4" stroke="#1B1F3B" stroke-width="1.2"/>
@@ -100,59 +100,71 @@
 
         <rect width="100%" height="100%" fill="#FAF8F4"/>
 
-        <!-- RELATIONSHIPS (painted BEFORE boxes; 7 total, zero crossings) -->
+        <!-- RELATIONSHIPS (painted BEFORE boxes; 9 total, zero crossings) -->
 
         <!-- 1. RobotAgent ◆─── EncoderOdometry (Composition, horizontal y=92) -->
-        <line x1="364" y1="92" x2="280" y2="92"
+        <line x1="352" y1="92" x2="280" y2="92"
               stroke="#1B1F3B" stroke-width="1.3" marker-start="url(#uml-comp)"/>
-        <rect x="340" y="70" width="16" height="14" rx="2" fill="#FAF8F4"/>
-        <text x="348" y="80" fill="#545D82" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">1</text>
+        <rect x="328" y="70" width="16" height="14" rx="2" fill="#FAF8F4"/>
+        <text x="336" y="80" fill="#545D82" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">1</text>
         <rect x="288" y="70" width="16" height="14" rx="2" fill="#FAF8F4"/>
         <text x="296" y="80" fill="#545D82" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">1</text>
 
-        <!-- 2. RobotAgent ◆─── WaypointController (Composition, horizontal y=92) -->
-        <line x1="604" y1="92" x2="688" y2="92"
+        <!-- 2. RobotAgent ◆─── Controller (Composition, horizontal y=92) -->
+        <line x1="592" y1="92" x2="664" y2="92"
               stroke="#1B1F3B" stroke-width="1.3" marker-start="url(#uml-comp)"/>
-        <rect x="612" y="70" width="16" height="14" rx="2" fill="#FAF8F4"/>
-        <text x="620" y="80" fill="#545D82" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">1</text>
-        <rect x="664" y="70" width="16" height="14" rx="2" fill="#FAF8F4"/>
-        <text x="672" y="80" fill="#545D82" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">1</text>
+        <rect x="600" y="70" width="16" height="14" rx="2" fill="#FAF8F4"/>
+        <text x="608" y="80" fill="#545D82" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">1</text>
+        <rect x="640" y="70" width="16" height="14" rx="2" fill="#FAF8F4"/>
+        <text x="648" y="80" fill="#545D82" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">1</text>
 
-        <!-- 3. RobotAgent ◆─── OccupancyGrid (Composition, L-elbow from bottom-left x=444) -->
-        <path d="M 444,172 V 276 Q 444,284 436,284 H 280"
+        <!-- 3. RobotAgent ◆─── OccupancyGrid (Composition, L-elbow from bottom-left x=432) -->
+        <path d="M 432,172 V 302 Q 432,310 424,310 H 280"
               fill="none" stroke="#1B1F3B" stroke-width="1.3" marker-start="url(#uml-comp)"/>
-        <rect x="420" y="180" width="16" height="14" rx="2" fill="#FAF8F4"/>
-        <text x="428" y="190" fill="#545D82" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">1</text>
-        <rect x="288" y="262" width="16" height="14" rx="2" fill="#FAF8F4"/>
-        <text x="296" y="272" fill="#545D82" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">1</text>
+        <rect x="408" y="180" width="16" height="14" rx="2" fill="#FAF8F4"/>
+        <text x="416" y="190" fill="#545D82" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">1</text>
+        <rect x="288" y="288" width="16" height="14" rx="2" fill="#FAF8F4"/>
+        <text x="296" y="298" fill="#545D82" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">1</text>
 
-        <!-- 4. RobotAgent ◇─── Planner (Aggregation, L-elbow from bottom-right x=524) -->
-        <path d="M 524,172 V 276 Q 524,284 532,284 H 688"
+        <!-- 4. RobotAgent ◇─── Planner (Aggregation, L-elbow from bottom-right x=512) -->
+        <path d="M 512,172 V 392 Q 512,400 520,400 H 664"
               fill="none" stroke="#1B1F3B" stroke-width="1.3" marker-start="url(#uml-agg)"/>
-        <rect x="532" y="180" width="16" height="14" rx="2" fill="#FAF8F4"/>
-        <text x="540" y="190" fill="#545D82" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">1</text>
-        <rect x="664" y="262" width="16" height="14" rx="2" fill="#FAF8F4"/>
-        <text x="672" y="272" fill="#545D82" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">1</text>
+        <rect x="520" y="180" width="16" height="14" rx="2" fill="#FAF8F4"/>
+        <text x="528" y="190" fill="#545D82" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">1</text>
+        <rect x="640" y="406" width="16" height="14" rx="2" fill="#FAF8F4"/>
+        <text x="648" y="416" fill="#545D82" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">1</text>
 
-        <!-- 5. WaypointController - - -> Planner (Dependency: C4 Path / CONV 3, straight vertical x=806) -->
-        <line x1="806" y1="148" x2="806" y2="240"
-              stroke="#0A736E" stroke-width="1.2" stroke-dasharray="4,3" marker-end="url(#uml-open-link)"/>
-        <rect x="814" y="186" width="88" height="14" rx="2" fill="#FAF8F4"/>
-        <text x="858" y="196" fill="#0A736E" font-size="8" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">C4 · CONV 3</text>
+        <!-- 5. Controller - - -> Planner (Dependency: C4 Path / CONV 3, routed down x=636) -->
+        <path d="M 664,114 H 644 Q 636,114 636,122 V 368 Q 636,376 644,376 H 664"
+              fill="none" stroke="#0A736E" stroke-width="1.2" stroke-dasharray="4,3" marker-end="url(#uml-open-link)"/>
+        <rect x="536" y="232" width="90" height="14" rx="2" fill="#FAF8F4"/>
+        <text x="581" y="242" fill="#0A736E" font-size="8" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">C4 · CONV 3</text>
 
-        <!-- 6. WavefrontPlanner ───▷ Planner (Inheritance: ACCENT group #2, elbow) -->
-        <path d="M 544,404 V 368 Q 544,360 552,360 H 752 Q 760,360 760,352 V 320"
-              fill="none" stroke="#C4254E" stroke-width="1.4" marker-end="url(#uml-inherit-accent)"/>
-        <rect x="600" y="338" width="88" height="14" rx="2" fill="#FAF8F4"/>
-        <text x="644" y="348" fill="#C4254E" font-size="8" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">MODE 1 (BFS)</text>
+        <!-- 6. SpinAndGoController - - -▷ Controller (Realization, straight vertical x=764) -->
+        <line x1="764" y1="196" x2="764" y2="126"
+              stroke="#C4254E" stroke-width="1.4" stroke-dasharray="5,4" marker-end="url(#uml-inherit-accent)"/>
+        <rect x="676" y="150" width="80" height="14" rx="2" fill="#FAF8F4"/>
+        <text x="716" y="160" fill="#C4254E" font-size="7.5" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.05em">MODE 1 (DEF)</text>
 
-        <!-- 7. AStarPlanner ───▷ Planner (Inheritance: ACCENT group #2, straight vertical x=812) -->
-        <line x1="812" y1="404" x2="812" y2="320"
-              stroke="#C4254E" stroke-width="1.4" marker-end="url(#uml-inherit-accent)"/>
-        <rect x="820" y="354" width="80" height="14" rx="2" fill="#FAF8F4"/>
-        <text x="860" y="364" fill="#C4254E" font-size="8" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">MODE 2 (A*)</text>
+        <!-- 7. LookaheadController - - -▷ Controller (Realization, elbow up to bottom-right x=856) -->
+        <path d="M 984,196 V 166 Q 984,158 976,158 H 864 Q 856,158 856,150 V 126"
+              fill="none" stroke="#C4254E" stroke-width="1.4" stroke-dasharray="5,4" marker-end="url(#uml-inherit-accent)"/>
+        <rect x="896" y="136" width="80" height="14" rx="2" fill="#FAF8F4"/>
+        <text x="936" y="146" fill="#C4254E" font-size="7.5" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.05em">MODE 2 (UPG)</text>
 
-        <!-- CLASS BOXES (7 total: heights follow content) -->
+        <!-- 8. WavefrontPlanner - - -▷ Planner (Realization, elbow) -->
+        <path d="M 512,504 V 476 Q 512,468 520,468 H 716 Q 724,468 724,460 V 440"
+              fill="none" stroke="#C4254E" stroke-width="1.4" stroke-dasharray="5,4" marker-end="url(#uml-inherit-accent)"/>
+        <rect x="572" y="446" width="88" height="14" rx="2" fill="#FAF8F4"/>
+        <text x="616" y="456" fill="#C4254E" font-size="7.5" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">MODE 1 (BFS)</text>
+
+        <!-- 9. AStarPlanner - - -▷ Planner (Realization, straight vertical x=784) -->
+        <line x1="784" y1="504" x2="784" y2="440"
+              stroke="#C4254E" stroke-width="1.4" stroke-dasharray="5,4" marker-end="url(#uml-inherit-accent)"/>
+        <rect x="794" y="464" width="80" height="14" rx="2" fill="#FAF8F4"/>
+        <text x="834" y="474" fill="#C4254E" font-size="7.5" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">MODE 2 (A*)</text>
+
+        <!-- CLASS BOXES (9 total: heights follow content) -->
 
         <!-- Class 1: EncoderOdometry (Person A, R2) -->
         <rect x="40" y="32" width="240" height="116" rx="6" fill="#FAF8F4"/>
@@ -167,94 +179,113 @@
         <text x="52" y="138" fill="#1B1F3B" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">+ reset(start_pose): None</text>
 
         <!-- Class 2: RobotAgent (Shared) -->
-        <rect x="364" y="32" width="240" height="140" rx="6" fill="#FAF8F4"/>
-        <rect x="364" y="32" width="240" height="140" rx="6" fill="#FFFFFF" stroke="#1B1F3B" stroke-width="1.2"/>
-        <text x="484" y="46" fill="#545D82" font-size="7.5" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.12em">SHARED · NO WORLD REF</text>
-        <text x="484" y="60" fill="#1B1F3B" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">RobotAgent</text>
-        <line x1="364" y1="68" x2="604" y2="68" stroke="rgba(27,31,59,0.14)" stroke-width="1"/>
-        <text x="376" y="84" fill="#475278" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">- odom: EncoderOdometry</text>
-        <text x="376" y="98" fill="#475278" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">- grid: OccupancyGrid</text>
-        <text x="376" y="112" fill="#475278" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">- planner: Planner (C4)</text>
-        <text x="376" y="126" fill="#475278" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">- ctrl: WaypointController</text>
-        <line x1="364" y1="134" x2="604" y2="134" stroke="rgba(27,31,59,0.14)" stroke-width="1"/>
-        <text x="376" y="150" fill="#1B1F3B" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">+ step(enc, scan, dt): WheelCmd</text>
-        <text x="376" y="164" fill="#1B1F3B" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">+ set_goal(xy): None</text>
+        <rect x="352" y="32" width="240" height="140" rx="6" fill="#FAF8F4"/>
+        <rect x="352" y="32" width="240" height="140" rx="6" fill="#FFFFFF" stroke="#1B1F3B" stroke-width="1.2"/>
+        <text x="472" y="46" fill="#545D82" font-size="7.5" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.12em">SHARED · NO WORLD REF</text>
+        <text x="472" y="60" fill="#1B1F3B" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">RobotAgent</text>
+        <line x1="352" y1="68" x2="592" y2="68" stroke="rgba(27,31,59,0.14)" stroke-width="1"/>
+        <text x="364" y="84" fill="#475278" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">- odom: EncoderOdometry</text>
+        <text x="364" y="98" fill="#475278" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">- grid: OccupancyGrid</text>
+        <text x="364" y="112" fill="#475278" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">- planner: Planner (C4)</text>
+        <text x="364" y="126" fill="#475278" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">- ctrl: Controller (C6)</text>
+        <line x1="352" y1="134" x2="592" y2="134" stroke="rgba(27,31,59,0.14)" stroke-width="1"/>
+        <text x="364" y="150" fill="#1B1F3B" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">+ step(enc, scan, dt): WheelCommand</text>
+        <text x="364" y="164" fill="#1B1F3B" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">+ set_goal(xy): None</text>
 
-        <!-- Class 3: WaypointController (Person A, R1+R4) -->
-        <rect x="688" y="32" width="236" height="116" rx="6" fill="#FAF8F4"/>
-        <rect x="688" y="32" width="236" height="116" rx="6" fill="#FFFFFF" stroke="#1B1F3B" stroke-width="1.1"/>
-        <text x="806" y="46" fill="#0A736E" font-size="7.5" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.12em">PERSON A · R1+R4</text>
-        <text x="806" y="60" fill="#1B1F3B" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">WaypointController</text>
-        <line x1="688" y1="68" x2="924" y2="68" stroke="rgba(27,31,59,0.14)" stroke-width="1"/>
-        <text x="700" y="84" fill="#475278" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">- kin: DiffDriveModel (C1)</text>
-        <text x="700" y="98" fill="#475278" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">- lookahead_m: float</text>
-        <line x1="688" y1="108" x2="924" y2="108" stroke="rgba(27,31,59,0.14)" stroke-width="1"/>
-        <text x="700" y="124" fill="#1B1F3B" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">+ compute(pose, path): WheelCmd</text>
-        <text x="700" y="138" fill="#1B1F3B" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">+ goal_reached(pose, g): bool</text>
+        <!-- Class 3: Controller (Abstract: FOCAL CONTRACT C6) -->
+        <rect x="664" y="32" width="240" height="94" rx="6" fill="#FAF8F4"/>
+        <rect x="664" y="32" width="240" height="94" rx="6" fill="rgba(196,37,78,0.08)" stroke="#C4254E" stroke-width="1.5"/>
+        <text x="784" y="48" fill="#C4254E" font-size="8" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.10em">«abstract» · SHARED (C6)</text>
+        <text x="784" y="64" fill="#1B1F3B" font-size="12" font-weight="600" font-style="italic" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Controller</text>
+        <line x1="664" y1="74" x2="904" y2="74" stroke="rgba(196,37,78,0.28)" stroke-width="1"/>
+        <text x="676" y="94" fill="#1B1F3B" font-size="8.8" font-family="'Geist Mono', ui-monospace, monospace">+ compute(pose, path): WheelCommand</text>
+        <text x="676" y="110" fill="#1B1F3B" font-size="8.8" font-family="'Geist Mono', ui-monospace, monospace">+ goal_reached(pose, g): bool</text>
+
+        <!-- Class 3a: SpinAndGoController (Person A, Mode 1 Default) -->
+        <rect x="664" y="196" width="200" height="94" rx="6" fill="#FAF8F4"/>
+        <rect x="664" y="196" width="200" height="94" rx="6" fill="#FFFFFF" stroke="#1B1F3B" stroke-width="1.1"/>
+        <text x="764" y="210" fill="#0A736E" font-size="7.2" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.10em">PERSON A · MODE 1 (DEFAULT)</text>
+        <text x="764" y="224" fill="#1B1F3B" font-size="11.5" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">SpinAndGoController</text>
+        <line x1="664" y1="232" x2="864" y2="232" stroke="rgba(27,31,59,0.14)" stroke-width="1"/>
+        <text x="676" y="248" fill="#475278" font-size="8.5" font-family="'Geist Mono', ui-monospace, monospace">- kin: DiffDriveModel (C1)</text>
+        <text x="676" y="261" fill="#475278" font-size="8.5" font-family="'Geist Mono', ui-monospace, monospace">- cell_tol_m: float</text>
+        <line x1="664" y1="269" x2="864" y2="269" stroke="rgba(27,31,59,0.14)" stroke-width="1"/>
+        <text x="676" y="283" fill="#1B1F3B" font-size="8.5" font-family="'Geist Mono', ui-monospace, monospace">+ compute(pose, path)</text>
+
+        <!-- Class 3b: LookaheadController (Person A, Mode 2 Upgrade) -->
+        <rect x="884" y="196" width="200" height="94" rx="6" fill="#FAF8F4"/>
+        <rect x="884" y="196" width="200" height="94" rx="6" fill="#FFFFFF" stroke="#1B1F3B" stroke-width="1.1"/>
+        <text x="984" y="210" fill="#0A736E" font-size="7.2" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.10em">PERSON A · MODE 2 (UPGRADE)</text>
+        <text x="984" y="224" fill="#1B1F3B" font-size="11.5" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">LookaheadController</text>
+        <line x1="884" y1="232" x2="1084" y2="232" stroke="rgba(27,31,59,0.14)" stroke-width="1"/>
+        <text x="896" y="248" fill="#475278" font-size="8.5" font-family="'Geist Mono', ui-monospace, monospace">- kin: DiffDriveModel (C1)</text>
+        <text x="896" y="261" fill="#475278" font-size="8.5" font-family="'Geist Mono', ui-monospace, monospace">- lookahead_m: float</text>
+        <line x1="884" y1="269" x2="1084" y2="269" stroke="rgba(27,31,59,0.14)" stroke-width="1"/>
+        <text x="896" y="283" fill="#1B1F3B" font-size="8.5" font-family="'Geist Mono', ui-monospace, monospace">+ compute(pose, path)</text>
 
         <!-- Class 4: OccupancyGrid (Person B, R3) -->
-        <rect x="40" y="224" width="240" height="124" rx="6" fill="#FAF8F4"/>
-        <rect x="40" y="224" width="240" height="124" rx="6" fill="#FFFFFF" stroke="#1B1F3B" stroke-width="1.1"/>
-        <text x="160" y="238" fill="#545D82" font-size="7.5" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.12em">PERSON B · R3 · C3</text>
-        <text x="160" y="252" fill="#1B1F3B" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">OccupancyGrid</text>
-        <line x1="40" y1="260" x2="280" y2="260" stroke="rgba(27,31,59,0.14)" stroke-width="1"/>
-        <text x="52" y="276" fill="#475278" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">- log_odds: ndarray[float32]</text>
-        <text x="52" y="290" fill="#475278" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">+ res_m: float</text>
-        <line x1="40" y1="300" x2="280" y2="300" stroke="rgba(27,31,59,0.14)" stroke-width="1"/>
-        <text x="52" y="316" fill="#1B1F3B" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">+ update_scan(est_pose, scan)</text>
-        <text x="52" y="330" fill="#1B1F3B" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">+ cspace_mask(r_m): ndarray</text>
+        <rect x="40" y="248" width="240" height="124" rx="6" fill="#FAF8F4"/>
+        <rect x="40" y="248" width="240" height="124" rx="6" fill="#FFFFFF" stroke="#1B1F3B" stroke-width="1.1"/>
+        <text x="160" y="262" fill="#545D82" font-size="7.5" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.12em">PERSON B · R3 · C3</text>
+        <text x="160" y="276" fill="#1B1F3B" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">OccupancyGrid</text>
+        <line x1="40" y1="284" x2="280" y2="284" stroke="rgba(27,31,59,0.14)" stroke-width="1"/>
+        <text x="52" y="300" fill="#475278" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">- log_odds: ndarray[float32]</text>
+        <text x="52" y="314" fill="#475278" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">+ res_m: float</text>
+        <line x1="40" y1="324" x2="280" y2="324" stroke="rgba(27,31,59,0.14)" stroke-width="1"/>
+        <text x="52" y="340" fill="#1B1F3B" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">+ update_scan(est_pose, scan)</text>
+        <text x="52" y="354" fill="#1B1F3B" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">+ cspace_mask(r_m): ndarray</text>
 
-        <!-- Class 5: Planner (Abstract: FOCAL ACCENT #1, Shared C4, 2 compartments) -->
-        <rect x="688" y="240" width="236" height="80" rx="6" fill="#FAF8F4"/>
-        <rect x="688" y="240" width="236" height="80" rx="6" fill="rgba(196,37,78,0.08)" stroke="#C4254E" stroke-width="1.5"/>
-        <text x="806" y="256" fill="#C4254E" font-size="8" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.10em">«abstract» · SHARED (C4)</text>
-        <text x="806" y="272" fill="#1B1F3B" font-size="12" font-weight="600" font-style="italic" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Planner</text>
-        <line x1="688" y1="282" x2="924" y2="282" stroke="rgba(196,37,78,0.28)" stroke-width="1"/>
-        <text x="700" y="304" fill="#1B1F3B" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">+ plan(mask, s, g): Path|None</text>
+        <!-- Class 5: Planner (Abstract: FOCAL CONTRACT C4, 2 compartments) -->
+        <rect x="664" y="360" width="240" height="80" rx="6" fill="#FAF8F4"/>
+        <rect x="664" y="360" width="240" height="80" rx="6" fill="rgba(196,37,78,0.08)" stroke="#C4254E" stroke-width="1.5"/>
+        <text x="784" y="376" fill="#C4254E" font-size="8" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.10em">«abstract» · SHARED (C4)</text>
+        <text x="784" y="392" fill="#1B1F3B" font-size="12" font-weight="600" font-style="italic" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Planner</text>
+        <line x1="664" y1="402" x2="904" y2="402" stroke="rgba(196,37,78,0.28)" stroke-width="1"/>
+        <text x="676" y="424" fill="#1B1F3B" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">+ plan(mask, s, g): Path|None</text>
 
         <!-- Class 6: WavefrontPlanner (Person B, Mode 1) -->
-        <rect x="432" y="404" width="224" height="84" rx="6" fill="#FAF8F4"/>
-        <rect x="432" y="404" width="224" height="84" rx="6" fill="#FFFFFF" stroke="#1B1F3B" stroke-width="1.1"/>
-        <text x="544" y="418" fill="#545D82" font-size="7.5" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.12em">PERSON B · R4 MODE 1</text>
-        <text x="544" y="432" fill="#1B1F3B" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">WavefrontPlanner</text>
-        <line x1="432" y1="442" x2="656" y2="442" stroke="rgba(27,31,59,0.14)" stroke-width="1"/>
-        <text x="444" y="460" fill="#1B1F3B" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">+ plan(mask, s, g): Path|None</text>
-        <text x="444" y="476" fill="#475278" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">+ distance_field(): ndarray</text>
+        <rect x="400" y="504" width="224" height="84" rx="6" fill="#FAF8F4"/>
+        <rect x="400" y="504" width="224" height="84" rx="6" fill="#FFFFFF" stroke="#1B1F3B" stroke-width="1.1"/>
+        <text x="512" y="518" fill="#545D82" font-size="7.5" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.12em">PERSON B · R4 MODE 1</text>
+        <text x="512" y="532" fill="#1B1F3B" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">WavefrontPlanner</text>
+        <line x1="400" y1="542" x2="624" y2="542" stroke="rgba(27,31,59,0.14)" stroke-width="1"/>
+        <text x="412" y="560" fill="#1B1F3B" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">+ plan(mask, s, g): Path|None</text>
+        <text x="412" y="576" fill="#475278" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">+ distance_field(): ndarray</text>
 
         <!-- Class 7: AStarPlanner (Person B, Mode 2) -->
-        <rect x="696" y="404" width="228" height="84" rx="6" fill="#FAF8F4"/>
-        <rect x="696" y="404" width="228" height="84" rx="6" fill="#FFFFFF" stroke="#1B1F3B" stroke-width="1.1"/>
-        <text x="810" y="418" fill="#545D82" font-size="7.5" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.12em">PERSON B · R4 MODE 2</text>
-        <text x="810" y="432" fill="#1B1F3B" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">AStarPlanner</text>
-        <line x1="696" y1="442" x2="924" y2="442" stroke="rgba(27,31,59,0.14)" stroke-width="1"/>
-        <text x="708" y="460" fill="#1B1F3B" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">+ plan(mask, s, g): Path|None</text>
-        <text x="708" y="476" fill="#475278" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">- octile_h(a, b): float</text>
+        <rect x="664" y="504" width="240" height="84" rx="6" fill="#FAF8F4"/>
+        <rect x="664" y="504" width="240" height="84" rx="6" fill="#FFFFFF" stroke="#1B1F3B" stroke-width="1.1"/>
+        <text x="784" y="518" fill="#545D82" font-size="7.5" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.12em">PERSON B · R4 MODE 2</text>
+        <text x="784" y="532" fill="#1B1F3B" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">AStarPlanner</text>
+        <line x1="664" y1="542" x2="904" y2="542" stroke="rgba(27,31,59,0.14)" stroke-width="1"/>
+        <text x="676" y="560" fill="#1B1F3B" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">+ plan(mask, s, g): Path|None</text>
+        <text x="676" y="576" fill="#475278" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">- octile_h(a, b): float</text>
 
         <!-- FULL UML RELATIONSHIP LEGEND (all 6 required by type-uml-class.md) -->
-        <line x1="24" y1="536" x2="936" y2="536" stroke="rgba(27,31,59,0.12)" stroke-width="1"/>
-        <text x="24" y="560" fill="#545D82" font-size="8" font-weight="600"
+        <line x1="24" y1="620" x2="1096" y2="620" stroke="rgba(27,31,59,0.12)" stroke-width="1"/>
+        <text x="24" y="644" fill="#545D82" font-size="8" font-weight="600"
               font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">UML VOCABULARY</text>
 
-        <line x1="160" y1="556" x2="196" y2="556" stroke="#1B1F3B" stroke-width="1.2" marker-end="url(#uml-inherit)"/>
-        <text x="206" y="560" fill="#475278" font-size="9" font-family="'Geist', system-ui, sans-serif">Inheritance</text>
+        <line x1="168" y1="640" x2="204" y2="640" stroke="#1B1F3B" stroke-width="1.2" marker-end="url(#uml-inherit)"/>
+        <text x="214" y="644" fill="#475278" font-size="9" font-family="'Geist', system-ui, sans-serif">Inheritance</text>
 
-        <line x1="308" y1="556" x2="344" y2="556" stroke="#1B1F3B" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#uml-inherit)"/>
-        <text x="354" y="560" fill="#475278" font-size="9" font-family="'Geist', system-ui, sans-serif">Realization</text>
+        <line x1="320" y1="640" x2="356" y2="640" stroke="#1B1F3B" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#uml-inherit)"/>
+        <text x="366" y="644" fill="#475278" font-size="9" font-family="'Geist', system-ui, sans-serif">Realization</text>
 
-        <line x1="464" y1="556" x2="500" y2="556" stroke="#1B1F3B" stroke-width="1.2" marker-start="url(#uml-comp)"/>
-        <text x="510" y="560" fill="#475278" font-size="9" font-family="'Geist', system-ui, sans-serif">Composition (owns)</text>
+        <line x1="484" y1="640" x2="520" y2="640" stroke="#1B1F3B" stroke-width="1.2" marker-start="url(#uml-comp)"/>
+        <text x="530" y="644" fill="#475278" font-size="9" font-family="'Geist', system-ui, sans-serif">Composition (owns)</text>
 
-        <line x1="160" y1="582" x2="196" y2="582" stroke="#1B1F3B" stroke-width="1.2" marker-start="url(#uml-agg)"/>
-        <text x="206" y="586" fill="#475278" font-size="9" font-family="'Geist', system-ui, sans-serif">Aggregation (has)</text>
+        <line x1="168" y1="668" x2="204" y2="668" stroke="#1B1F3B" stroke-width="1.2" marker-start="url(#uml-agg)"/>
+        <text x="214" y="672" fill="#475278" font-size="9" font-family="'Geist', system-ui, sans-serif">Aggregation (has)</text>
 
-        <line x1="308" y1="582" x2="344" y2="582" stroke="#475278" stroke-width="1.2" marker-end="url(#uml-open)"/>
-        <text x="354" y="586" fill="#475278" font-size="9" font-family="'Geist', system-ui, sans-serif">Association</text>
+        <line x1="320" y1="668" x2="356" y2="668" stroke="#475278" stroke-width="1.2" marker-end="url(#uml-open)"/>
+        <text x="366" y="672" fill="#475278" font-size="9" font-family="'Geist', system-ui, sans-serif">Association</text>
 
-        <line x1="464" y1="582" x2="500" y2="582" stroke="#475278" stroke-width="1.2" stroke-dasharray="4,3" marker-end="url(#uml-open)"/>
-        <text x="510" y="586" fill="#475278" font-size="9" font-family="'Geist', system-ui, sans-serif">Dependency (uses)</text>
+        <line x1="484" y1="668" x2="520" y2="668" stroke="#475278" stroke-width="1.2" stroke-dasharray="4,3" marker-end="url(#uml-open)"/>
+        <text x="530" y="672" fill="#475278" font-size="9" font-family="'Geist', system-ui, sans-serif">Dependency (uses)</text>
 
-        <rect x="668" y="574" width="16" height="12" rx="2" fill="rgba(196,37,78,0.08)" stroke="#C4254E" stroke-width="1.2"/>
-        <text x="692" y="584" fill="#475278" font-size="9" font-family="'Geist', system-ui, sans-serif">Focal contract (C4)</text>
+        <rect x="692" y="660" width="16" height="12" rx="2" fill="rgba(196,37,78,0.08)" stroke="#C4254E" stroke-width="1.2"/>
+        <text x="716" y="670" fill="#475278" font-size="9" font-family="'Geist', system-ui, sans-serif">Focal contract (C4 / C6)</text>
       </svg>
     </div>
   </div>

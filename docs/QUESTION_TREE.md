@@ -82,7 +82,7 @@ What do we need to do to build an autonomous delivery robot simulation from scra
 │       ├── What maximum sensing range R_max (in metres)? .......................... [OPEN: e.g., 3.5 m]
 │       ├── How do we compute each ray's true hit distance in TrueWorld? ........... [OPEN: analytic ray-rect vs. DDA step]
 │       ├── How much Gaussian range noise σ_r (m) do we add to hits? ............... [DECIDED: Gaussian; exact σ_r OPEN, e.g. 0.03m]
-│       └── How do we distinguish "hit an obstacle" vs. "reached max range"? ....... [FIXED: return (distance, hit_bool)]
+│       └── How do we distinguish "hit an obstacle" vs. "reached max range"? ....... [FIXED: BeamReading(angle_rad, range_m, is_hit)]
 │
 ├── 4. POSE ESTIMATION / ODOMETRY (R2) (Where does the robot think it is?)
 │   ├── How does the robot update its estimated pose (x̂, ŷ, θ̂)?
@@ -139,16 +139,21 @@ What do we need to do to build an autonomous delivery robot simulation from scra
 │       └── How do we detect Goal Reached (distance threshold around G)? ........... [OPEN: e.g., ‖est − G‖ < 0.25 m]
 │
 ├── 7. MOTION CONTROL (R1 + R4) (How does the robot drive along the planned path?)
-│   ├── How do discrete grid cells become a target point to steer toward?
-│   │   └── Convert cells to metre centers + pick lookahead waypoint L_d? .......... [OPEN: e.g., L_d = 0.40 m]
+│   ├── What contract lets us swap path-following algorithms cleanly (like Planner)?
+│   │   └── C6 Controller ABC (`compute(pose, path_xy_m) -> WheelCommand`) ....... [DECIDED: Strategy pattern, mirrors C4 Planner]
+│   │
+│   ├── Which path-following algorithm do we build first, and why?
+│   │   ├── Mode 1 (Default / Primary): SpinAndGoController (aim at next cell) ... [DECIDED: simplest first (~10 lines), hugs cell centers, never cuts corners]
+│   │   ├── Mode 2 (Upgrade): LookaheadController (circle radius L_d = 0.40 m) ... [DECIDED: optional smooth-turn upgrade (+5-10 lines) after Mode 1 works]
+│   │   └── Note: Neither is from the slides; both bridge Lec 6 path -> Lec 4 IK . [DECIDED: practical glue; DWA skipped]
 │   │
 │   ├── How do we turn target direction into desired (v, ω)?
 │   │   ├── Turn-in-place when heading error |e_θ| is large (> 45°)? ............... [OPEN: avoids wide doorway-clipping arcs]
 │   │   ├── Proportional steering ω = k_ω · e_θ and slowed speed near turns/goal? .. [OPEN: tune k_ω, v_max, slow_dist]
-│   │   └── Or Dynamic Window Approach (DWA, Lec 6 Slide 45) instead? .............. [DECIDED: Lookahead first; DWA optional]
+│   │   └── Or Dynamic Window Approach (DWA, Lec 6 Slide 45) instead? .............. [DECIDED: skipped for 1-week scope (arc sim + weight tuning too heavy)]
 │   │
 │   └── How do (v, ω) move the robot?
-│       └── Pass (v, ω) → Inverse Kinematics → WheelCmd(φ̇_L, φ̇_R) → TrueWorld FK .. [FIXED: R1]
+│       └── Pass (v, ω) → Inverse Kinematics → WheelCommand(φ̇_L, φ̇_R) → TrueWorld FK .. [FIXED: R1]
 │
 ├── 8. SYSTEM LOOP, TOOLS & CODE DESIGN (How do we build & structure it cleanly?)
 │   ├── What happens in ONE tick of the system?

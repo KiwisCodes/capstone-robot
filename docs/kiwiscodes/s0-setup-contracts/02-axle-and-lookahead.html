@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Axle Length (l) & Lookahead Waypoint (L_d)</title>
+<link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@500;600;700&family=Geist:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 28px;
+    background: #FAF8F4;
+    color: #1B1F3B;
+    font-family: 'Geist', -apple-system, sans-serif;
+  }
+  .wrap { max-width: 1080px; margin: 0 auto; display: grid; gap: 18px; }
+  .eyebrow {
+    font-family: 'Geist Mono', monospace;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: #2B59C3;
+    text-transform: uppercase;
+    margin: 0 0 4px;
+  }
+  h1 {
+    font-family: 'Instrument Serif', Georgia, serif;
+    font-weight: 400;
+    font-size: 34px;
+    line-height: 1.1;
+    margin: 0 0 4px;
+  }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .card {
+    background: #FFFFFF;
+    border: 1px solid #E0E3EC;
+    border-radius: 14px;
+    padding: 18px 20px;
+  }
+  .kicker {
+    font-family: 'Geist Mono', monospace;
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: #646D85;
+    text-transform: uppercase;
+    margin: 0 0 4px;
+  }
+  h2 {
+    font-family: 'Instrument Serif', Georgia, serif;
+    font-weight: 400;
+    font-size: 24px;
+    margin: 0 0 10px;
+  }
+  svg { display: block; width: 100%; height: auto; }
+  .desc {
+    margin: 12px 0 0;
+    font-size: 13px;
+    color: #4A5268;
+    line-height: 1.5;
+  }
+  .desc strong { color: #1B1F3B; }
+  code {
+    font-family: 'Geist Mono', monospace;
+    font-size: 11.5px;
+    background: #F3F1EC;
+    padding: 1px 5px;
+    border-radius: 4px;
+    color: #1B1F3B;
+  }
+  @media (max-width: 820px) { .grid2 { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div>
+    <p class="eyebrow">RobotConfig Visual Reference · Lecture 4 &amp; Waypoint Control</p>
+    <h1>Axle Length (<code>l</code>) and Lookahead Waypoint (<code>L_d</code>)</h1>
+  </div>
+
+  <div class="grid2">
+    <!-- LEFT: HALF AXLE LENGTH -->
+    <div class="card">
+      <p class="kicker">1. Hardware Geometry (Lec 4 Slides 17, 21)</p>
+      <h2><code>half_axle_length_m = 0.15</code></h2>
+      <svg viewBox="0 0 460 280" width="460" height="280">
+        <defs>
+          <marker id="dimA" viewBox="0 0 10 10" refX="2" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+            <path d="M10 0 L0 5 L10 10 z" fill="#C4254E"/>
+          </marker>
+          <marker id="dimB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+            <path d="M0 0 L10 5 L0 10 z" fill="#C4254E"/>
+          </marker>
+          <marker id="dimBlueA" viewBox="0 0 10 10" refX="2" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+            <path d="M10 0 L0 5 L10 10 z" fill="#2B59C3"/>
+          </marker>
+          <marker id="dimBlueB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+            <path d="M0 0 L10 5 L0 10 z" fill="#2B59C3"/>
+          </marker>
+        </defs>
+        <rect width="460" height="280" rx="10" fill="#FAF8F4"/>
+
+        <!-- Top-down robot centered at (230, 146) -->
+        <!-- Body circle R = 0.20 m -> 86 px -->
+        <circle cx="230" cy="146" r="86" fill="#EAF0FF" stroke="#2B59C3" stroke-width="2.6"/>
+
+        <!-- Nose arrow pointing UP (front of robot) -->
+        <polygon points="230,78 216,104 230,96 244,104" fill="#2B59C3"/>
+        <text x="230" y="42" text-anchor="middle" font-family="Geist Mono, monospace" font-size="11" font-weight="700" fill="#2B59C3">FRONT (+x_R)</text>
+
+        <!-- Axle line (rod connecting left & right wheels) -->
+        <line x1="158" y1="146" x2="302" y2="146" stroke="#1B1F3B" stroke-width="3" stroke-dasharray="5 3"/>
+
+        <!-- Left & Right Drive Wheels at +/- 65 px (0.15 m half axle) -->
+        <rect x="148" y="114" width="22" height="64" rx="5" fill="#1B1F3B"/>
+        <rect x="290" y="114" width="22" height="64" rx="5" fill="#1B1F3B"/>
+        <text x="108" y="150" text-anchor="middle" font-family="Geist Mono, monospace" font-size="10.5" font-weight="700" fill="#1B1F3B">Left Wheel</text>
+        <text x="354" y="150" text-anchor="middle" font-family="Geist Mono, monospace" font-size="10.5" font-weight="700" fill="#1B1F3B">Right Wheel</text>
+
+        <!-- Rear passive caster -->
+        <circle cx="230" cy="204" r="10" fill="#64748B" stroke="#FFFFFF" stroke-width="2"/>
+        <text x="230" y="256" text-anchor="middle" font-family="Geist Mono, monospace" font-size="10" font-weight="600" fill="#64748B">passive caster (for balance)</text>
+
+        <!-- Center dot P -->
+        <circle cx="230" cy="146" r="6" fill="#C4254E" stroke="#FFFFFF" stroke-width="2"/>
+        <text x="230" y="132" text-anchor="middle" font-family="Geist Mono, monospace" font-size="10.5" font-weight="700" fill="#C4254E">Center P</text>
+
+        <!-- Half-axle dimension l (center -> right wheel) -->
+        <line x1="232" y1="168" x2="298" y2="168" stroke="#C4254E" stroke-width="2" marker-start="url(#dimA)" marker-end="url(#dimB)"/>
+        <rect x="238" y="174" width="58" height="19" rx="4" fill="#FDECEF" stroke="#F4B6C6"/>
+        <text x="267" y="187" text-anchor="middle" font-family="Geist Mono, monospace" font-size="10" font-weight="700" fill="#B81D46">l = 0.15m</text>
+
+        <!-- Full-axle dimension 2l (left wheel -> right wheel) -->
+        <line x1="160" y1="226" x2="300" y2="226" stroke="#2B59C3" stroke-width="1.8" marker-start="url(#dimBlueA)" marker-end="url(#dimBlueB)"/>
+        <text x="230" y="218" text-anchor="middle" font-family="Geist Mono, monospace" font-size="10" font-weight="700" fill="#2B59C3">full axle = 2l = 0.30 m</text>
+      </svg>
+      <p class="desc">
+        The <strong>axle</strong> is the rod connecting the left and right wheels. <strong><code>l = 0.15 m</code></strong> is <strong>half</strong> that distance (from center <code>P</code> to one wheel).<br>
+        Used in angular velocity: <code>ω = r(φ̇_R − φ̇_L) / (2l)</code>: wider axle = slower spin, narrower axle = faster spin!
+      </p>
+    </div>
+
+    <!-- RIGHT: WAYPOINT & LOOKAHEAD -->
+    <div class="card">
+      <p class="kicker">2. Path Following (WaypointController · R1 + R4)</p>
+      <h2><code>lookahead_dist_m = 0.40</code></h2>
+      <svg viewBox="0 0 460 280" width="460" height="280">
+        <defs>
+          <marker id="steerArr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+            <path d="M0 0 L10 5 L0 10 z" fill="#E03E65"/>
+          </marker>
+        </defs>
+        <rect width="460" height="280" rx="10" fill="#FAF8F4"/>
+
+        <!-- Subtle 0.20 m grid -->
+        <g stroke="#EAE8E0" stroke-width="1">
+          <line x1="60" y1="0" x2="60" y2="280"/><line x1="120" y1="0" x2="120" y2="280"/>
+          <line x1="180" y1="0" x2="180" y2="280"/><line x1="240" y1="0" x2="240" y2="280"/>
+          <line x1="300" y1="0" x2="300" y2="280"/><line x1="360" y1="0" x2="360" y2="280"/>
+          <line x1="0" y1="60" x2="460" y2="60"/><line x1="0" y1="120" x2="460" y2="120"/>
+          <line x1="0" y1="180" x2="460" y2="180"/><line x1="0" y1="240" x2="460" y2="240"/>
+        </g>
+
+        <!-- Planned path waypoints (discrete cell centers) -->
+        <polyline points="84,188 148,188 212,188 276,124 340,84 404,84" fill="none" stroke="#2563EB" stroke-width="3" stroke-linejoin="round" opacity="0.75"/>
+        <!-- Waypoint dots -->
+        <circle cx="84" cy="188" r="5" fill="#94A3B8"/>
+        <circle cx="148" cy="188" r="5" fill="#94A3B8"/>
+        <circle cx="212" cy="188" r="5" fill="#94A3B8"/>
+        <!-- Target LOOKAHEAD waypoint -->
+        <circle cx="276" cy="124" r="10" fill="#FFFFFF" stroke="#2563EB" stroke-width="3"/>
+        <circle cx="276" cy="124" r="4" fill="#2563EB"/>
+        <circle cx="340" cy="84" r="5" fill="#2563EB" opacity="0.5"/>
+        <!-- Goal G -->
+        <circle cx="404" cy="84" r="12" fill="#F0A500" stroke="#FFFFFF" stroke-width="2"/>
+        <text x="404" y="88" text-anchor="middle" font-family="Geist, sans-serif" font-size="11" font-weight="800" fill="#1B1F3B">G</text>
+
+        <!-- Lookahead circle centered at robot (130, 180), radius = 128px (= 0.40m) -->
+        <circle cx="130" cy="180" r="128" fill="#2563EB" fill-opacity="0.06" stroke="#2563EB" stroke-width="1.8" stroke-dasharray="6 5"/>
+
+        <!-- Line showing radius L_d -->
+        <line x1="130" y1="180" x2="270" y2="127" stroke="#E03E65" stroke-width="2.2" marker-end="url(#steerArr)"/>
+        <rect x="166" y="132" width="66" height="19" rx="4" fill="#FDECEF" stroke="#F4B6C6"/>
+        <text x="199" y="145" text-anchor="middle" font-family="Geist Mono, monospace" font-size="9.5" font-weight="700" fill="#B81D46">L_d=0.40m</text>
+
+        <!-- Labels -->
+        <text x="276" y="102" text-anchor="middle" font-family="Geist Mono, monospace" font-size="10.5" font-weight="700" fill="#1D4ED8">Lookahead Target</text>
+        <text x="168" y="213" text-anchor="middle" font-family="Geist Mono, monospace" font-size="9.5" fill="#646D85">too close (skip)</text>
+        <text x="366" y="114" text-anchor="middle" font-family="Geist Mono, monospace" font-size="9.5" fill="#646D85">waypoints</text>
+
+        <!-- Robot at (130, 180) -->
+        <g transform="translate(130, 180) rotate(-14)">
+          <circle cx="0" cy="0" r="20" fill="#EAF0FF" stroke="#2B59C3" stroke-width="2.4"/>
+          <polygon points="14,0 2,-7 5,0 2,7" fill="#2B59C3"/>
+        </g>
+        <text x="116" y="220" text-anchor="middle" font-family="Geist Mono, monospace" font-size="10" font-weight="700" fill="#2B59C3">Robot</text>
+
+        <!-- Bottom note -->
+        <text x="230" y="264" text-anchor="middle" font-family="Geist, sans-serif" font-size="11" fill="#4A5268">Aim at the FIRST waypoint at or outside the dashed circle → smooth steering!</text>
+      </svg>
+      <p class="desc">
+        A <strong>waypoint</strong> is just one cell center on the planned path (blue dots).<br>
+        <strong>Lookahead distance (<code>L_d = 0.40 m</code>)</strong> means: <em>"don't stare straight at your feet: look 0.40 m ahead along the path and steer toward that dot"</em> (just like driving a real car!).
+      </p>
+    </div>
+  </div>
+</div>
+</body>
+</html>

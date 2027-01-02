@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Configuration Space Explained (Lecture 6, Slide 16)</title>
+<link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@500;600;700&family=Geist:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 32px 28px 56px;
+    background: #FAF8F4;
+    color: #1B1F3B;
+    font-family: 'Geist', -apple-system, sans-serif;
+    line-height: 1.5;
+  }
+  .wrap {
+    max-width: 1140px;
+    margin: 0 auto;
+    display: grid;
+    gap: 20px;
+  }
+  .eyebrow {
+    font-family: 'Geist Mono', monospace;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: #2B59C3;
+    text-transform: uppercase;
+    margin: 0 0 6px;
+  }
+  h1 {
+    font-family: 'Instrument Serif', Georgia, serif;
+    font-weight: 400;
+    font-size: 38px;
+    line-height: 1.08;
+    margin: 0 0 8px;
+  }
+  h2 {
+    font-family: 'Instrument Serif', Georgia, serif;
+    font-weight: 400;
+    font-size: 25px;
+    line-height: 1.15;
+    margin: 0 0 12px;
+  }
+  .sub {
+    margin: 0;
+    font-size: 14.5px;
+    color: #4A5268;
+    max-width: 78ch;
+  }
+  .card {
+    background: #FFFFFF;
+    border: 1px solid #E0E3EC;
+    border-radius: 14px;
+    padding: 20px 22px;
+  }
+  svg { display: block; width: 100%; height: auto; }
+  .formula-strip {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+  .fbox {
+    background: #FAF8F4;
+    border: 1px solid #E6E8F0;
+    border-radius: 10px;
+    padding: 12px 14px;
+  }
+  .fbox.obs {
+    background: #FDECEF;
+    border-color: #F4B6C6;
+  }
+  .fbox.free {
+    background: #E6F7F4;
+    border-color: #A7E3D8;
+  }
+  .f-label {
+    font-family: 'Geist Mono', monospace;
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #646D85;
+    margin: 0 0 5px;
+  }
+  .fbox.obs .f-label { color: #B81D46; }
+  .fbox.free .f-label { color: #086963; }
+  .f-math {
+    font-family: 'Geist Mono', monospace;
+    font-size: 14.5px;
+    font-weight: 700;
+    color: #1B1F3B;
+    margin: 0 0 4px;
+  }
+  .f-mean {
+    font-size: 12.2px;
+    color: #4A5268;
+    margin: 0;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+  }
+  th, td {
+    text-align: left;
+    vertical-align: top;
+    padding: 10px 12px;
+    border-bottom: 1px solid #EEF0F5;
+  }
+  th {
+    font-family: 'Geist Mono', monospace;
+    font-size: 10.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #646D85;
+    background: #FAF8F4;
+  }
+  tr:last-child td { border-bottom: none; }
+  code {
+    font-family: 'Geist Mono', monospace;
+    font-size: 11.5px;
+    background: #F3F1EC;
+    padding: 1px 5px;
+    border-radius: 4px;
+    color: #1B1F3B;
+  }
+  .grid2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  .kicker {
+    font-family: 'Geist Mono', monospace;
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: #646D85;
+    text-transform: uppercase;
+    margin: 0 0 6px;
+  }
+  .note {
+    margin: 0;
+    font-size: 13px;
+    color: #4A5268;
+    line-height: 1.55;
+  }
+  .note strong { color: #1B1F3B; }
+  .pill {
+    display: inline-block;
+    font-family: 'Geist Mono', monospace;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 5px;
+    background: #EAF0FF;
+    color: #2B59C3;
+  }
+  .pill.pink { background: #FDECEF; color: #B81D46; }
+  .pill.teal { background: #E6F7F4; color: #086963; }
+  @media (max-width: 820px) {
+    .formula-strip, .grid2 { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div>
+    <p class="eyebrow">Lecture 6 · Slide 16 &amp; Slide 45 · Full Term Reference</p>
+    <h1>Understanding Configuration Space (All Terms &amp; Formulas)</h1>
+    <p class="sub">
+      Why do we need <strong>Configuration Space</strong>? Because a real robot has a <strong>physical body</strong>, not a point dot.
+      Below are the exact symbols and formulas from Lecture 6 Slide 16, how the two parts of Configuration Space work, and how it differs from the <strong>Dynamic Window</strong> (next time step velocities).
+    </p>
+  </div>
+
+  <!-- SECTION 1: EXACT SLIDE 16 FORMULAS -->
+  <div class="card">
+    <h2>1. The Exact Formulas from Lecture 6, Slide 16</h2>
+    <div class="formula-strip">
+      <div class="fbox">
+        <p class="f-label">All Possible Configurations</p>
+        <p class="f-math">C = { q = (x, y, θ) }</p>
+        <p class="f-mean">The <strong>Configuration Space</strong>: every pose <code>q</code> on the entire map (ignores obstacles and time).</p>
+      </div>
+      <div class="fbox obs">
+        <p class="f-label">Obstacle Configuration Space</p>
+        <p class="f-math">C_obs = { q ∈ C | A(q) ∩ O ≠ ∅ }</p>
+        <p class="f-mean">Every pose <code>q</code> where the robot's body footprint <code>A(q)</code> <strong>overlaps</strong> any obstacle <code>O</code> (CRASH!).</p>
+      </div>
+      <div class="fbox free">
+        <p class="f-label">Free Configuration Space</p>
+        <p class="f-math">C_free = C \ C_obs</p>
+        <p class="f-mean">Everything left over: every pose <code>q</code> where <code>A(q) ∩ O = ∅</code> (SAFE: a valid path stays inside <code>C_free</code>!).</p>
+      </div>
+    </div>
+
+    <!-- Plain-English Symbol Glossary -->
+    <table>
+      <thead>
+        <tr>
+          <th style="width:110px">Symbol</th>
+          <th style="width:220px">Slide Name</th>
+          <th>Plain-English Meaning (Delivery Robot Example)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>W</code></td>
+          <td><strong>Workspace</strong></td>
+          <td>The real physical 2D building floor (<code>12.0 m x 8.0 m</code>) containing walls, crates, and empty air.</td>
+        </tr>
+        <tr>
+          <td><code>O ⊂ W</code></td>
+          <td><strong>Obstacle Region</strong></td>
+          <td>All points on the physical floor covered by walls and discovered obstacles.</td>
+        </tr>
+        <tr>
+          <td><code>q = (x, y, θ)</code></td>
+          <td><strong>Configuration</strong></td>
+          <td>One exact description of where the robot is placed: position <code>(x, y)</code> and heading angle <code>θ</code>.</td>
+        </tr>
+        <tr>
+          <td><code>A(q) ⊂ W</code></td>
+          <td><strong>Robot Body Footprint</strong></td>
+          <td>All physical floor points covered by the robot's body when its center is placed at <code>q</code> (for us: the circle of radius <code>R = 0.20 m</code> around <code>(x, y)</code>).</td>
+        </tr>
+        <tr>
+          <td><code>∩</code> and <code>≠ ∅</code></td>
+          <td><strong>Overlap Check</strong></td>
+          <td>"Does the set of robot-body points <code>A(q)</code> share even 1 point with obstacle points <code>O</code>?" If yes → collision → put <code>q</code> into <code>C_obs</code>.</td>
+        </tr>
+        <tr>
+          <td><code>C \ C_obs</code></td>
+          <td><strong>Set Difference</strong></td>
+          <td>"Take all poses in <code>C</code>, subtract every colliding pose in <code>C_obs</code>." What remains is <code>C_free</code>, all legal poses a path can visit.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- SECTION 2: VISUAL DIAGRAM -->
+  <div class="card">
+    <h2>2. Visual Walkthrough: Checking <code>A(q) ∩ O ≠ ∅</code> Across the Map</h2>
+    <svg viewBox="0 0 1080 318" width="1080" height="318">
+      <defs>
+        <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+          <path d="M0 0 L10 5 L0 10 z" fill="#646D85"/>
+        </marker>
+        <marker id="arrBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+          <path d="M0 0 L10 5 L0 10 z" fill="#2563EB"/>
+        </marker>
+      </defs>
+
+      <!-- PANEL 1: TEST TWO POSES q1 and q2 IN WORKSPACE W -->
+      <g transform="translate(8, 10)">
+        <rect width="332" height="298" rx="12" fill="#FAF8F4" stroke="#E0E3EC"/>
+        <text x="16" y="25" font-family="Geist Mono, monospace" font-size="11" font-weight="700" fill="#1B1F3B">1. WORKSPACE W (TEST TWO POSES)</text>
+        <text x="16" y="41" font-family="Geist, sans-serif" font-size="11" fill="#646D85">Does footprint A(q) overlap obstacle O?</text>
+
+        <!-- Obstacle O -->
+        <rect x="122" y="114" width="90" height="72" rx="6" fill="#6D42B5" stroke="#4D2A8A" stroke-width="2"/>
+        <text x="167" y="155" text-anchor="middle" font-family="Geist Mono, monospace" font-size="12" font-weight="700" fill="#FFFFFF">O</text>
+
+        <!-- Colliding pose q1: A(q1) overlaps O -->
+        <circle cx="114" cy="116" r="24" fill="#E03E65" fill-opacity="0.22" stroke="#E03E65" stroke-width="2.2"/>
+        <circle cx="114" cy="116" r="3.5" fill="#B81D46"/>
+        <text x="58" y="76" text-anchor="middle" font-family="Geist Mono, monospace" font-size="10" font-weight="700" fill="#B81D46">A(q₁) ∩ O ≠ ∅</text>
+        <text x="58" y="89" text-anchor="middle" font-family="Geist, sans-serif" font-size="10" fill="#B81D46">→ q₁ ∈ C_obs</text>
+
+        <!-- Safe pose q2: A(q2) misses O -->
+        <circle cx="262" cy="176" r="24" fill="#0E9384" fill-opacity="0.18" stroke="#0E9384" stroke-width="2.2"/>
+        <circle cx="262" cy="176" r="3.5" fill="#086963"/>
+        <text x="262" y="218" text-anchor="middle" font-family="Geist Mono, monospace" font-size="10" font-weight="700" fill="#086963">A(q₂) ∩ O = ∅</text>
+        <text x="262" y="231" text-anchor="middle" font-family="Geist, sans-serif" font-size="10" fill="#086963">→ q₂ ∈ C_free</text>
+
+        <!-- Radius arrow -->
+        <text x="166" y="268" text-anchor="middle" font-family="Geist, sans-serif" font-size="11.2" font-weight="600" fill="#1B1F3B">Repeat this test for every pose q on the map.</text>
+        <text x="166" y="284" text-anchor="middle" font-family="Geist, sans-serif" font-size="10.8" fill="#646D85">Circle radius R = 0.20 m → rotation θ does not matter!</text>
+      </g>
+
+      <line x1="346" y1="160" x2="368" y2="160" stroke="#646D85" stroke-width="2" marker-end="url(#arr)"/>
+
+      <!-- PANEL 2: FULL CONFIGURATION SPACE C = C_free ∪ C_obs -->
+      <g transform="translate(374, 10)">
+        <rect width="332" height="298" rx="12" fill="#FAF8F4" stroke="#E0E3EC"/>
+        <text x="16" y="25" font-family="Geist Mono, monospace" font-size="11" font-weight="700" fill="#1B1F3B">2. CONFIGURATION SPACE C</text>
+        <text x="16" y="41" font-family="Geist, sans-serif" font-size="11" fill="#646D85">O grew by R; every pose q is now ONE dot</text>
+
+        <!-- C_free background -->
+        <rect x="20" y="58" width="292" height="190" rx="8" fill="#E6F7F4" stroke="#A7E3D8"/>
+        <text x="274" y="238" text-anchor="middle" font-family="Geist Mono, monospace" font-size="10" font-weight="700" fill="#086963">C_free</text>
+
+        <!-- C_obs = grown obstacle -->
+        <rect x="98" y="90" width="138" height="120" rx="24" fill="#F5DCE4" stroke="#E03E65" stroke-width="2"/>
+        <rect x="122" y="114" width="90" height="72" rx="6" fill="#6D42B5"/>
+        <text x="167" y="155" text-anchor="middle" font-family="Geist Mono, monospace" font-size="11" font-weight="700" fill="#FFFFFF">O</text>
+        <text x="167" y="106" text-anchor="middle" font-family="Geist Mono, monospace" font-size="9.5" font-weight="700" fill="#B81D46">C_obs (+R pad)</text>
+
+        <!-- Path stays strictly inside C_free -->
+        <path d="M 42 222 L 66 222 L 66 74 L 266 74 L 266 130" fill="none" stroke="#2563EB" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrBlue)"/>
+        <circle cx="42" cy="222" r="5" fill="#2B59C3" stroke="#FFFFFF" stroke-width="1.5"/>
+        <text x="42" y="241" text-anchor="middle" font-family="Geist Mono, monospace" font-size="9.5" font-weight="700" fill="#2B59C3">q_start</text>
+        <circle cx="266" cy="144" r="9" fill="#F0A500"/>
+        <text x="266" y="148" text-anchor="middle" font-family="Geist, sans-serif" font-size="10" font-weight="800" fill="#1B1F3B">G</text>
+
+        <text x="166" y="268" text-anchor="middle" font-family="Geist, sans-serif" font-size="11.2" font-weight="600" fill="#1B1F3B">Valid path = curve staying inside C_free.</text>
+        <text x="166" y="284" text-anchor="middle" font-family="Geist, sans-serif" font-size="10.8" fill="#086963">Note: This is ALL free poses on the map, not just 1 step.</text>
+      </g>
+
+      <line x1="712" y1="160" x2="734" y2="160" stroke="#646D85" stroke-width="2" marker-end="url(#arr)"/>
+
+      <!-- PANEL 3: OUR DISCRETE 60x40 GRID -->
+      <g transform="translate(740, 10)">
+        <rect width="332" height="298" rx="12" fill="#FAF8F4" stroke="#E0E3EC"/>
+        <text x="16" y="25" font-family="Geist Mono, monospace" font-size="11" font-weight="700" fill="#1B1F3B">3. OUR 60 x 40 GRID (0.20 m/CELL)</text>
+        <text x="16" y="41" font-family="Geist, sans-serif" font-size="11" fill="#646D85">R = 0.20 m → inflate by ceil(0.20 / 0.20) = 1 cell</text>
+
+        <g transform="translate(61, 68)">
+          <rect width="210" height="150" fill="#E6F7F4" stroke="#CBD2E1"/>
+          <rect x="30" y="30" width="150" height="90" fill="#F5DCE4"/>
+          <rect x="60" y="60" width="90" height="30" fill="#6D42B5"/>
+          <text x="105" y="79" text-anchor="middle" font-family="Geist Mono, monospace" font-size="9.5" font-weight="700" fill="#FFFFFF">OCC</text>
+          <g stroke="#CBD2E1" stroke-width="0.85">
+            <line x1="30" y1="0" x2="30" y2="150"/><line x1="60" y1="0" x2="60" y2="150"/>
+            <line x1="90" y1="0" x2="90" y2="150"/><line x1="120" y1="0" x2="120" y2="150"/>
+            <line x1="150" y1="0" x2="150" y2="150"/><line x1="180" y1="0" x2="180" y2="150"/>
+            <line x1="0" y1="30" x2="210" y2="30"/><line x1="0" y1="60" x2="210" y2="60"/>
+            <line x1="0" y1="90" x2="210" y2="90"/><line x1="0" y1="120" x2="210" y2="120"/>
+          </g>
+          <polyline points="15,135 15,15 195,15" fill="none" stroke="#2563EB" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+          <circle cx="15" cy="135" r="4.5" fill="#2B59C3"/>
+          <circle cx="195" cy="15" r="6" fill="#F0A500"/>
+        </g>
+
+        <text x="166" y="241" text-anchor="middle" font-family="Geist Mono, monospace" font-size="10" font-weight="700" fill="#B81D46">Pink + Purple = C_obs (bool True / blocked)</text>
+        <text x="166" y="268" text-anchor="middle" font-family="Geist, sans-serif" font-size="11.2" font-weight="600" fill="#1B1F3B">Computed in OccupancyGrid (Task B4)</text>
+        <text x="166" y="284" text-anchor="middle" font-family="Geist, sans-serif" font-size="10.8" fill="#646D85">Wavefront &amp; A* just search the green cells!</text>
+      </g>
+    </svg>
+  </div>
+
+  <!-- SECTION 3: DIFFERENT TYPES OF SPACES (NO MORE CONFUSION!) -->
+  <div class="card">
+    <h2>3. Differentiating All the "Spaces" in Lecture 6</h2>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:210px">Concept / Slide</th>
+          <th style="width:155px">Coordinates</th>
+          <th style="width:220px">What Question Does It Answer?</th>
+          <th>Where / When Used</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="pill">Workspace W</span><br><small>Lec 6, Slide 16</small></td>
+          <td><code>(x, y)</code> in metres</td>
+          <td>"Where are the real walls, crates, and floor?"</td>
+          <td>Your <code>TrueWorld</code> and physical map (<code>12 m x 8 m</code>).</td>
+        </tr>
+        <tr>
+          <td><span class="pill pink">Configuration Space C</span><br><small>C_obs &amp; C_free · Slide 16</small></td>
+          <td><code>q = (x, y, θ)</code><br><small>*(or just <code>(x, y)</code> for a circle!)*</small></td>
+          <td>"Which <strong>poses across the entire map</strong> fit the robot body without colliding?"</td>
+          <td>Global planning (<strong><code>OccupancyGrid</code> Task B4</strong>): outputs <code>C_obs</code> / <code>C_free</code> boolean mask for Wavefront &amp; A*.</td>
+        </tr>
+        <tr>
+          <td><span class="pill">Joint Configuration Space</span><br><small>Slide 16 Fig 6.1 (Arm)</small></td>
+          <td><code>q = (θ₁, θ₂)</code></td>
+          <td>"Which <strong>arm joint angles</strong> avoid hitting obstacles 1–4?"</td>
+          <td>Manipulator arms only (shown on Slide 16 as an example, <strong>NOT</strong> our wheeled robot!).</td>
+        </tr>
+        <tr>
+          <td><span class="pill teal">Dynamic Window (Velocity Space)</span><br><small>Lec 6, Slides 44–45</small></td>
+          <td><code>(v, ω)</code><br><small>for the <strong>next time step</strong></small></td>
+          <td>"Given my speed &amp; acceleration limits, which <strong>velocities can I reach in the next tick</strong> without crashing?"</td>
+          <td><strong>That matches your "next time step" intuition!</strong> Optional local obstacle avoidance (DWA); our baseline uses <code>WaypointController</code> instead.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- SECTION 4: QUICK TAKEAWAY -->
+  <div class="grid2">
+    <div class="card">
+      <p class="kicker">Why Different Robots Have Different Configuration Spaces</p>
+      <p class="note">
+        <strong>Rectangular car:</strong> turning changes whether the corners hit a wall → needs full 3D Configuration Space <code>(x, y, θ)</code>.<br>
+        <strong>Our circular delivery robot (<code>R = 0.20 m</code>):</strong> spinning in place never changes its footprint → simplifies to 2D Configuration Space <code>(x, y)</code>!
+      </p>
+    </div>
+    <div class="card">
+      <p class="kicker">Where This Lives in Our Capstone Code</p>
+      <p class="note">
+        Computed in <strong><code>OccupancyGrid</code> (Task B4, <code>src/perception/occupancy_grid.py</code>)</strong>, <strong>NOT</strong> inside <code>WavefrontPlanner</code> or <code>AStarPlanner</code>.<br>
+        Raw occupancy map stays uncorrupted; both planners simply read the derived <code>C_obs</code> / <code>C_free</code> boolean grid.
+      </p>
+    </div>
+  </div>
+</div>
+</body>
+</html>

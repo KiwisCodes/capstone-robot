@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Waypoints & Lookahead Path Following (Combined Visual)</title>
+<link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@500;600;700&family=Geist:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 28px 28px 48px;
+    background: #FAF8F4;
+    color: #1B1F3B;
+    font-family: 'Geist', -apple-system, sans-serif;
+    line-height: 1.5;
+  }
+  .wrap { max-width: 1120px; margin: 0 auto; display: grid; gap: 18px; }
+  .eyebrow {
+    font-family: 'Geist Mono', monospace;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: #2B59C3;
+    text-transform: uppercase;
+    margin: 0 0 4px;
+  }
+  h1 {
+    font-family: 'Instrument Serif', Georgia, serif;
+    font-weight: 400;
+    font-size: 36px;
+    line-height: 1.1;
+    margin: 0 0 6px;
+  }
+  h2 {
+    font-family: 'Instrument Serif', Georgia, serif;
+    font-weight: 400;
+    font-size: 24px;
+    margin: 0 0 8px;
+  }
+  .sub { margin: 0; font-size: 14px; color: #4A5268; }
+  .card {
+    background: #FFFFFF;
+    border: 1px solid #E0E3EC;
+    border-radius: 14px;
+    padding: 18px 20px;
+  }
+  svg { display: block; width: 100%; height: auto; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .kicker {
+    font-family: 'Geist Mono', monospace;
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: #646D85;
+    text-transform: uppercase;
+    margin: 0 0 5px;
+  }
+  .note { margin: 0; font-size: 13px; color: #4A5268; line-height: 1.55; }
+  .note strong { color: #1B1F3B; }
+  code {
+    font-family: 'Geist Mono', monospace;
+    font-size: 11.5px;
+    background: #F3F1EC;
+    padding: 1px 5px;
+    border-radius: 4px;
+    color: #1B1F3B;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div>
+    <p class="eyebrow">WaypointController · Bridging Lecture 6 (Grid Path) → Lecture 4 (Wheel Speeds)</p>
+    <h1>Waypoints + Lookahead Circle (<code>L_d = 0.40 m</code>)</h1>
+    <p class="sub"><strong>Yes, you nailed the idea!</strong> The raw planned path has sharp 90° grid corners. Sliding a circle of radius <code>L_d = 0.40 m</code> around the robot lets it "peek around the corner" and steer smoothly <strong>before</strong> hitting the corner.</p>
+  </div>
+
+  <!-- SECTION 1: WHAT IS A WAYPOINT? -->
+  <div class="card">
+    <h2>1. What Is a Waypoint? (From Grid Cells → Metre Dots)</h2>
+    <svg viewBox="0 0 1080 185" width="1080" height="185">
+      <defs>
+        <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+          <path d="M0 0 L10 5 L0 10 z" fill="#646D85"/>
+        </marker>
+      </defs>
+
+      <!-- Step A: Planner output list[Cell] -->
+      <g transform="translate(10, 8)">
+        <rect width="318" height="168" rx="10" fill="#FAF8F4" stroke="#E0E3EC"/>
+        <text x="16" y="25" font-family="Geist Mono, monospace" font-size="10.5" font-weight="700" fill="#1B1F3B">A. PLANNER OUTPUT: list[Cell]</text>
+        <!-- Mini 5x3 grid -->
+        <g transform="translate(46, 40)">
+          <rect width="225" height="96" fill="#FFFFFF" stroke="#CBD2E1"/>
+          <!-- Highlighted path cells -->
+          <rect x="0" y="64" width="45" height="32" fill="#DBEAFE"/>
+          <rect x="45" y="64" width="45" height="32" fill="#DBEAFE"/>
+          <rect x="90" y="64" width="45" height="32" fill="#DBEAFE"/>
+          <rect x="90" y="32" width="45" height="32" fill="#DBEAFE"/>
+          <rect x="90" y="0" width="45" height="32" fill="#DBEAFE"/>
+          <rect x="135" y="0" width="45" height="32" fill="#DBEAFE"/>
+          <rect x="180" y="0" width="45" height="32" fill="#FFF5DA"/>
+          <!-- Grid lines -->
+          <g stroke="#CBD2E1" stroke-width="1">
+            <line x1="45" y1="0" x2="45" y2="96"/><line x1="90" y1="0" x2="90" y2="96"/>
+            <line x1="135" y1="0" x2="135" y2="96"/><line x1="180" y1="0" x2="180" y2="96"/>
+            <line x1="0" y1="32" x2="225" y2="32"/><line x1="0" y1="64" x2="225" y2="64"/>
+          </g>
+          <text x="22" y="84" text-anchor="middle" font-family="Geist Mono, monospace" font-size="9" font-weight="700" fill="#1D4ED8">C0</text>
+          <text x="67" y="84" text-anchor="middle" font-family="Geist Mono, monospace" font-size="9" font-weight="700" fill="#1D4ED8">C1</text>
+          <text x="112" y="84" text-anchor="middle" font-family="Geist Mono, monospace" font-size="9" font-weight="700" fill="#1D4ED8">C2</text>
+          <text x="112" y="52" text-anchor="middle" font-family="Geist Mono, monospace" font-size="9" font-weight="700" fill="#1D4ED8">C3</text>
+          <text x="112" y="20" text-anchor="middle" font-family="Geist Mono, monospace" font-size="9" font-weight="700" fill="#1D4ED8">C4</text>
+          <text x="157" y="20" text-anchor="middle" font-family="Geist Mono, monospace" font-size="9" font-weight="700" fill="#1D4ED8">C5</text>
+          <text x="202" y="20" text-anchor="middle" font-family="Geist Mono, monospace" font-size="9" font-weight="800" fill="#8A5400">G</text>
+        </g>
+        <text x="159" y="156" text-anchor="middle" font-family="Geist, sans-serif" font-size="11" fill="#4A5268">Just grid squares: Cell(row, col)</text>
+      </g>
+
+      <line x1="334" y1="92" x2="366" y2="92" stroke="#646D85" stroke-width="2" marker-end="url(#arr)"/>
+
+      <!-- Step B: Convert each cell center to metres -> WAYPOINTS -->
+      <g transform="translate(372, 8)">
+        <rect width="336" height="168" rx="10" fill="#FAF8F4" stroke="#E0E3EC"/>
+        <text x="16" y="25" font-family="Geist Mono, monospace" font-size="10.5" font-weight="700" fill="#1B1F3B">B. EACH CELL CENTER = 1 WAYPOINT</text>
+        <g transform="translate(55, 40)">
+          <rect width="225" height="96" fill="#FFFFFF" stroke="#CBD2E1"/>
+          <g stroke="#EEF0F5" stroke-width="1">
+            <line x1="45" y1="0" x2="45" y2="96"/><line x1="90" y1="0" x2="90" y2="96"/>
+            <line x1="135" y1="0" x2="135" y2="96"/><line x1="180" y1="0" x2="180" y2="96"/>
+            <line x1="0" y1="32" x2="225" y2="32"/><line x1="0" y1="64" x2="225" y2="64"/>
+          </g>
+          <!-- Sharp 90 deg polyline through centers -->
+          <polyline points="22.5,80 112.5,80 112.5,16 202.5,16" fill="none" stroke="#2563EB" stroke-width="2.5" stroke-linejoin="round"/>
+          <!-- Waypoint dots -->
+          <circle cx="22.5" cy="80" r="5" fill="#2563EB"/>
+          <circle cx="67.5" cy="80" r="5" fill="#2563EB"/>
+          <circle cx="112.5" cy="80" r="5" fill="#2563EB"/>
+          <circle cx="112.5" cy="48" r="5" fill="#2563EB"/>
+          <circle cx="112.5" cy="16" r="5" fill="#2563EB"/>
+          <circle cx="157.5" cy="16" r="5" fill="#2563EB"/>
+          <circle cx="202.5" cy="16" r="7.5" fill="#F0A500" stroke="#FFFFFF" stroke-width="1.5"/>
+          <text x="202.5" y="19.5" text-anchor="middle" font-family="Geist, sans-serif" font-size="8.5" font-weight="800" fill="#1B1F3B">G</text>
+        </g>
+        <text x="168" y="156" text-anchor="middle" font-family="Geist, sans-serif" font-size="11" fill="#4A5268"><tspan font-weight="700">Waypoint</tspan> = one (x_m, y_m) breadcrumb dot</text>
+      </g>
+
+      <line x1="714" y1="92" x2="746" y2="92" stroke="#646D85" stroke-width="2" marker-end="url(#arr)"/>
+
+      <!-- Step C: Lookahead circle picks which waypoint to steer toward -->
+      <g transform="translate(752, 8)">
+        <rect width="318" height="168" rx="10" fill="#FAF8F4" stroke="#E0E3EC"/>
+        <text x="16" y="25" font-family="Geist Mono, monospace" font-size="10.5" font-weight="700" fill="#1B1F3B">C. PICK 1 DOT WITH L_d CIRCLE</text>
+        <g transform="translate(46, 40)">
+          <rect width="225" height="96" fill="#FFFFFF" stroke="#CBD2E1"/>
+          <polyline points="22.5,80 112.5,80 112.5,16 202.5,16" fill="none" stroke="#94A3B8" stroke-width="2" stroke-dasharray="4 3"/>
+          <!-- Robot at C1 -->
+          <circle cx="67.5" cy="80" r="54" fill="#2563EB" fill-opacity="0.08" stroke="#2563EB" stroke-width="1.6" stroke-dasharray="4 3"/>
+          <circle cx="22.5" cy="80" r="3.5" fill="#CBD2E1"/>
+          <circle cx="67.5" cy="80" r="6" fill="#2B59C3" stroke="#FFFFFF" stroke-width="1.5"/>
+          <circle cx="112.5" cy="80" r="3.5" fill="#CBD2E1"/>
+          <!-- First dot outside circle: C3 (112.5, 48) is inside (~55), C4 (112.5, 16) is outside! -->
+          <circle cx="112.5" cy="48" r="3.5" fill="#94A3B8"/>
+          <circle cx="112.5" cy="16" r="7" fill="#FFFFFF" stroke="#2563EB" stroke-width="2.6"/>
+          <circle cx="112.5" cy="16" r="2.6" fill="#2563EB"/>
+          <line x1="67.5" y1="80" x2="109" y2="21" stroke="#E03E65" stroke-width="2"/>
+          <circle cx="202.5" cy="16" r="7.5" fill="#F0A500" stroke="#FFFFFF" stroke-width="1.5"/>
+        </g>
+        <text x="159" y="156" text-anchor="middle" font-family="Geist, sans-serif" font-size="11" fill="#086963">Steers early <tspan font-weight="700">before</tspan> hitting the 90° corner!</text>
+      </g>
+    </svg>
+  </div>
+
+  <!-- SECTION 2: SLIDING CIRCLE AT 3 MOMENTS -->
+  <div class="card">
+    <h2>2. Watching the Circle Slide Over Time (t₁ → t₂ → t₃)</h2>
+    <svg viewBox="0 0 1080 218" width="1080" height="218">
+      <!-- t1 -->
+      <g transform="translate(8, 8)">
+        <rect width="340" height="202" rx="10" fill="#FAF8F4" stroke="#E0E3EC"/>
+        <text x="16" y="24" font-family="Geist Mono, monospace" font-size="10.5" font-weight="700" fill="#1B1F3B">t₁ · APPROACHING</text>
+        <g transform="translate(0, -18)">
+        <rect x="200" y="96" width="84" height="60" rx="5" fill="#6D42B5"/>
+        <polyline points="42,162 152,162 152,66 292,66" fill="none" stroke="#94A3B8" stroke-width="2" stroke-dasharray="4 3"/>
+        <circle cx="80" cy="162" r="52" fill="#2563EB" fill-opacity="0.06" stroke="#2563EB" stroke-width="1.5" stroke-dasharray="4 3"/>
+        <line x1="80" y1="162" x2="146" y2="162" stroke="#E03E65" stroke-width="2"/>
+        <circle cx="152" cy="162" r="7" fill="#FFFFFF" stroke="#2563EB" stroke-width="2.5"/>
+        <circle cx="80" cy="162" r="9" fill="#2B59C3" stroke="#FFFFFF" stroke-width="1.8"/>
+        </g>
+        <text x="170" y="191" text-anchor="middle" font-family="Geist, sans-serif" font-size="11" fill="#4A5268">Target is straight ahead → drives fast.</text>
+      </g>
+      <!-- t2 -->
+      <g transform="translate(370, 8)">
+        <rect width="340" height="202" rx="10" fill="#FAF8F4" stroke="#A7E3D8" stroke-width="1.6"/>
+        <text x="16" y="24" font-family="Geist Mono, monospace" font-size="10.5" font-weight="700" fill="#086963">t₂ · PEEKS AROUND CORNER!</text>
+        <g transform="translate(0, -18)">
+        <rect x="200" y="96" width="84" height="60" rx="5" fill="#6D42B5"/>
+        <polyline points="42,162 152,162 152,66 292,66" fill="none" stroke="#94A3B8" stroke-width="2" stroke-dasharray="4 3"/>
+        <path d="M 42,162 L 116,162" fill="none" stroke="#0E9384" stroke-width="3"/>
+        <circle cx="116" cy="162" r="52" fill="#2563EB" fill-opacity="0.06" stroke="#2563EB" stroke-width="1.5" stroke-dasharray="4 3"/>
+        <line x1="116" y1="162" x2="150" y2="122" stroke="#E03E65" stroke-width="2"/>
+        <circle cx="152" cy="118" r="7" fill="#FFFFFF" stroke="#2563EB" stroke-width="2.5"/>
+        <circle cx="116" cy="162" r="9" fill="#2B59C3" stroke="#FFFFFF" stroke-width="1.8"/>
+        </g>
+        <text x="170" y="191" text-anchor="middle" font-family="Geist, sans-serif" font-size="11" fill="#086963">Target jumped up → turns smoothly early!</text>
+      </g>
+      <!-- t3 -->
+      <g transform="translate(732, 8)">
+        <rect width="340" height="202" rx="10" fill="#FAF8F4" stroke="#E0E3EC"/>
+        <text x="16" y="24" font-family="Geist Mono, monospace" font-size="10.5" font-weight="700" fill="#1B1F3B">t₃ · ROUNDED, HEADS TO G</text>
+        <g transform="translate(0, -18)">
+        <rect x="200" y="96" width="84" height="60" rx="5" fill="#6D42B5"/>
+        <polyline points="42,162 152,162 152,66 292,66" fill="none" stroke="#94A3B8" stroke-width="2" stroke-dasharray="4 3"/>
+        <path d="M 42,162 L 112,162 Q 152,162 152,118 L 152,96" fill="none" stroke="#0E9384" stroke-width="3"/>
+        <circle cx="152" cy="96" r="52" fill="#2563EB" fill-opacity="0.06" stroke="#2563EB" stroke-width="1.5" stroke-dasharray="4 3"/>
+        <line x1="152" y1="96" x2="195" y2="68" stroke="#E03E65" stroke-width="2"/>
+        <circle cx="201" cy="66" r="7" fill="#FFFFFF" stroke="#2563EB" stroke-width="2.5"/>
+        <circle cx="152" cy="96" r="9" fill="#2B59C3" stroke="#FFFFFF" stroke-width="1.8"/>
+        <circle cx="292" cy="66" r="9" fill="#F0A500"/>
+        <text x="292" y="70" text-anchor="middle" font-family="Geist, sans-serif" font-size="9.5" font-weight="800" fill="#1B1F3B">G</text>
+        </g>
+        <text x="170" y="191" text-anchor="middle" font-family="Geist, sans-serif" font-size="11" fill="#4A5268">Curves neatly around corner without stopping.</text>
+      </g>
+    </svg>
+  </div>
+
+  <!-- SECTION 3: 3-CASE L_d COMPARISON -->
+  <div class="card">
+    <h2>3. Why <code>L_d = 0.40 m</code>? (Too Small vs. Just Right vs. Too Large)</h2>
+    <svg viewBox="0 0 1080 220" width="1080" height="220">
+      <g transform="translate(8, 8)">
+        <rect width="340" height="204" rx="10" fill="#FAF8F4" stroke="#E0E3EC"/>
+        <text x="16" y="24" font-family="Geist Mono, monospace" font-size="10.5" font-weight="700" fill="#B81D46">TOO SMALL (0.05 m) → WOBBLE</text>
+        <rect x="190" y="102" width="84" height="58" rx="5" fill="#6D42B5"/>
+        <polyline points="42,164 144,164 144,64 292,64" fill="none" stroke="#94A3B8" stroke-width="2" stroke-dasharray="4 3"/>
+        <path d="M 42,164 Q 62,148 82,174 T 122,154 T 144,132 Q 126,108 158,90 T 136,64 T 192,76 T 256,56 L 292,64" fill="none" stroke="#E03E65" stroke-width="2.6" stroke-linecap="round"/>
+        <text x="170" y="189" text-anchor="middle" font-family="Geist, sans-serif" font-size="11" fill="#B81D46">Tiny offset causes jerky left/right swings.</text>
+      </g>
+      <g transform="translate(370, 8)">
+        <rect width="340" height="204" rx="10" fill="#FAF8F4" stroke="#A7E3D8" stroke-width="1.6"/>
+        <text x="16" y="24" font-family="Geist Mono, monospace" font-size="10.5" font-weight="700" fill="#086963">JUST RIGHT (0.40 m) → SMOOTH</text>
+        <rect x="190" y="102" width="84" height="58" rx="5" fill="#6D42B5"/>
+        <polyline points="42,164 144,164 144,64 292,64" fill="none" stroke="#94A3B8" stroke-width="2" stroke-dasharray="4 3"/>
+        <path d="M 42,164 L 112,164 Q 144,164 144,132 L 144,96 Q 144,64 176,64 L 292,64" fill="none" stroke="#0E9384" stroke-width="3" stroke-linecap="round"/>
+        <text x="170" y="189" text-anchor="middle" font-family="Geist, sans-serif" font-size="11" fill="#086963">Smooth arc, clears the obstacle safely.</text>
+      </g>
+      <g transform="translate(732, 8)">
+        <rect width="340" height="204" rx="10" fill="#FAF8F4" stroke="#E0E3EC"/>
+        <text x="16" y="24" font-family="Geist Mono, monospace" font-size="10.5" font-weight="700" fill="#9E400C">TOO LARGE (2.0 m) → CUTS CORNER</text>
+        <rect x="190" y="102" width="84" height="58" rx="5" fill="#6D42B5"/>
+        <polyline points="42,164 144,164 144,64 292,64" fill="none" stroke="#94A3B8" stroke-width="2" stroke-dasharray="4 3"/>
+        <line x1="78" y1="164" x2="292" y2="64" stroke="#C45A1C" stroke-width="2.8" stroke-dasharray="6 4"/>
+        <circle cx="192" cy="112" r="10" fill="#FDECEF" stroke="#E03E65" stroke-width="2"/>
+        <line x1="187" y1="107" x2="197" y2="117" stroke="#B81D46" stroke-width="2.2"/>
+        <line x1="197" y1="107" x2="187" y2="117" stroke="#B81D46" stroke-width="2.2"/>
+        <text x="170" y="189" text-anchor="middle" font-family="Geist, sans-serif" font-size="11" fill="#9E400C">Skips the corner and clips the crate!</text>
+      </g>
+    </svg>
+  </div>
+
+  <!-- SECTION 4: WHICH LECTURE? -->
+  <div class="grid2">
+    <div class="card">
+      <p class="kicker">Which Lecture Is This From?</p>
+      <p class="note">
+        <strong>It is NOT named directly in Lectures 1–8</strong> (no slide mentions "waypoint" or "lookahead").<br>
+        It is the simple practical bridge between <strong>Lecture 6</strong> (grid pathfinding outputs cells) and <strong>Lecture 4</strong> (Inverse Kinematics needs smooth <code>(v, ω)</code>)!
+      </p>
+    </div>
+    <div class="card">
+      <p class="kicker">Course Alternative (Optional Later)</p>
+      <p class="note">
+        In <strong>Lecture 6, Slides 44–46</strong>, the slides teach <strong>Dynamic Window Approach (DWA)</strong> as a more advanced local controller. Our Lookahead <code>LookaheadController</code> is ~20 lines of code (and <code>SpinAndGoController</code> is ~10 lines!), much easier to build and debug first!
+      </p>
+    </div>
+  </div>
+</div>
+</body>
+</html>
