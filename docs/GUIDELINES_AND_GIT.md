@@ -9,11 +9,11 @@
 ### 1. Core Design Rules (OOP & DRY)
 - **One Responsibility per Class:** Each class owns one job (e.g., `DifferentialDriveModel` only does kinematics math; `PygameRenderer` only draws pixels; `WavefrontPlanner` only finds a grid path).
 - **DRY (Don't Repeat Yourself):** Write each robotics equation **once** and reuse it. Both `TrueWorld` and `EncoderOdometry` call the exact same `DifferentialDriveModel`; never copy-paste kinematics formulas into two files.
-- **Hard Information Barrier:** `RobotAgent` must **never** import or store a reference to `TrueWorld`. All data crossing between ground truth and robot belief passes through small immutable dataclasses (`WheelCmd`, `EncoderReading`, `ScanReading`).
+- **Hard Information Barrier:** `RobotAgent` must **never** import or store a reference to `TrueWorld`. All data crossing between ground truth and robot belief passes through small immutable dataclasses (`WheelCommand`, `EncoderReading`, `ScanReading`).
 - **Program to Interfaces:** Planners share one abstract base class (`Planner.plan(mask, start, goal) -> list[Cell] | None`) so switching between Mode 1 (`WavefrontPlanner`) and Mode 2 (`AStarPlanner`) changes **zero** code in `RobotAgent`.
 
 ### 2. Physical Units & No Magic Numbers
-- **SI Units Everywhere:** All simulation logic uses **metres (`m`)**, **seconds (`s`)**, and **radians (`rad`)**. Include the unit in variable or config field names when helpful (e.g., `wheel_radius_m`, `max_range_m`, `dt_s`, `heading_rad`).
+- **SI Units Everywhere:** All simulation logic uses **metres (`m`)**, **seconds (`s`)**, and **radians (`rad`)**. Always include the unit suffix on physical numeric fields (`x_m`, `y_m`, `width_m`, `height_m`, `theta_rad`, `angle_rad`, `range_m`, `left_rad_s`, `right_rad_s`, `dt_s`).
 - **Pixels Live Only in `renderer.py`:** Never multiply by `PIXELS_PER_METER` inside physics, sensors, mapping, or planning.
 - **No Scattered Magic Numbers:** Keep tunable parameters (robot dimensions, noise presets, log-odds weights, thresholds) inside `config.py`, never buried inside loops.
 
@@ -23,6 +23,7 @@
 - **Cite the Lecture Slide in Docstrings:** Put a 1-line comment linking math back to the slides (e.g., `# Lec 4 Slide 21: v = r/2 * (w_r + w_l)`). This turns your code into whiteboard study notes for the TA defense.
 - **No Global Random State:** Always pass an explicit `np.random.Generator` seeded from the run's `seed` so every run and failure case is 100% reproducible.
 - **Fail Loudly, Handle Expected Edge Cases Cleanly:** Raise `ValueError` for invalid inputs (e.g., negative wheel radius), and return `None` cleanly for expected runtime outcomes (e.g., `NO_PATH_FOUND`).
+- **Full, Clear Class Names (No Unnecessary Abbreviations):** Deliberately spell out class names so they are never confusing for either teammate (e.g., `Rectangle` instead of `Rect`, `WheelCommand` instead of `WheelCmd`).
 
 ### 4. Naming & Style Conventions (PEP 8)
 | Item | Style | Example |

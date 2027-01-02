@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Wheel Encoder & Gaussian Noise Visualized</title>
+<link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@500;600;700&family=Geist:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 28px;
+    background: #FAF8F4;
+    color: #1B1F3B;
+    font-family: 'Geist', -apple-system, sans-serif;
+  }
+  .wrap { max-width: 1080px; margin: 0 auto; display: grid; gap: 18px; }
+  .eyebrow {
+    font-family: 'Geist Mono', monospace;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: #2B59C3;
+    text-transform: uppercase;
+    margin: 0 0 4px;
+  }
+  h1 {
+    font-family: 'Instrument Serif', Georgia, serif;
+    font-weight: 400;
+    font-size: 34px;
+    line-height: 1.1;
+    margin: 0 0 4px;
+  }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .card {
+    background: #FFFFFF;
+    border: 1px solid #E0E3EC;
+    border-radius: 14px;
+    padding: 18px 20px;
+  }
+  .kicker {
+    font-family: 'Geist Mono', monospace;
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: #646D85;
+    text-transform: uppercase;
+    margin: 0 0 4px;
+  }
+  h2 {
+    font-family: 'Instrument Serif', Georgia, serif;
+    font-weight: 400;
+    font-size: 24px;
+    margin: 0 0 10px;
+  }
+  svg { display: block; width: 100%; height: auto; }
+  .desc {
+    margin: 12px 0 0;
+    font-size: 13px;
+    color: #4A5268;
+    line-height: 1.5;
+  }
+  .desc strong { color: #1B1F3B; }
+  code {
+    font-family: 'Geist Mono', monospace;
+    font-size: 11.5px;
+    background: #F3F1EC;
+    padding: 1px 5px;
+    border-radius: 4px;
+    color: #1B1F3B;
+  }
+  @media (max-width: 820px) { .grid2 { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div>
+    <p class="eyebrow">Lecture 2 Slide 38 &amp; Lecture 8 · Sensors &amp; Noise</p>
+    <h1>What Is a Wheel Encoder, and Where Does Noise Go?</h1>
+  </div>
+
+  <div class="grid2">
+    <!-- LEFT: WHEEL ENCODER -->
+    <div class="card">
+      <p class="kicker">1. Interoceptive Sensor (Inside the Robot)</p>
+      <h2>How a Wheel Encoder Works</h2>
+      <svg viewBox="0 0 460 280" width="460" height="280">
+        <defs>
+          <marker id="arrDark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+            <path d="M0 0 L10 5 L0 10 z" fill="#1B1F3B"/>
+          </marker>
+          <marker id="arrRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+            <path d="M0 0 L10 5 L0 10 z" fill="#E03E65"/>
+          </marker>
+        </defs>
+        <rect width="460" height="280" rx="10" fill="#FAF8F4"/>
+
+        <!-- Wheel with slotted encoder disc on left -->
+        <g transform="translate(116, 134)">
+          <!-- Rubber tire -->
+          <circle cx="0" cy="0" r="76" fill="#1B1F3B"/>
+          <!-- Encoder disc -->
+          <circle cx="0" cy="0" r="56" fill="#FFFFFF" stroke="#CBD2E1" stroke-width="2"/>
+          <!-- 8 alternating dark slots -->
+          <path d="M0,0 L0,-54 A54,54 0 0,1 38,-38 Z" fill="#2B59C3" opacity="0.85"/>
+          <path d="M0,0 L54,0 A54,54 0 0,1 38,38 Z" fill="#2B59C3" opacity="0.85"/>
+          <path d="M0,0 L0,54 A54,54 0 0,1 -38,38 Z" fill="#2B59C3" opacity="0.85"/>
+          <path d="M0,0 L-54,0 A54,54 0 0,1 -38,-38 Z" fill="#2B59C3" opacity="0.85"/>
+          <!-- Axle hub -->
+          <circle cx="0" cy="0" r="14" fill="#FAF8F4" stroke="#1B1F3B" stroke-width="2.5"/>
+          <!-- Spin arrow -->
+          <path d="M -30 -84 A 88 88 0 0 1 40 -78" fill="none" stroke="#1B1F3B" stroke-width="2" marker-end="url(#arrDark)"/>
+          <text x="4" y="-92" text-anchor="middle" font-family="Geist Mono, monospace" font-size="10" font-weight="700" fill="#1B1F3B">wheel spins (φ̇)</text>
+        </g>
+
+        <!-- Optical/Magnetic Sensor chip reading slots -->
+        <rect x="172" y="114" width="38" height="32" rx="5" fill="#E03E65" stroke="#B81D46" stroke-width="1.8"/>
+        <text x="191" y="134" text-anchor="middle" font-family="Geist Mono, monospace" font-size="8.5" font-weight="700" fill="#FFFFFF">EYE</text>
+        <text x="191" y="106" text-anchor="middle" font-family="Geist Mono, monospace" font-size="9.5" font-weight="700" fill="#B81D46">Sensor</text>
+
+        <!-- Arrow to pulse wave -->
+        <line x1="212" y1="130" x2="246" y2="130" stroke="#E03E65" stroke-width="2" marker-end="url(#arrRed)"/>
+
+        <!-- Digital tick pulse train -->
+        <rect x="252" y="64" width="188" height="62" rx="8" fill="#FFFFFF" stroke="#E0E3EC"/>
+        <text x="346" y="82" text-anchor="middle" font-family="Geist Mono, monospace" font-size="9.5" font-weight="700" fill="#646D85">COUNTS TICKS PER SECOND</text>
+        <polyline points="266,112 266,94 286,94 286,112 306,112 306,94 326,94 326,112 346,112 346,94 366,94 366,112 386,112 386,94 406,94 406,112 426,112" fill="none" stroke="#2B59C3" stroke-width="2.4"/>
+
+        <!-- Output box -->
+        <line x1="346" y1="128" x2="346" y2="152" stroke="#1B1F3B" stroke-width="1.8" marker-end="url(#arrDark)"/>
+        <rect x="252" y="156" width="188" height="58" rx="8" fill="#FFFFFF" stroke="#E0E3EC"/>
+        <text x="346" y="177" text-anchor="middle" font-family="Geist Mono, monospace" font-size="10" font-weight="700" fill="#1B1F3B">EncoderReading</text>
+        <text x="346" y="196" text-anchor="middle" font-family="Geist Mono, monospace" font-size="9.5" fill="#B81D46">left_rad_s, right_rad_s</text>
+
+        <!-- Bottom real-world warning -->
+        <text x="230" y="246" text-anchor="middle" font-family="Geist, sans-serif" font-size="11.2" font-weight="600" fill="#1B1F3B">Real-world problem: wheels slip &amp; tire sizes slightly differ!</text>
+        <text x="230" y="263" text-anchor="middle" font-family="Geist, sans-serif" font-size="10.8" fill="#646D85">So the encoder REPORTS a slightly wrong speed → pose drifts over time.</text>
+      </svg>
+      <p class="desc">
+        Think of a <strong>car speedometer attached to each wheel</strong>. It counts slots turning past a sensor to estimate how fast each wheel spun: <strong>it cannot see walls or the floor</strong>, so slip and tiny errors silently accumulate!
+      </p>
+    </div>
+
+    <!-- RIGHT: GAUSSIAN / NORMAL DISTRIBUTION -->
+    <div class="card">
+      <p class="kicker">2. Normal (Gaussian) Distribution N(μ, σ²)</p>
+      <h2>How We Add Noise Each Tick</h2>
+      <svg viewBox="0 0 460 280" width="460" height="280">
+        <rect width="460" height="280" rx="10" fill="#FAF8F4"/>
+
+        <!-- Axes -->
+        <line x1="34" y1="186" x2="426" y2="186" stroke="#1B1F3B" stroke-width="1.6"/>
+
+        <!-- True speed vertical line -->
+        <line x1="210" y1="42" x2="210" y2="192" stroke="#2B59C3" stroke-width="2" stroke-dasharray="5 4"/>
+        <text x="206" y="36" text-anchor="end" font-family="Geist Mono, monospace" font-size="9.5" font-weight="700" fill="#2B59C3">true speed = 5.0</text>
+
+        <!-- Bias shift arrow -->
+        <line x1="210" y1="196" x2="242" y2="196" stroke="#C45A1C" stroke-width="2.2"/>
+        <text x="226" y="213" text-anchor="middle" font-family="Geist Mono, monospace" font-size="9.5" font-weight="700" fill="#9E400C">bias (+b)</text>
+
+        <!-- Bell curve centered at shifted mean (x=242) -->
+        <path d="M 88,186 C 146,186 176,162 204,108 C 220,76 232,58 242,58 C 252,58 264,76 280,108 C 308,162 338,186 396,186 Z" fill="#E03E65" fill-opacity="0.18" stroke="#E03E65" stroke-width="2.4"/>
+
+        <!-- Spread label (sigma) -->
+        <line x1="204" y1="126" x2="280" y2="126" stroke="#B81D46" stroke-width="1.8"/>
+        <line x1="204" y1="120" x2="204" y2="132" stroke="#B81D46" stroke-width="1.8"/>
+        <line x1="280" y1="120" x2="280" y2="132" stroke="#B81D46" stroke-width="1.8"/>
+        <rect x="218" y="101" width="48" height="18" rx="4" fill="#FFFFFF" stroke="#F4B6C6"/>
+        <text x="242" y="114" text-anchor="middle" font-family="Geist Mono, monospace" font-size="9.5" font-weight="700" fill="#B81D46">± σ</text>
+
+        <!-- Sampled readings dots -->
+        <circle cx="242" cy="186" r="4" fill="#E03E65"/>
+        <circle cx="222" cy="186" r="4" fill="#E03E65"/>
+        <circle cx="268" cy="186" r="4" fill="#E03E65"/>
+        <circle cx="294" cy="186" r="3.5" fill="#E03E65" opacity="0.6"/>
+        <circle cx="174" cy="186" r="3.5" fill="#E03E65" opacity="0.6"/>
+
+        <text x="242" y="50" text-anchor="middle" font-family="Geist Mono, monospace" font-size="9.5" font-weight="700" fill="#B81D46">most readings land here</text>
+
+        <!-- Bottom checklist: ONLY 2 places get noise -->
+        <rect x="34" y="226" width="392" height="44" rx="8" fill="#FFFFFF" stroke="#E0E3EC"/>
+        <text x="230" y="244" text-anchor="middle" font-family="Geist Mono, monospace" font-size="9.8" font-weight="700" fill="#1B1F3B">WHERE NOISE IS ADDED (ONLY 2 PLACES):</text>
+        <text x="230" y="260" text-anchor="middle" font-family="Geist Mono, monospace" font-size="9.5" fill="#4A5268">1) EncoderSensor (every move)   ·   2) RangeSensor (every ray hit)</text>
+      </svg>
+      <p class="desc">
+        <strong>Normal (Gaussian) noise</strong> = a bell curve around the true reading: small errors happen often, huge errors happen rarely. We generate it with your seeded RNG: <code>rng.normal(0.0, sigma)</code>.<br>
+        <strong>Nowhere else!</strong> Kinematics math, OccupancyGrid log-odds, and Wavefront/A* stay 100% deterministic.
+      </p>
+    </div>
+  </div>
+</div>
+</body>
+</html>

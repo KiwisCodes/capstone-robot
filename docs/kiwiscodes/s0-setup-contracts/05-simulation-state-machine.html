@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>SimulationState Diagram (Audited & Fixed)</title>
+<link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@500;600;700&family=Geist:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 32px;
+    background: #FAF8F4;
+    color: #1B1F3B;
+    font-family: 'Geist', -apple-system, sans-serif;
+  }
+  .wrap { max-width: 1120px; margin: 0 auto; }
+  .eyebrow {
+    font-family: 'Geist Mono', monospace;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    color: #545D82;
+    text-transform: uppercase;
+    margin: 0 0 6px;
+  }
+  h1 {
+    font-family: 'Instrument Serif', Georgia, serif;
+    font-weight: 400;
+    font-size: 36px;
+    line-height: 1.1;
+    margin: 0 0 6px;
+  }
+  .sub {
+    margin: 0 0 20px;
+    font-size: 14px;
+    color: #475278;
+  }
+  .card {
+    background: #FFFFFF;
+    border: 1px solid rgba(27,31,59,0.12);
+    border-radius: 12px;
+    padding: 18px 20px;
+  }
+  svg { display: block; width: 100%; height: auto; }
+  .grid {
+    margin-top: 14px;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 10px;
+  }
+  .pill {
+    background: #FFFFFF;
+    border: 1px solid rgba(27,31,59,0.12);
+    border-radius: 8px;
+    padding: 10px 12px;
+  }
+  .pill .name {
+    font-family: 'Geist Mono', monospace;
+    font-size: 11px;
+    font-weight: 700;
+    margin: 0 0 4px;
+  }
+  .pill p {
+    margin: 0;
+    font-size: 11.8px;
+    color: #475278;
+    line-height: 1.4;
+  }
+  code {
+    font-family: 'Geist Mono', monospace;
+    font-size: 10.5px;
+    background: #F3F1EC;
+    padding: 1px 4px;
+    border-radius: 3px;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <p class="eyebrow">STATE MACHINE (FIXED · ZERO CROSSINGS) · SIMULATIONSTATE ENUM · SRC/CORE/TYPES.PY</p>
+  <h1>Simulation Lifecycle State Diagram</h1>
+  <p class="sub">Audited 5-state machine: <code>IDLE</code>, <code>RUNNING</code>, <code>PAUSED</code>, <code>GOAL_REACHED</code>, <code>NO_PATH_FOUND</code>. Invalid goal drops and collisions are handled without extra states.</p>
+
+  <div class="card">
+    <svg viewBox="0 0 1060 568" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="SimulationState state machine diagram with zero line crossings">
+      <defs>
+        <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#475278"/>
+        </marker>
+        <marker id="arr-teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#0A736E"/>
+        </marker>
+        <marker id="arr-rose" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#C4254E"/>
+        </marker>
+        <marker id="arr-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#B45309"/>
+        </marker>
+      </defs>
+
+      <rect width="1060" height="568" fill="#FAF8F4" rx="8"/>
+
+      <!-- GLOBAL RESET BUS at top (y=34) -> IDLE (all states reset via R/N/M/F) -->
+      <path d="M 1018,386 V 44 Q 1018,34 1008,34 H 192 Q 182,34 182,44 V 156" fill="none" stroke="#646D85" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#arr)"/>
+      <line x1="972" y1="386" x2="1018" y2="386" stroke="#646D85" stroke-width="1.2" stroke-dasharray="5,4"/>
+      <path d="M 868,156 V 34" fill="none" stroke="#646D85" stroke-width="1.2" stroke-dasharray="5,4"/>
+      <circle cx="868" cy="34" r="3" fill="#646D85"/>
+      <path d="M 488,156 V 34" fill="none" stroke="#646D85" stroke-width="1.2" stroke-dasharray="5,4"/>
+      <circle cx="488" cy="34" r="3" fill="#646D85"/>
+      <!-- PAUSED reset arrow cleanly exits left to join IDLE feeder -->
+      <path d="M 390,418 H 152 Q 142,418 142,408 V 256" fill="none" stroke="#646D85" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#arr)"/>
+      <rect x="200" y="408" width="136" height="16" rx="3" fill="#FAF8F4"/>
+      <text x="268" y="419" text-anchor="middle" font-family="Geist Mono, monospace" font-size="8.0" fill="#545D82">[R]/[N]/[M]/[F] Reset</text>
+
+      <!-- Reset label pill on top bus -->
+      <rect x="330" y="21" width="440" height="24" rx="5" fill="#FFFFFF" stroke="rgba(27,31,59,0.16)"/>
+      <text x="550" y="36" text-anchor="middle" font-family="Geist Mono, monospace" font-size="8.8" font-weight="600" fill="#475278">from ANY state: [R] Reset · [N] New Seed · [M] Map · [F] Fail Seed</text>
+
+      <!-- Initial dot -> IDLE -->
+      <circle cx="44" cy="206" r="9" fill="#1B1F3B"/>
+      <line x1="53" y1="206" x2="96" y2="206" stroke="#1B1F3B" stroke-width="1.6" marker-end="url(#arr)"/>
+      <text x="74" y="192" text-anchor="middle" font-family="Geist Mono, monospace" font-size="8.3" fill="#545D82">launch</text>
+
+      <!-- IDLE -> RUNNING ([Space] Start) -->
+      <line x1="266" y1="206" x2="388" y2="206" stroke="#0A736E" stroke-width="1.8" marker-end="url(#arr-teal)"/>
+      <rect x="278" y="182" width="98" height="16" rx="3" fill="#FAF8F4"/>
+      <text x="327" y="193" text-anchor="middle" font-family="Geist Mono, monospace" font-size="8.8" font-weight="600" fill="#0A736E">[Space] Start</text>
+
+      <!-- IDLE -> PAUSED ([S] Step +1 runs 1 tick, stays paused) -->
+      <path d="M 182,256 V 364 Q 182,374 192,374 H 388" fill="none" stroke="#475278" stroke-width="1.4" marker-end="url(#arr)"/>
+      <rect x="218" y="356" width="144" height="16" rx="3" fill="#FAF8F4"/>
+      <text x="290" y="367" text-anchor="middle" font-family="Geist Mono, monospace" font-size="8.4" fill="#475278">[S] 1 tick (stay paused)</text>
+
+      <!-- RUNNING self-loop: tick(dt) (shifted right to x=512..562 so top reset line at x=488 stays clear!) -->
+      <path d="M 516,156 V 114 Q 516,104 526,104 H 558 Q 568,104 568,114 V 156" fill="none" stroke="#0A736E" stroke-width="1.4" marker-end="url(#arr-teal)"/>
+      <rect x="498" y="84" width="148" height="16" rx="3" fill="#FAF8F4"/>
+      <text x="572" y="95" text-anchor="middle" font-family="Geist Mono, monospace" font-size="8.3" font-weight="600" fill="#0A736E">tick(dt): Sense-Plan-Act</text>
+
+      <!-- RUNNING <-> PAUSED -->
+      <line x1="452" y1="256" x2="452" y2="342" stroke="#475278" stroke-width="1.5" marker-end="url(#arr)"/>
+      <rect x="358" y="290" width="88" height="16" rx="3" fill="#FAF8F4"/>
+      <text x="402" y="301" text-anchor="middle" font-family="Geist Mono, monospace" font-size="8.5" fill="#475278">[Space] Pause</text>
+
+      <line x1="528" y1="342" x2="528" y2="256" stroke="#0A736E" stroke-width="1.5" marker-end="url(#arr-teal)"/>
+      <rect x="534" y="290" width="90" height="16" rx="3" fill="#FAF8F4"/>
+      <text x="579" y="301" text-anchor="middle" font-family="Geist Mono, monospace" font-size="8.4" font-weight="600" fill="#0A736E">[Space] Resume</text>
+
+      <!-- PAUSED self-loop ([S] Step +1 tick) -->
+      <path d="M 456,432 V 458 Q 456,468 466,468 H 514 Q 524,468 524,458 V 432" fill="none" stroke="#475278" stroke-width="1.3" marker-end="url(#arr)"/>
+      <text x="490" y="483" text-anchor="middle" font-family="Geist Mono, monospace" font-size="8.3" fill="#475278">[S] Step +1 tick (or drag G: replan on resume)</text>
+
+      <!-- RUNNING -> GOAL_REACHED (y=172, clean straight) -->
+      <line x1="590" y1="172" x2="762" y2="172" stroke="#B45309" stroke-width="1.7" marker-end="url(#arr-amber)"/>
+      <rect x="614" y="151" width="124" height="16" rx="3" fill="#FAF8F4"/>
+      <text x="676" y="162" text-anchor="middle" font-family="Geist Mono, monospace" font-size="8.3" font-weight="600" fill="#B45309">dist &lt; goal_tol_m</text>
+
+      <!-- GOAL_REACHED -> RUNNING (y=204, clean straight) -->
+      <line x1="762" y1="204" x2="590" y2="204" stroke="#0A736E" stroke-width="1.4" stroke-dasharray="5,4" marker-end="url(#arr-teal)"/>
+      <rect x="614" y="209" width="124" height="15" rx="3" fill="#FAF8F4"/>
+      <text x="676" y="220" text-anchor="middle" font-family="Geist Mono, monospace" font-size="8.2" fill="#0A736E">drag G (free cell)</text>
+
+      <!-- RUNNING -> NO_PATH_FOUND (outer elbow x=708, ZERO CROSSING) -->
+      <path d="M 590,234 H 698 Q 708,234 708,244 V 360 Q 708,370 718,370 H 762" fill="none" stroke="#C4254E" stroke-width="1.7" marker-end="url(#arr-rose)"/>
+      <rect x="714" y="290" width="84" height="16" rx="3" fill="#FAF8F4"/>
+      <text x="756" y="301" text-anchor="middle" font-family="Geist Mono, monospace" font-size="8.0" font-weight="600" fill="#C4254E">plan() is None</text>
+
+      <!-- NO_PATH_FOUND -> RUNNING (inner elbow x=648, strictly left of x=708 and strictly below y=370 -> ZERO CROSSING!) -->
+      <path d="M 762,406 H 658 Q 648,406 648,396 V 262 Q 648,252 638,252 H 590" fill="none" stroke="#0A736E" stroke-width="1.4" stroke-dasharray="5,4" marker-end="url(#arr-teal)"/>
+      <rect x="656" y="414" width="94" height="16" rx="3" fill="#FAF8F4"/>
+      <text x="703" y="425" text-anchor="middle" font-family="Geist Mono, monospace" font-size="8.2" fill="#0A736E">drag G or [P]</text>
+
+      <!-- Bottom explanatory notes (2 wrapped lines, no clipping!) -->
+      <rect x="98" y="494" width="874" height="64" rx="8" fill="#FFFFFF" stroke="rgba(27,31,59,0.12)"/>
+      <text x="118" y="514" font-family="Geist Mono, monospace" font-size="9.2" font-weight="700" fill="#C4254E">WHY ONLY THESE 5 STATES? (NO COLLIDED / PLANNING / STUCK / INVALID_GOAL)</text>
+      <text x="118" y="532" font-family="Geist, sans-serif" font-size="11.5" fill="#475278">Collision stops motion in TrueWorld while staying <tspan font-weight="600" fill="#1B1F3B">RUNNING</tspan> (for the drift demo). Planning runs inside 1 tick (&lt;5 ms).</text>
+      <text x="118" y="548" font-family="Geist, sans-serif" font-size="11.5" fill="#475278">Goal drops inside known walls are ignored. Pressing <tspan font-family="Geist Mono, monospace">[Space]</tspan> in <tspan font-weight="600" fill="#1B1F3B">GOAL_REACHED</tspan> / <tspan font-weight="600" fill="#1B1F3B">NO_PATH_FOUND</tspan> does nothing (drag G or reset).</text>
+
+      <!-- STATE BOXES -->
+      <!-- 1. IDLE (y=158..256) -->
+      <rect x="98" y="158" width="168" height="98" rx="10" fill="#FFFFFF" stroke="#1B1F3B" stroke-width="1.6"/>
+      <text x="182" y="182" text-anchor="middle" font-family="Geist Mono, monospace" font-size="8" font-weight="600" fill="#545D82" letter-spacing="0.09em">INITIAL · NOT ACTIVE</text>
+      <text x="182" y="207" text-anchor="middle" font-family="Geist Mono, monospace" font-size="15" font-weight="700" fill="#1B1F3B">IDLE</text>
+      <text x="182" y="229" text-anchor="middle" font-family="Geist, sans-serif" font-size="10.5" fill="#475278">At start S · clock = 0.0 s</text>
+      <text x="182" y="244" text-anchor="middle" font-family="Geist, sans-serif" font-size="10" fill="#646D85">Wheels = (0, 0)</text>
+
+      <!-- 2. RUNNING (y=158..256) -->
+      <rect x="390" y="158" width="200" height="98" rx="10" fill="#ECFDF9" stroke="#0A736E" stroke-width="1.8"/>
+      <text x="490" y="182" text-anchor="middle" font-family="Geist Mono, monospace" font-size="8" font-weight="700" fill="#0A736E" letter-spacing="0.09em">ACTIVE LOOP</text>
+      <text x="490" y="207" text-anchor="middle" font-family="Geist Mono, monospace" font-size="15" font-weight="700" fill="#065F5B">RUNNING</text>
+      <text x="490" y="229" text-anchor="middle" font-family="Geist, sans-serif" font-size="10.5" fill="#086963">Ticks advance every dt_s</text>
+      <text x="490" y="244" text-anchor="middle" font-family="Geist, sans-serif" font-size="10" fill="#0A736E">Controller drives wheels</text>
+
+      <!-- 3. PAUSED (y=344..432) -->
+      <rect x="390" y="344" width="200" height="88" rx="10" fill="#FFFFFF" stroke="#545D82" stroke-width="1.6"/>
+      <text x="490" y="366" text-anchor="middle" font-family="Geist Mono, monospace" font-size="8" font-weight="600" fill="#545D82" letter-spacing="0.09em">FROZEN MID-RUN</text>
+      <text x="490" y="390" text-anchor="middle" font-family="Geist Mono, monospace" font-size="15" font-weight="700" fill="#1B1F3B">PAUSED</text>
+      <text x="490" y="411" text-anchor="middle" font-family="Geist, sans-serif" font-size="10.5" fill="#475278">Keeps map, path &amp; pose</text>
+
+      <!-- 4. GOAL_REACHED (y=158..244) -->
+      <rect x="764" y="158" width="208" height="86" rx="10" fill="#FFFBEB" stroke="#B45309" stroke-width="1.8"/>
+      <text x="868" y="180" text-anchor="middle" font-family="Geist Mono, monospace" font-size="8" font-weight="700" fill="#B45309" letter-spacing="0.09em">STOPPED · RECOVERABLE</text>
+      <text x="868" y="203" text-anchor="middle" font-family="Geist Mono, monospace" font-size="14" font-weight="700" fill="#92400E">GOAL_REACHED</text>
+      <text x="868" y="224" text-anchor="middle" font-family="Geist, sans-serif" font-size="10.5" fill="#92400E">Wheels = (0, 0)</text>
+
+      <!-- 5. NO_PATH_FOUND (y=344..432) -->
+      <rect x="764" y="344" width="208" height="88" rx="10" fill="#FEF2F4" stroke="#C4254E" stroke-width="1.8"/>
+      <text x="868" y="366" text-anchor="middle" font-family="Geist Mono, monospace" font-size="8" font-weight="700" fill="#C4254E" letter-spacing="0.09em">SAFE STOP · RECOVERABLE</text>
+      <text x="868" y="390" text-anchor="middle" font-family="Geist Mono, monospace" font-size="14" font-weight="700" fill="#9F1239">NO_PATH_FOUND</text>
+      <text x="868" y="411" text-anchor="middle" font-family="Geist, sans-serif" font-size="10.5" fill="#9F1239">Wheels = (0, 0)</text>
+    </svg>
+  </div>
+
+  <div class="grid">
+    <div class="pill"><p class="name" style="color:#1B1F3B">IDLE</p><p>Loaded &amp; waiting to start. Optional if you prefer starting directly in <code>PAUSED</code>.</p></div>
+    <div class="pill"><p class="name" style="color:#0A736E">RUNNING</p><p>Full <code>Sense-Plan-Act</code> tick runs every <code>0.05 s</code>.</p></div>
+    <div class="pill"><p class="name" style="color:#545D82">PAUSED</p><p>Mid-run freeze. Dragging <code>G</code> stays paused and marks replan pending.</p></div>
+    <div class="pill"><p class="name" style="color:#B45309">GOAL_REACHED</p><p>Arrived cleanly. Dragging <code>G</code> wakes it back to <code>RUNNING</code>.</p></div>
+    <div class="pill"><p class="name" style="color:#C4254E">NO_PATH_FOUND</p><p>Safe stop when planner returns <code>None</code>. Drag <code>G</code> or hit <code>[P]</code>.</p></div>
+  </div>
+</div>
+</body>
+</html>
