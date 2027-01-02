@@ -69,7 +69,7 @@
   <g text-anchor="end"><text class="m" x="42" y="504">0</text><text class="m" x="42" y="384">2</text><text class="m" x="42" y="264">4</text><text class="m" x="42" y="144">6</text><text class="m" x="42" y="24">8</text></g>
   <text class="m" x="410" y="546" text-anchor="middle">x (m)</text><text class="m" x="8" y="204">y (m)</text>
 </svg>
-<figcaption>The real output of <code>make_map(42)</code>, to scale. Boxes may overlap each other, but none enters the two dashed circles.</figcaption>
+<figcaption>The real output of <code>make_obstacles(42)</code>, to scale. Boxes may overlap each other, but none enters the two dashed circles.</figcaption>
 </figure>
 
 <h2>1. What each constant means</h2>
@@ -90,7 +90,7 @@
 
 <h2>2. Clamping: finding the closest point on a box</h2>
 <p><b>Clamping</b> means keeping a number inside a range. If it is already inside, leave it alone. If it is outside, move it to the nearest end.</p>
-<pre>closest_x = max(rect.x, min(pointX, rect.x + rect.width))</pre>
+<pre>closest_x = max(rect.x_m, min(pointX, rect.x_m + rect.width_m))</pre>
 <p>Here the range is the box, from its left edge to its right edge. Take a box from x = 4 to x = 5:</p>
 <figure>
 <svg viewBox="0 0 740 320" role="img" aria-label="Three cases: a point left of the box, inside its range, and right of it">
