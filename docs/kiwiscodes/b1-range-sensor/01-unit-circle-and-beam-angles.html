@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Unit Circle, Robot Heading & Lidar Beam Angles</title>
+<link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@500;600;700&family=Geist:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 26px 28px 42px;
+    background: #FAF8F4;
+    color: #1B1F3B;
+    font-family: 'Geist', -apple-system, sans-serif;
+    line-height: 1.5;
+  }
+  .wrap { max-width: 1120px; margin: 0 auto; display: grid; gap: 16px; }
+  .eyebrow {
+    font-family: 'Geist Mono', monospace;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: #2B59C3;
+    text-transform: uppercase;
+    margin: 0 0 4px;
+  }
+  h1 {
+    font-family: 'Instrument Serif', Georgia, serif;
+    font-weight: 400;
+    font-size: 35px;
+    line-height: 1.1;
+    margin: 0 0 6px;
+  }
+  h2 {
+    font-family: 'Instrument Serif', Georgia, serif;
+    font-weight: 400;
+    font-size: 22px;
+    margin: 0 0 8px;
+  }
+  .sub { margin: 0; font-size: 13.5px; color: #4A5268; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .card {
+    background: #FFFFFF;
+    border: 1px solid #E0E3EC;
+    border-radius: 14px;
+    padding: 16px 20px;
+  }
+  svg { display: block; width: 100%; height: auto; }
+  code {
+    font-family: 'Geist Mono', monospace;
+    font-size: 11px;
+    background: #F3F1EC;
+    padding: 1px 5px;
+    border-radius: 4px;
+  }
+  .note { margin: 8px 0 0; font-size: 12.5px; color: #4A5268; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div>
+    <p class="eyebrow">B1 RangeSensor · Math &amp; Physics Unit Circle (Y-Up, CCW Positive)</p>
+    <h1>Unit Circle, <code>theta_rad</code> &amp; <code>world_angle</code></h1>
+    <p class="sub"><strong>0 rad points RIGHT (+X)</strong>, NOT up! Positive angles turn <strong>counter-clockwise (LEFT)</strong>; negative angles turn <strong>clockwise (RIGHT)</strong>.</p>
+  </div>
+
+  <div class="grid2">
+    <!-- PANEL 1: STANDARD PHYSICS UNIT CIRCLE (WORLD FRAME) -->
+    <div class="card">
+      <h2>1. World Unit Circle (Where Is 0 rad?)</h2>
+      <svg viewBox="0 0 500 320" width="500" height="320">
+        <defs>
+          <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L10 5 L0 9 z" fill="#475278"/></marker>
+          <marker id="arr-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L10 5 L0 9 z" fill="#0A736E"/></marker>
+          <marker id="arr-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L10 5 L0 9 z" fill="#C4254E"/></marker>
+        </defs>
+        <rect width="500" height="320" fill="#FAF8F4" rx="8"/>
+        <!-- Axes centered at (240, 160) -->
+        <line x1="70" y1="160" x2="420" y2="160" stroke="#94A3B8" stroke-width="1.3" marker-end="url(#arr)"/>
+        <line x1="240" y1="295" x2="240" y2="28" stroke="#94A3B8" stroke-width="1.3" marker-end="url(#arr)"/>
+        <text x="428" y="164" font-family="Geist Mono, monospace" font-size="11" font-weight="700" fill="#1B1F3B">+X</text>
+        <text x="240" y="19" text-anchor="middle" font-family="Geist Mono, monospace" font-size="11" font-weight="700" fill="#1B1F3B">+Y</text>
+
+        <!-- Unit circle r=105 -->
+        <circle cx="240" cy="160" r="105" fill="#FFFFFF" fill-opacity="0.7" stroke="#CBD5E1" stroke-width="1.8"/>
+
+        <!-- 4 cardinal points -->
+        <circle cx="345" cy="160" r="5.5" fill="#2B59C3"/>
+        <text x="355" y="148" font-family="Geist Mono, monospace" font-size="10.5" font-weight="700" fill="#2B59C3">0 rad (0°)</text>
+        <text x="355" y="177" font-family="Geist, sans-serif" font-size="10" fill="#475278">cos=1, sin=0</text>
+
+        <circle cx="240" cy="55" r="5.5" fill="#0A736E"/>
+        <text x="252" y="49" font-family="Geist Mono, monospace" font-size="10.5" font-weight="700" fill="#0A736E">+π/2 (+90°)</text>
+        <text x="252" y="63" font-family="Geist, sans-serif" font-size="10" fill="#086963">LEFT (CCW +)</text>
+
+        <circle cx="135" cy="160" r="5.5" fill="#475278"/>
+        <text x="126" y="148" text-anchor="end" font-family="Geist Mono, monospace" font-size="10.5" font-weight="700" fill="#475278">π (180°)</text>
+        <text x="126" y="177" text-anchor="end" font-family="Geist, sans-serif" font-size="10" fill="#64748B">behind</text>
+
+        <circle cx="240" cy="265" r="5.5" fill="#C4254E"/>
+        <text x="252" y="272" font-family="Geist Mono, monospace" font-size="10.5" font-weight="700" fill="#C4254E">-π/2 (-90°)</text>
+        <text x="252" y="286" font-family="Geist, sans-serif" font-size="10" fill="#9F1239">RIGHT (CW -)</text>
+
+        <!-- Curved sweep arrows -->
+        <path d="M 326,142 A 88,88 0 0,0 258,74" fill="none" stroke="#0A736E" stroke-width="2.2" marker-end="url(#arr-g)"/>
+        <text x="307" y="96" font-family="Geist Mono, monospace" font-size="9.5" font-weight="700" fill="#0A736E">+ angle (CCW)</text>
+
+        <path d="M 326,178 A 88,88 0 0,1 258,246" fill="none" stroke="#C4254E" stroke-width="2.2" marker-end="url(#arr-r)"/>
+        <text x="307" y="226" font-family="Geist Mono, monospace" font-size="9.5" font-weight="700" fill="#C4254E">- angle (CW)</text>
+
+        <!-- Center robot facing 0 rad -->
+        <circle cx="240" cy="160" r="18" fill="#2B59C3" stroke="#FFFFFF" stroke-width="2"/>
+        <line x1="240" y1="160" x2="270" y2="160" stroke="#1B1F3B" stroke-width="3.2" stroke-linecap="round"/>
+      </svg>
+      <p class="note">So <code>start = -fov_rad / 2 = -π/2 (-90°)</code> begins on the robot's <strong>RIGHT</strong>, and sweeps counter-clockwise past <code>0°</code> (nose) to <code>+90°</code> (robot's <strong>LEFT</strong>).</p>
+    </div>
+
+    <!-- PANEL 2: WORLD ANGLE = THETA + REL_ANGLE -->
+    <div class="card">
+      <h2>2. Example: <code>world_angle = theta_rad + rel_angle</code></h2>
+      <svg viewBox="0 0 500 320" width="500" height="320">
+        <defs>
+          <marker id="a2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L10 5 L0 9 z" fill="#475278"/></marker>
+          <marker id="a2-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L10 5 L0 9 z" fill="#2B59C3"/></marker>
+          <marker id="a2-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L10 5 L0 9 z" fill="#0A736E"/></marker>
+        </defs>
+        <rect width="500" height="320" fill="#FAF8F4" rx="8"/>
+        <!-- Axes at (230, 190) -->
+        <line x1="70" y1="190" x2="430" y2="190" stroke="#94A3B8" stroke-width="1.2" marker-end="url(#a2)"/>
+        <line x1="230" y1="295" x2="230" y2="32" stroke="#94A3B8" stroke-width="1.2" marker-end="url(#a2)"/>
+        <text x="438" y="194" font-family="Geist Mono, monospace" font-size="10.5" font-weight="700" fill="#1B1F3B">+X (0°)</text>
+
+        <!-- 180° lidar arc rotated by +30° -> spans -60° (right) to +120° (left) -->
+        <!-- x = cx + r*cos(a), y = cy - r*sin(a) (SVG Y is down) -->
+        <!-- r=118: -60° -> (289, 292.2); +120° -> (171, 87.8) -->
+        <path d="M 230,190 L 289,292 A 118,118 0 0,0 171,88 Z" fill="#CCFBF1" fill-opacity="0.55" stroke="#0A736E" stroke-width="1.6"/>
+
+        <!-- Draw sample beams inside rotated arc -->
+        <g id="beams"></g>
+
+        <!-- Robot nose at theta = +30°: (230 + 118*0.866, 190 - 118*0.5) = (332.2, 131) -->
+        <line x1="230" y1="190" x2="332" y2="131" stroke="#2B59C3" stroke-width="3" marker-end="url(#a2-b)"/>
+        <text x="342" y="128" font-family="Geist Mono, monospace" font-size="9.8" font-weight="700" fill="#2B59C3">i=9 (nose)</text>
+        <text x="342" y="142" font-family="Geist Mono, monospace" font-size="9" fill="#475278">30° + 0° = 30°</text>
+
+        <!-- Leftmost beam i=18 (+90° rel -> 120° world) -->
+        <line x1="230" y1="190" x2="171" y2="88" stroke="#0A736E" stroke-width="2.6" marker-end="url(#a2-g)"/>
+        <text x="150" y="54" text-anchor="middle" font-family="Geist Mono, monospace" font-size="9.5" font-weight="700" fill="#065F5B">i=18 (LEFT)</text>
+        <text x="150" y="67" text-anchor="middle" font-family="Geist Mono, monospace" font-size="9" fill="#086963">30° + 90° = 120°</text>
+
+        <!-- Rightmost beam i=0 (-90° rel -> -60° world) -->
+        <line x1="230" y1="190" x2="289" y2="292" stroke="#C4254E" stroke-width="2.6"/>
+        <text x="300" y="290" font-family="Geist Mono, monospace" font-size="9.5" font-weight="700" fill="#9F1239">i=0 (RIGHT)</text>
+        <text x="300" y="303" font-family="Geist Mono, monospace" font-size="9" fill="#C4254E">30° + (-90°) = -60°</text>
+
+        <!-- theta arc from 0° to 30° -->
+        <path d="M 284,190 A 54,54 0 0,0 277,163" fill="none" stroke="#2B59C3" stroke-width="2"/>
+        <text x="292" y="176" font-family="Geist Mono, monospace" font-size="9.5" font-weight="700" fill="#2B59C3">θ = 30°</text>
+
+        <!-- Robot body -->
+        <circle cx="230" cy="190" r="18" fill="#2B59C3" stroke="#FFFFFF" stroke-width="2"/>
+        <line x1="230" y1="190" x2="255" y2="175" stroke="#1B1F3B" stroke-width="3.2" stroke-linecap="round"/>
+      </svg>
+      <p class="note"><strong>19 beams (<code>i = 0..18</code>) → 18 gaps</strong> (<code>180° / 18 = 10°</code> each). We store <code>rel_angle</code> in <code>BeamReading</code>, and use <code>world_angle</code> to cast the ray.</p>
+    </div>
+  </div>
+</div>
+
+<script>
+  const g = document.getElementById("beams");
+  const NS = "http://www.w3.org/2000/svg";
+  const cx = 230, cy = 190, r = 118;
+  for (let i = 1; i < 18; i++) {
+    if (i === 9) continue;
+    const deg = 30 + (-90 + i * 10);
+    const rad = deg * Math.PI / 180;
+    const line = document.createElementNS(NS, "line");
+    line.setAttribute("x1", cx);
+    line.setAttribute("y1", cy);
+    line.setAttribute("x2", (cx + r * Math.cos(rad)).toFixed(1));
+    line.setAttribute("y2", (cy - r * Math.sin(rad)).toFixed(1));
+    line.setAttribute("stroke", "#0E9384");
+    line.setAttribute("stroke-width", "1.1");
+    line.setAttribute("opacity", "0.55");
+    g.appendChild(line);
+  }
+</script>
+</body>
+</html>
