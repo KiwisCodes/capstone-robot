@@ -62,9 +62,9 @@
     <rect class="obs" x="4.324" y="2.094" width="0.899" height="0.883"/>
     <rect class="obs" x="2.297" y="0.154" width="0.809" height="0.484"/>
   </g>
-  <circle class="keep" cx="110" cy="440" r="36"/><circle class="robot" cx="110" cy="440" r="12"/>
-  <circle class="keep" cx="710" cy="80" r="36"/><circle cx="710" cy="80" r="5" fill="#0A736E"/>
-  <text x="152" y="444">START (1, 1)</text><text x="710" y="134" text-anchor="middle">GOAL (11, 7)</text>
+  <circle class="keep" cx="110" cy="440" r="48"/><circle class="robot" cx="110" cy="440" r="12"/>
+  <circle class="keep" cx="710" cy="80" r="48"/><circle cx="710" cy="80" r="5" fill="#0A736E"/>
+  <text x="168" y="444">START (1, 1)</text><text x="710" y="146" text-anchor="middle">GOAL (11, 7)</text>
   <g class="m" text-anchor="middle"><text class="m" x="50" y="522">0</text><text class="m" x="170" y="522">2</text><text class="m" x="290" y="522">4</text><text class="m" x="410" y="522">6</text><text class="m" x="530" y="522">8</text><text class="m" x="650" y="522">10</text><text class="m" x="770" y="522">12</text></g>
   <g text-anchor="end"><text class="m" x="42" y="504">0</text><text class="m" x="42" y="384">2</text><text class="m" x="42" y="264">4</text><text class="m" x="42" y="144">6</text><text class="m" x="42" y="24">8</text></g>
   <text class="m" x="410" y="546" text-anchor="middle">x (m)</text><text class="m" x="8" y="204">y (m)</text>
@@ -73,19 +73,20 @@
 </figure>
 
 <h2>1. What each constant means</h2>
+<p>The <code>MAP.</code> values come from <code>MapConfig</code> in <code>src/core/config.py</code>, so they can be changed in one place. The others are in <code>maps.py</code>.</p>
 <div class="scroll"><table>
 <tr><th>Constant</th><th>Value</th><th>Meaning</th></tr>
-<tr><td><code>MAP_WIDTH</code></td><td>12</td><td>Size of the building along x</td></tr>
-<tr><td><code>MAP_HEIGHT</code></td><td>8</td><td>Size of the building along y</td></tr>
-<tr><td><code>WALL_THICKNESS</code></td><td>0.1</td><td>The short side of every wall. It is also where free floor begins, just after the left and bottom walls</td></tr>
-<tr><td><code>LAST_VALID_WIDTH_VALUE</code></td><td>12 − 0.1 = 11.9</td><td>The x where free floor ends and the right wall begins</td></tr>
-<tr><td><code>LAST_VALID_HEIGHT_VALUE</code></td><td>8 − 0.1 = 7.9</td><td>The y where free floor ends and the top wall begins</td></tr>
+<tr><td><code>MAP.width_m</code></td><td>12</td><td>Size of the building along x</td></tr>
+<tr><td><code>MAP.height_m</code></td><td>8</td><td>Size of the building along y</td></tr>
+<tr><td><code>MAP.wall_thickness_m</code></td><td>0.1</td><td>The short side of every wall. It is also where free floor begins, just after the left and bottom walls</td></tr>
+<tr><td><code>INNER_RIGHT</code></td><td>12 − 0.1 = 11.9</td><td>The x where free floor ends and the right wall begins</td></tr>
+<tr><td><code>INNER_TOP</code></td><td>8 − 0.1 = 7.9</td><td>The y where free floor ends and the top wall begins</td></tr>
 <tr><td><code>START</code></td><td>Pose(1, 1, 0)</td><td>Where the robot's centre begins. The last 0 is its heading: facing right, along +x</td></tr>
 <tr><td><code>GOAL</code></td><td>(11, 7)</td><td>The point the robot must reach</td></tr>
-<tr><td><code>OBSTACLE_COUNT</code></td><td>12</td><td>How many random boxes to place</td></tr>
-<tr><td><code>OBSTACLE_MIN_SIZE</code></td><td>0.4</td><td>Shortest side a box can have. For scale, the robot is 0.40 m across</td></tr>
-<tr><td><code>OBSTACLE_MAX_SIZE</code></td><td>1.0</td><td>Longest side a box can have</td></tr>
-<tr><td><code>KEEP_OUT_RADIUS</code></td><td>0.6</td><td>Free space kept around the start and the goal</td></tr>
+<tr><td><code>MAP.obstacle_count</code></td><td>12</td><td>How many random boxes to place</td></tr>
+<tr><td><code>MAP.obstacle_min_size_m</code></td><td>0.4</td><td>Shortest side a box can have. For scale, the robot is 0.40 m across</td></tr>
+<tr><td><code>MAP.obstacle_max_size_m</code></td><td>1.0</td><td>Longest side a box can have</td></tr>
+<tr><td><code>MAP.keep_out_radius_m</code></td><td>0.8</td><td>Free space kept around the start and the goal</td></tr>
 </table></div>
 
 <h2>2. Clamping: finding the closest point on a box</h2>
@@ -136,10 +137,10 @@
 </figure>
 
 <h2>3. Choosing a box: width and height, then x and y</h2>
-<pre>width  = rng.uniform(OBSTACLE_MIN_SIZE, OBSTACLE_MAX_SIZE)
-height = rng.uniform(OBSTACLE_MIN_SIZE, OBSTACLE_MAX_SIZE)
-x = rng.uniform(WALL_THICKNESS, LAST_VALID_WIDTH_VALUE - width)
-y = rng.uniform(WALL_THICKNESS, LAST_VALID_HEIGHT_VALUE - height)</pre>
+<pre>width  = rng.uniform(MAP.obstacle_min_size_m, MAP.obstacle_max_size_m)
+height = rng.uniform(MAP.obstacle_min_size_m, MAP.obstacle_max_size_m)
+x = rng.uniform(MAP.wall_thickness_m, INNER_RIGHT - width)
+y = rng.uniform(MAP.wall_thickness_m, INNER_TOP - height)</pre>
 <p><code>(x, y)</code> is the box's <b>bottom-left corner</b>, and the box grows right and up from it. So the largest allowed x depends on how wide the box is. That is why the size is chosen first.</p>
 <figure>
 <svg viewBox="0 0 860 290" role="img" aria-label="Allowed x range for a box one metre wide, and a box that goes through the right wall">
@@ -157,23 +158,23 @@ y = rng.uniform(WALL_THICKNESS, LAST_VALID_HEIGHT_VALUE - height)</pre>
 <figcaption>y works the same way, with <code>height</code> and 7.9.</figcaption>
 </figure>
 <ul>
-<li><b>Smallest x</b> is <code>WALL_THICKNESS</code>: the box starts right after the left wall.</li>
-<li><b>Largest x</b> is <code>LAST_VALID_WIDTH_VALUE - width</code>: the box's right edge just touches the right wall.</li>
+<li><b>Smallest x</b> is <code>MAP.wall_thickness_m</code>: the box starts right after the left wall.</li>
+<li><b>Largest x</b> is <code>INNER_RIGHT - width</code>: the box's right edge just touches the right wall.</li>
 </ul>
 
-<h2>4. <code>KEEP_OUT_RADIUS</code>: keep the box or try again</h2>
-<pre>if start_distance &gt;= KEEP_OUT_RADIUS and goal_distance &gt;= KEEP_OUT_RADIUS:
+<h2>4. <code>MAP.keep_out_radius_m</code>: keep the box or try again</h2>
+<pre>if start_distance &gt;= MAP.keep_out_radius_m and goal_distance &gt;= MAP.keep_out_radius_m:
     boxes.append(box)</pre>
-<p>A box can fit inside the walls and still land on the robot or cover the goal. So each box must be at least 0.6 m from the start <b>and</b> from the goal. The distance comes from <code>distance_to_rectangle</code> in section 2.</p>
+<p>A box can fit inside the walls and still land on the robot or cover the goal. So each box must be at least 0.8 m from the start <b>and</b> from the goal. The distance comes from <code>distance_to_rectangle</code> in section 2.</p>
 <figure>
-<svg viewBox="0 0 740 280" role="img" aria-label="Around the start, one box is kept and one is rejected">
-  <circle class="keep" cx="230" cy="180" r="72"/><circle class="robot" cx="230" cy="180" r="24"/><circle cx="230" cy="180" r="3" fill="#1B1F3B"/>
+<svg viewBox="0 0 740 310" role="img" aria-label="Around the start, one box is kept and one is rejected">
+  <circle class="keep" cx="230" cy="180" r="96"/><circle class="robot" cx="230" cy="180" r="24"/><circle cx="230" cy="180" r="3" fill="#1B1F3B"/>
   <rect class="ghost" x="200" y="84" width="60" height="60"/><path class="lb" d="M230 180V144"/>
-  <text class="b" x="190" y="98" text-anchor="end">0.3 m: rejected</text>
+  <text class="b" x="166" y="82" text-anchor="end">0.3 m: rejected</text>
   <rect class="obs" x="350" y="144" width="72" height="72"/><path class="lg" d="M230 180H350"/>
   <text class="g" x="434" y="184">1.0 m: kept</text>
-  <path class="ln dash" d="M230 180 179 231"/><text class="m" x="168" y="250" text-anchor="end">0.6 m</text>
-  <text class="m" x="230" y="272" text-anchor="middle">robot radius 0.20 m</text>
+  <path class="ln dash" d="M230 180 162 248"/><text class="m" x="152" y="266" text-anchor="end">0.8 m</text>
+  <text class="m" x="230" y="300" text-anchor="middle">robot radius 0.20 m</text>
 </svg>
 <figcaption>Distances are measured from the robot's centre to the closest point of the box.</figcaption>
 </figure>
@@ -183,7 +184,7 @@ y = rng.uniform(WALL_THICKNESS, LAST_VALID_HEIGHT_VALUE - height)</pre>
 <tr><td>0.3</td><td>8.0</td><td>Rejected, too close to the start</td></tr>
 <tr><td>8.0</td><td>0.4</td><td>Rejected, too close to the goal</td></tr>
 </table></div>
-<p><b>Why 0.6?</b> The robot's radius is 0.20 m, so a box at 0.6 m leaves 0.4 m of space around its body to turn and drive away. The exact number is our choice, but below 0.20 the robot could start in a collision.</p>
+<p><b>Why 0.8?</b> The robot's radius is 0.20 m, so a box at 0.8 m leaves 0.6 m of space around its body to turn and drive away. The exact number is our choice, but below 0.20 the robot could start in a collision.</p>
 <p><b>What happens after a rejection?</b> The box is not added, so <code>len(boxes)</code> stays the same and the <code>while</code> loop tries another one until there are 12.</p>
 
 <h2>The whole recipe</h2>
@@ -192,7 +193,7 @@ y = rng.uniform(WALL_THICKNESS, LAST_VALID_HEIGHT_VALUE - height)</pre>
 <li>Pick a width and a height.</li>
 <li>Pick x and y so that the box fits inside the walls.</li>
 <li>Measure its distance to the start and to the goal, using clamping.</li>
-<li>Keep it if both are at least 0.6 m. Otherwise go back to step 2.</li>
+<li>Keep it if both are at least 0.8 m. Otherwise go back to step 2.</li>
 <li>Stop at 12 boxes.</li>
 </ol>
 <p>This does not promise a route to the goal: the boxes could still block every path. We allow that, because it lets us show what the robot does when no path exists.</p>

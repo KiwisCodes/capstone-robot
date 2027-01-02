@@ -1,25 +1,22 @@
 from src.core.types import BuildingMap, Coordinate, Pose, Rectangle
 from math import hypot
+from src.core.config import MapConfig
 import numpy as np
 
 
-MAP_WIDTH = 12 # m
-MAP_HEIGHT = 8 # m
-WALL_THICKNESS = 0.1 # m
-LAST_VALID_WIDTH_VALUE = MAP_WIDTH - WALL_THICKNESS
-LAST_VALID_HEIGHT_VALUE = MAP_HEIGHT - WALL_THICKNESS
-START = Pose(1, 1, 0) # Heading to x axle
+MAP = MapConfig()
+INNER_RIGHT = MAP.width_m - MAP.wall_thickness_m   # where the right wall starts
+INNER_TOP = MAP.height_m - MAP.wall_thickness_m    # where the top wall starts
+
+START = Pose(1, 1, 0)  # facing +x
 GOAL = Coordinate(11, 7)
 
-WALLS = (Rectangle(0, 0, MAP_WIDTH, WALL_THICKNESS),                            # Bottom Wall
-         Rectangle(0, 0, WALL_THICKNESS, MAP_HEIGHT),                           # Left
-         Rectangle(0, LAST_VALID_HEIGHT_VALUE, MAP_WIDTH, WALL_THICKNESS),      # Top
-         Rectangle(LAST_VALID_WIDTH_VALUE, 0, WALL_THICKNESS, MAP_HEIGHT))      # Right
-
-OBSTACLE_COUNT = 12
-OBSTACLE_MIN_SIZE = 0.4 # m 
-OBSTACLE_MAX_SIZE = 1.0 # m 
-KEEP_OUT_RADIUS = 0.6 # m - i.e free space around start and goal
+WALLS = (
+    Rectangle(0, 0, MAP.width_m, MAP.wall_thickness_m),             # bottom
+    Rectangle(0, 0, MAP.wall_thickness_m, MAP.height_m),            # left
+    Rectangle(0, INNER_TOP, MAP.width_m, MAP.wall_thickness_m),     # top
+    Rectangle(INNER_RIGHT, 0, MAP.wall_thickness_m, MAP.height_m),  # right
+)
 
 def distance_to_rectangle(pointX: float, pointY: float, rect: Rectangle) -> float:
     """Distance from a point to the closest point of rect (0 if inside).
@@ -34,16 +31,16 @@ def make_obstacles(seed: int) -> tuple[Rectangle, ...]:
     """Random boxes inside the walls, away from start and goal."""
     rng = np.random.default_rng(seed) # reproducible seed
     boxes = []
-    while len(boxes) < OBSTACLE_COUNT:
-        width = rng.uniform(OBSTACLE_MIN_SIZE, OBSTACLE_MAX_SIZE)
-        height = rng.uniform(OBSTACLE_MIN_SIZE, OBSTACLE_MAX_SIZE)
-        x = rng.uniform(WALL_THICKNESS, LAST_VALID_WIDTH_VALUE - width)
-        y = rng.uniform(WALL_THICKNESS, LAST_VALID_HEIGHT_VALUE - height)
+    while len(boxes) < MAP.obstacle_count:
+        width = rng.uniform(MAP.obstacle_min_size_m, MAP.obstacle_max_size_m)
+        height = rng.uniform(MAP.obstacle_min_size_m, MAP.obstacle_max_size_m)
+        x = rng.uniform(MAP.wall_thickness_m, INNER_RIGHT - width)
+        y = rng.uniform(MAP.wall_thickness_m, INNER_TOP - height)
         box = Rectangle(x, y, width, height)
 
         start_distance = distance_to_rectangle(START.x_m, START.y_m, box)
         goal_distance = distance_to_rectangle(GOAL.x_m, GOAL.y_m, box)
-        if start_distance >= KEEP_OUT_RADIUS and goal_distance >= KEEP_OUT_RADIUS:
+        if start_distance >= MAP.keep_out_radius_m and goal_distance >= MAP.keep_out_radius_m:
             boxes.append(box)
 
     return tuple(boxes)
@@ -52,8 +49,8 @@ def make_map() -> BuildingMap:
     """The floor plan the robot is allowed to know (no random boxes)."""
     return BuildingMap(
         name="default_room",
-        width_m=MAP_WIDTH,
-        height_m=MAP_HEIGHT,
+        width_m=MAP.width_m,
+        height_m=MAP.height_m,
         known_walls=WALLS,
         start_pose=START,
         goal=GOAL,
@@ -79,6 +76,6 @@ if __name__ == "__main__":
     assert make_obstacles(42) != make_obstacles(43)  # new seed, new boxes
 
     for box in make_obstacles(42):
-        assert distance_to_rectangle(START.x_m, START.y_m, box) >= KEEP_OUT_RADIUS, box
-        assert distance_to_rectangle(GOAL.x_m, GOAL.y_m, box) >= KEEP_OUT_RADIUS, box
+        assert distance_to_rectangle(START.x_m, START.y_m, box) >= MAP.keep_out_radius_m, box
+        assert distance_to_rectangle(GOAL.x_m, GOAL.y_m, box) >= MAP.keep_out_radius_m, box
     print("ok")

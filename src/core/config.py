@@ -45,7 +45,6 @@ class SimulationConfig:
     path_planner_mode: PathPlannerMode = PathPlannerMode.WAVEFRONT
     path_tracking_mode: PathTrackingMode = PathTrackingMode.SPIN_AND_GO
     noise_level: NoiseLevel = NoiseLevel.MEDIUM
-    keep_out_radius_m: float = 0.80
     replan_drift_m: float = 0.60
     replan_cooldown_s: float = 0.25
     window_width_px: int = 1280
@@ -85,3 +84,15 @@ class GridConfig:
     """Grid cell size and safety padding for OccupancyGrid."""
     cell_resolution_m: float = 0.20  # 12 m x 8 m -> 60 x 40 cells
     safety_margin_m: float = 0.05  # extra buffer added to body_radius_m for Configuration Space
+
+
+@dataclass(frozen=True)
+class MapConfig:
+    """Room size and random obstacle settings used by maps.py."""
+    width_m: float = 12.0
+    height_m: float = 8.0
+    wall_thickness_m: float = 0.1
+    obstacle_count: int = 12
+    obstacle_min_size_m: float = 0.4
+    obstacle_max_size_m: float = 1.0
+    keep_out_radius_m: float = 0.8  # free space around start and goal
